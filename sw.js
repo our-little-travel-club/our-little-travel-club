@@ -1,5 +1,5 @@
 /* OUR LITTLE TRAVEL CLUB — fresh app shell cache */
-const CACHE_VERSION = 'our-little-travel-club-v5-navigation-recent-spaces-lazy-thumbs';
+const CACHE_VERSION = 'our-little-travel-club-v6-drive-permission-and-note-tabs';
 const APP_FILE = './OurLittleTravelClub.html';
 const CORE_FILES = [APP_FILE, './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => event.waitUntil((async()=>{const cache=await caches.open(CACHE_VERSION);await cache.addAll(CORE_FILES.map(file=>new URL(file,self.registration.scope).toString()));await self.skipWaiting();})()));

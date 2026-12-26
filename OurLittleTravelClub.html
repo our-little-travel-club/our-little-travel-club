@@ -193,10 +193,10 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 
     <section class="page" id="page-links">
       <div class="page-head"><div class="kicker">LINKS · NOTICE · CHAT</div><h1>여행 노트 ✳</h1><p>여행 링크와 공지, 친구들과 나눈 이야기를 차곡차곡 기록해.</p></div>
-      <div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="여행 링크와 게시판 분류">
-        <button class="hub-tab active" data-hub-view="links">🔗 여행 링크</button>
-        <button class="hub-tab" data-hub-view="notice">📌 공지</button>
-        <button class="hub-tab" data-hub-view="chat">💬 자유수다</button>
+      <div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="여행 노트 분류">
+        <button class="hub-tab active" type="button" role="tab" aria-selected="true" data-hub-view="notice">📌 공지</button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-view="links">🔗 여행 링크</button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-view="chat">💬 자유수다</button>
       </div>
       <div class="toolbar hub-toolbar"><button class="primary" id="add-link">＋ 링크 추가</button><button class="primary" id="add-post" hidden>＋ 글쓰기</button></div>
       <div class="tool-filter hub-category-filter" id="link-category-filter"></div>
@@ -267,7 +267,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
       <div class="admin-section"><h3>🧭 현재 여행 공간</h3><p>이 여행 공간의 여행지와 일정 정보를 수정하거나, 다른 사람들과 사용할 새 여행 공간을 추가할 수 있어. 새 공간은 현재 기록과 완전히 분리돼.</p><div class="toolbar"><button class="soft" id="edit-trip">여행 정보 수정</button><button class="outline" id="new-trip">＋ 별도의 새 여행 공간 만들기</button></div></div>
       <div class="admin-section"><h3>✍️ 빠른 관리</h3><p>관리자 화면에서 일정·링크·게시글을 바로 추가할 수 있어.</p><div class="admin-grid"><button class="admin-tile" id="admin-add-schedule"><b>🗓️ 일정 추가</b><span>일자별 장소와 시간 기록</span></button><button class="admin-tile" id="admin-add-link"><b>🔗 링크 추가</b><span>숙소·맛집·지도 등</span></button><button class="admin-tile" id="admin-add-post"><b>💬 게시글 작성</b><span>공지 또는 자유글</span></button><button class="admin-tile" id="admin-open-album"><b>📷 앨범 관리</b><span>사진·동영상 확인</span></button></div></div>
       <div class="admin-section"><h3>☁️ 현재 공간 초대 및 공유</h3><p>아래 초대 코드를 공유하면 친구들이 같은 여행 공간에 참여해. 공간마다 스프레드시트와 사진 폴더가 따로 만들어져 다른 팀과 데이터가 섞이지 않아.</p><div class="workspace-code"><div><small>이 여행 공간의 초대 코드</small><strong id="workspace-code-value">불러오는 중…</strong></div><button class="outline small" id="copy-workspace-code">복사</button></div><div class="notice-box" style="margin-top:10px">친구에게 아래 초대 링크를 보내면 저장소 주소와 초대 코드가 함께 전달돼. 친구는 링크를 열고 바로 입장할 수 있어.</div><div class="toolbar" style="margin-top:10px"><button class="primary" id="copy-invite-link">친구 초대 링크 복사</button><button class="outline" id="refresh-now">지금 동기화</button><button class="outline" id="edit-access-code">초대 코드 변경</button><button class="outline" id="switch-from-admin">다른 여행 공간으로 이동</button></div></div>
-      <div class="admin-section"><h3>☁️ 사진과 파일 보관 공간</h3><p>이 여행의 사진·동영상·첨부파일은 연결된 관리자의 Google Drive에 보관돼.</p><div class="notice-box" id="storage-state-text">저장 공간 연결 상태를 확인하고 있어…</div><button class="outline" id="show-server-setup">저장 공간 연결 / 변경</button></div>
+      <div class="admin-section"><h3>☁️ 내 Google Drive 폴더</h3><p>사진·동영상·게시판 첨부파일을 보관할 폴더를 선택해줘. 주소를 한 번 붙여넣으면 여행별 폴더가 자동으로 정리돼.</p><div class="notice-box" id="storage-state-text">저장 위치를 확인하고 있어…</div><button class="outline" id="show-server-setup" type="button">Google Drive 폴더 연결</button></div>
       <div class="admin-section"><h3>🔐 관리자 메뉴 잠금</h3><p>원하면 관리자 화면에 PIN 번호를 설정할 수 있어. 이 잠금은 편의용이며, HTML 파일 자체를 열어보는 것을 막는 보안 기능은 아니야.</p><button class="outline" id="edit-pin">관리자 PIN 설정</button></div>
       <div class="admin-section"><h3>🧹 여행 내용 초기화</h3><p>현재 선택된 여행 공간의 일정·링크·게시글·앨범·리뷰·준비물·예약·가계부·할 일을 모든 참여자의 화면에서 삭제해. 다른 여행 공간에는 영향을 주지 않아. 새 여행을 시작하기 전 필요한 사진은 따로 저장해줘.</p><button class="danger" id="clear-data">공유 여행 데이터 모두 삭제</button></div>
       <div class="footer">여행 공간마다 고유 초대 코드와 독립 저장소를 사용해. 다른 팀의 여행 기록과 섞이지 않아. ✳</div>
@@ -305,7 +305,7 @@ let API_ENDPOINT = normalizeServerEndpoint(queryParams.get('server')) || normali
 const requestedInviteCode = String(queryParams.get('code')||'').trim();
 function setServerEndpoint(value){const clean=normalizeServerEndpoint(value);if(!clean)throw new Error('Apps Script 웹 앱 주소 형식이 올바르지 않아. https://script.google.com/macros/s/.../exec 주소를 넣어줘.');API_ENDPOINT=clean;localStorage.setItem('ourtrip_server_endpoint',clean);return clean;}
 if(API_ENDPOINT)localStorage.setItem('ourtrip_server_endpoint',API_ENDPOINT);
-const READ_API_METHODS=new Set(['ping','verifyAccessCode','getWorkspaceInfo','getBootstrap','getMediaData','getPostAttachmentData','getAssetData','getMediaThumbData','getMediaInfo','getMediaChunk','getPostAttachmentInfo','getPostAttachmentChunk','getPostAttachmentThumbData']);
+const READ_API_METHODS=new Set(['ping','verifyAccessCode','getWorkspaceInfo','getBootstrap','getDriveStorageInfo','getMediaData','getPostAttachmentData','getAssetData','getMediaThumbData','getMediaInfo','getMediaChunk','getPostAttachmentInfo','getPostAttachmentChunk','getPostAttachmentThumbData']);
 let jsonpSequence=0;
 function getAppsScriptRunner(){
   try{if(typeof google!=='undefined'&&google&&google.script&&google.script.run)return google.script.run;}catch(e){}
@@ -461,7 +461,7 @@ function sortEvents(a,b){return (Number(a.day||1)-Number(b.day||1))||String(a.ti
 function renderHome(){
 const sch=[...state.schedule].sort(sortEvents).slice(0,3);$('#home-schedule').innerHTML=sch.length?sch.map(x=>`<div class="mini-row"><div class="mini-day">DAY ${esc(x.day||1)}</div><div class="mini-info"><div class="mini-name">${esc(x.title)}</div><div class="mini-sub">${esc(x.time||'시간 미정')}${x.detail?' · '+esc(x.detail):''}</div></div></div>`).join(''):empty('아직 정해진 일정이 없어!','관리자나 일정 메뉴에서 첫 번째 일정을 추가해봐.','🗓️');
 const links=state.links.slice(0,4);$('#home-links').innerHTML=links.length?links.map(x=>`<div class="mini-row"><div class="mini-day" style="font-size:16px">${esc(x.icon||'🔗')}</div><div class="mini-info"><div class="mini-name">${esc(x.title)}</div><div class="mini-sub">${esc(x.category||'기타')}</div></div><button class="text-btn" data-open-url="${esc(x.url)}">열기 ↗</button></div>`).join(''):empty('링크를 하나씩 채워보자!','숙소·맛집·지도 등 원하는 링크를 직접 등록할 수 있어.','🔗');
-const posts=[...state.posts].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,3);$('#home-posts').innerHTML=posts.length?posts.map(p=>`<div class="mini-row"><div class="mini-day">${p.type==='notice'?'공지':'CHAT'}</div><div class="mini-info"><div class="mini-name">${esc(p.title)}</div><div class="mini-sub">${esc(p.author||'친구')} · ${new Date(p.createdAt).toLocaleDateString('ko-KR')}</div></div></div>`).join(''):empty('아직 게시글이 없어.','공지나 잡담으로 첫 글을 남겨봐!','💬');
+const posts=[...state.posts].sort((a,b)=>((a.type==='notice'?0:1)-(b.type==='notice'?0:1))||new Date(b.createdAt)-new Date(a.createdAt)).slice(0,3);$('#home-posts').innerHTML=posts.length?posts.map(p=>`<div class="mini-row"><div class="mini-day">${p.type==='notice'?'공지':'CHAT'}</div><div class="mini-info"><div class="mini-name">${esc(p.title)}</div><div class="mini-sub">${esc(p.author||'친구')} · ${new Date(p.createdAt).toLocaleDateString('ko-KR')}</div></div></div>`).join(''):empty('아직 게시글이 없어.','공지나 잡담으로 첫 글을 남겨봐!','💬');
 const packed=state.packing.filter(x=>x.checked===true||String(x.checked)==='true').length,packTotal=state.packing.length;
 const reserved=state.reservations.filter(x=>['reserved','paid'].includes(x.status)).length,resTotal=state.reservations.filter(x=>x.status!=='cancelled').length;
 const completed=state.tasks.filter(x=>x.status==='done').length,taskTotal=state.tasks.length;
@@ -469,8 +469,9 @@ $('#home-tools').innerHTML=`<div class="mini-row"><div class="mini-day">🧳</di
 }
 function renderSchedule(){const arr=[...state.schedule].sort(sortEvents);$('#schedule-list').innerHTML=arr.length?arr.map(x=>`<article class="schedule-card"><div class="day-badge"><b>DAY ${esc(x.day||1)}</b><span>${esc(x.date?fmtDate(x.date):'TRIP')}</span></div><div><div class="event-time">${esc(x.time||'시간 미정')}${x.tag?' · '+esc(x.tag):''}</div><div class="event-title">${esc(x.title)}</div>${x.detail?`<div class="event-detail">${esc(x.detail)}</div>`:''}<div class="event-actions"><button class="outline small" data-edit-schedule="${esc(x.id)}">수정</button><button class="danger small" data-delete-schedule="${esc(x.id)}">삭제</button></div></div></article>`).join(''):empty('아직 등록된 일정이 없어.','우리 여행의 첫 번째 계획을 추가해보자!','🗓️');}
 const categories=['숙소','맛집','지도','교통','관광','쇼핑','기타'];const icons={숙소:'🏨',맛집:'🍜',지도:'🗺️',교통:'🚆',관광:'⛩️',쇼핑:'🛍️',기타:'🔗'};
-let hubView='links', linkCategoryFilter='all';
-function switchHub(view){hubView=['links','notice','chat'].includes(view)?view:'links';document.querySelectorAll('[data-hub-view]').forEach(b=>b.classList.toggle('active',b.dataset.hubView===hubView));$('#add-link').hidden=hubView!=='links';$('#add-post').hidden=hubView==='links';$('#link-category-filter').hidden=hubView!=='links';$('#link-list').hidden=hubView!=='links';$('#board-list').hidden=hubView==='links';if(hubView==='links')renderLinks();else{boardFilter=hubView;renderBoard();}}
+let hubView='notice', linkCategoryFilter='all';
+function switchHub(view){hubView=['links','notice','chat'].includes(view)?view:'notice';document.querySelectorAll('[data-hub-view]').forEach(b=>{const active=b.dataset.hubView===hubView;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false');});$('#add-link').hidden=hubView!=='links';$('#add-post').hidden=hubView==='links';$('#link-category-filter').hidden=hubView!=='links';$('#link-list').hidden=hubView!=='links';$('#board-list').hidden=hubView==='links';if(hubView==='links')renderLinks();else{boardFilter=hubView;renderBoard();}}
+document.addEventListener('click',e=>{const button=e.target.closest('#hub-tabs [data-hub-view]');if(!button)return;e.preventDefault();switchHub(button.dataset.hubView);});
 function renderHub(){switchHub(hubView);}
 function renderLinks(){const filters=['all',...categories];$('#link-category-filter').innerHTML=filters.map(c=>`<button class="${linkCategoryFilter===c?'active':''}" data-link-category="${esc(c)}">${c==='all'?'전체':esc(c)}</button>`).join('');const arr=state.links.filter(x=>linkCategoryFilter==='all'||x.category===linkCategoryFilter);$('#link-list').innerHTML=arr.length?arr.map(x=>`<article class="link-card"><div class="link-top"><div class="link-icon">${esc(x.icon||icons[x.category]||'🔗')}</div><span class="link-category">${esc(x.category||'기타')}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.note||'')}</p><div class="link-bottom"><a class="open-link" href="${safeUrl(x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><button class="map-btn" data-map-link="${esc(x.id)}">🗺️ 지도 보기</button><div class="link-actions"><button class="outline small" data-edit-link="${esc(x.id)}">수정</button><button class="danger small" data-delete-link="${esc(x.id)}">삭제</button></div></div></article>`).join(''):empty('아직 등록된 링크가 없어.','숙소, 맛집 지도, 예약 페이지 등 필요한 주소를 직접 추가해줘.','🔗');}
 
@@ -586,7 +587,7 @@ function addOrEditReservation(item){openModal(item?'예약 수정':'예약 추�
 function addOrEditExpense(item){openModal(item?'지출 수정':'지출 기록',expenseFields(),item||{scope:'shared',category:'식비',date:new Date().toISOString().slice(0,10)},async v=>{v.amount=Number(v.amount);await api('saveExpense',accessCode,{...v,id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()});await afterSave();toast('가계부를 업데이트했어!');});}
 function addOrEditTask(item){openModal(item?'할 일 수정':'할 일 추가',taskFields(),item||{status:'pending'},async v=>{await api('saveTask',accessCode,{...v,id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()});await afterSave();toast('할 일을 공유했어!');});}
 
-function renderPage(name){if(name==='home')renderHome();if(name==='schedule')renderSchedule();if(name==='links')renderHub();if(name==='album')renderGallery();if(name==='board')renderHub();if(name==='tools')renderTools();if(name==='admin')applySettings();}
+function renderPage(name){if(name==='home')renderHome();if(name==='schedule')renderSchedule();if(name==='links')renderHub();if(name==='album')renderGallery();if(name==='board')renderHub();if(name==='tools')renderTools();if(name==='admin'){applySettings();refreshDriveStorageStatus();}}
 function showPage(name){
   if(name==='admin'&&state.settings.adminPin&&!adminUnlocked){openPinGate();return;}
   if(name==='board'||name==='chat'){hubView='chat';name='links';}
@@ -601,19 +602,26 @@ document.addEventListener('click',e=>{const button=e.target.closest('[data-go]')
 function openModal(title,fields,initial,onSave,submit='저장하기'){modalSave=onSave;$('#modal-title').textContent=title;$('#modal-submit').textContent=submit;$('#modal-fields').innerHTML=fields.map(f=>fieldHtml(f,initial?.[f.name])).join('');$('#modal-wrap').classList.add('show');setTimeout(()=>$('#modal-fields input:not([type=file]),#modal-fields textarea,#modal-fields select')?.focus(),60);}
 function fieldHtml(f,v){const value=v??f.value??'';const req=f.required?'required':'';let control='';if(f.type==='textarea')control=`<textarea name="${f.name}" placeholder="${esc(f.placeholder||'')}" ${req}>${esc(value)}</textarea>`;else if(f.type==='select')control=`<select name="${f.name}" ${req}>${f.options.map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(value)?'selected':''}>${esc(o.label)}</option>`).join('')}</select>`;else control=`<input name="${f.name}" type="${f.type||'text'}" value="${esc(value)}" placeholder="${esc(f.placeholder||'')}" ${f.step?`step="${f.step}"`:''} ${req}>`;return `<div class="field"><label>${esc(f.label)}${f.required?' *':''}</label>${control}${f.help?`<div class="help">${esc(f.help)}</div>`:''}</div>`;}
 function closeModal(){$('#modal-wrap').classList.remove('show');modalSave=null;workspaceCreateOpen=false;if(!accessCode)pendingWorkspaceRequestKey='';}
+async function refreshDriveStorageStatus(){
+  const el=$('#storage-state-text');if(!el||!accessCode)return;
+  el.textContent='Drive 연결 상태를 확인하고 있어…';
+  try{
+    const info=await api('getDriveStorageInfo',accessCode);
+    if(!info.uploadReady){
+      el.textContent=info.message||'사진과 동영상을 올리려면 관리자 Google 계정의 저장 권한을 한 번 승인해야 해. 아래 안내를 따라줘.';
+      return;
+    }
+    el.textContent=info.connected?`연결 완료 · ${info.folderName} 폴더에 여행 파일을 보관하고 있어.`:`준비 완료 · ${info.folderName}에 여행별 폴더를 보관해. 원하는 폴더를 연결할 수도 있어.`;
+  }catch(e){el.textContent=e?.message||'Drive 연결 상태를 확인하지 못했어. 관리자에게 알려줘.';}
+}
 function openStorageSetup(){
-  openModal('저장 공간 연결',[{name:'serverUrl',label:'관리자 저장 공간 주소',type:'url',placeholder:'저장 공간 주소 붙여넣기',required:true,help:'여행 사진과 첨부파일을 보관할 관리자 저장 공간이야.'}],{serverUrl:API_ENDPOINT||''},async values=>{
-    const previous=API_ENDPOINT;
-    try{
-      setServerEndpoint(values.serverUrl);
-      const health=await api('ping');
-      if(!health||health.ok!==true)throw new Error('저장 공간을 확인하지 못했어. 주소를 다시 확인해줘.');
-      hasServer=true;$('#storage-state-text').textContent='연결됨 · 이 여행의 파일은 연결된 관리자 저장 공간에 보관돼.';
-      $('#gate-code').disabled=false;$('#gate-form button').disabled=false;$('#create-space').disabled=false;
-      $('#gate-note').textContent='저장 공간이 준비됐어. 초대 코드로 입장하거나 새 여행을 만들어줘.';
-      toast('저장 공간을 연결했어!');
-      if(requestedInviteCode){$('#gate-code').value=requestedInviteCode;await enterWithCode(requestedInviteCode);}
-    }catch(error){API_ENDPOINT=previous;if(previous)localStorage.setItem('ourtrip_server_endpoint',previous);else localStorage.removeItem('ourtrip_server_endpoint');$('#storage-state-text').textContent='연결되지 않았어. 주소를 다시 확인해줘.';throw error;}
+  if(!accessCode){toast('먼저 여행 공간에 입장해줘.');return;}
+  openModal('내 Google Drive 폴더 연결',[{name:'folderUrl',label:'Google Drive 폴더 링크',type:'url',placeholder:'https://drive.google.com/drive/folders/...',required:true,help:'Drive 앱에서 보관할 폴더를 열고 주소를 복사해 붙여넣어줘. 웹사이트를 배포한 관리자 Google 계정이 이 폴더의 소유자이거나 편집자여야 해. 폴더를 공개로 공유할 필요는 없어.'}],{},async values=>{
+    const result=await api('connectWorkspaceDriveFolder',accessCode,values.folderUrl);
+    const status=await api('getDriveStorageInfo',accessCode);
+    const el=$('#storage-state-text');if(el)el.textContent=status.uploadReady?`연결 완료 · ${result.folderName} 폴더에 여행 파일을 보관해.`:(status.message||'폴더는 선택했지만 업로드 권한 확인이 필요해.');
+    if(!status.uploadReady)throw new Error(status.message||'Drive 업로드 권한을 확인하지 못했어.');
+    toast('Google Drive 폴더 연결이 완료됐어! 기존 기록은 그대로 유지돼.');
   });
 }
 $('#modal-close').onclick=closeModal;$('#modal-cancel').onclick=closeModal;$('#modal-wrap').addEventListener('click',e=>{if(e.target.id==='modal-wrap')closeModal();});$('#modal-form').addEventListener('submit',async e=>{e.preventDefault();if(!modalSave)return;const fd=new FormData(e.currentTarget);const obj=Object.fromEntries(fd.entries());const btn=$('#modal-submit');const original=btn.dataset.originalText||btn.textContent;btn.dataset.originalText=original;btn.disabled=true;btn.classList.add('busy');btn.textContent='저장 중…';try{await modalSave(obj);closeModal();}catch(err){console.error(err);toast(err?.message||'저장 중 문제가 생겼어. 다시 시도해줘.');}finally{btn.disabled=false;btn.classList.remove('busy');btn.textContent=original;btn.dataset.originalText='';}});
@@ -632,7 +640,7 @@ function parsePostLinks(raw){
   }).filter(Boolean);
 }
 function addOrEditPost(){
-  openModal('새 게시글 작성',postFields(),{type:'chat'},async v=>{
+  openModal('새 게시글 작성',postFields(),{type:hubView==='notice'?'notice':'chat'},async v=>{
     const input=$('#post-files');const files=[...(input?.files||[])];
     if(files.length>5)throw new Error('게시글 하나에 파일은 최대 5개까지 첨부할 수 있어.');
     const attachments=[];
@@ -649,7 +657,8 @@ function addOrEditPost(){
   $('#kaomoji-panel').addEventListener('click',e=>{const b=e.target.closest('[data-kaomoji]');if(!b)return;const area=$('#modal-fields textarea[name="body"]');if(!area)return;const text=b.dataset.kaomoji,start=area.selectionStart??area.value.length,end=area.selectionEnd??area.value.length;area.value=area.value.slice(0,start)+text+area.value.slice(end);area.focus();area.setSelectionRange(start+text.length,start+text.length);});
 }
 
-$('#add-schedule').onclick=()=>addOrEditSchedule();$('#admin-add-schedule').onclick=()=>addOrEditSchedule();$('#add-link').onclick=()=>addOrEditLink();$('#admin-add-link').onclick=()=>addOrEditLink();$('#add-post').onclick=()=>addOrEditPost();$('#admin-add-post').onclick=()=>addOrEditPost();$('#admin-open-album').onclick=()=>showPage('album');
+$('#add-schedule').onclick=()=>addOrEditSchedule();$('#admin-add-schedule').onclick=()=>addOrEditSchedule();$('#add-link').onclick=()=>addOrEditLink();$('#admin-add-link').onclick=()=>addOrEditLink();$('#admin-add-post').onclick=()=>addOrEditPost();$('#admin-open-album').onclick=()=>showPage('album');
+document.addEventListener('click',e=>{const btn=e.target.closest('#add-post');if(!btn||btn.hidden)return;e.preventDefault();addOrEditPost();});
 $('#schedule-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-schedule]')?.dataset.editSchedule,del=e.target.closest('[data-delete-schedule]')?.dataset.deleteSchedule;if(ed)addOrEditSchedule(getById(state.schedule,ed));if(del&&confirm('이 일정을 모든 친구의 여행 화면에서 삭제할까?')){try{await api('deleteSchedule',accessCode,del);await afterSave();toast('일정을 삭제했어.');}catch(err){toast(err.message);}}});
 function googleMapsUrl(query){const u=new URL('https://www.google.com/maps/search/');u.searchParams.set('api','1');u.searchParams.set('query',query);u.searchParams.set('utm_source','our_little_travel_club');u.searchParams.set('utm_campaign','place_details_search');return u.href;}
 $('#link-list').addEventListener('click',async e=>{
@@ -730,7 +739,7 @@ $('#media-upload').addEventListener('change',async e=>{
     const file=files[i];if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))continue;
     if(file.size>50*1024*1024){toast('파일당 최대 50MB까지 올릴 수 있어.');continue;}
     try{await uploadInChunks(file,'media',`앨범 ${i+1}/${files.length}`);added++;}
-    catch(err){console.error(err);toast(`업로드 실패: ${err.message}`);}
+    catch(err){console.error(err);const msg=String(err?.message||'');toast(/권한|승인|Drive API|편집자|배포자/i.test(msg)?`Drive 업로드 준비가 필요해: ${msg}`:`업로드 실패: ${msg||'다시 시도해줘.'}`);}
   }
   $('#media-upload-status').textContent=added?`${added}개 파일 업로드 완료`:'업로드된 파일이 없어.';
   e.target.value='';await afterSave();if(added)toast(`${added}개 파일을 공용 앨범에 올렸어!`);
