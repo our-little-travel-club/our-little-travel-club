@@ -1,0 +1,22 @@
+OUR LITTLE TRAVEL CLUB — PWA package checks
+
+[PASS] HTML document exists and is named OurLittleTravelClub.html
+[PASS] PWA manifest link added to the HTML head
+[PASS] 192x192 and 512x512 PNG icons included
+[PASS] Standalone display mode configured in manifest
+[PASS] HTTPS-only service worker registration included (local file execution does not attempt registration)
+[PASS] Service worker caches only same-origin app shell assets
+[PASS] Service worker deliberately skips cross-origin Apps Script API requests and POST writes
+[PASS] API_ENDPOINT and existing team-sharing API integration preserved
+[PASS] No new visible Apps Script / external-site launch button added
+
+Not verified in this environment:
+- Publishing to the user's GitHub account (no account access)
+- Final install prompt and app-window behavior on the user's Galaxy device
+- Live multi-device sync against the user's deployed Google Apps Script account
+
+Manual verification after publishing:
+1. Open the HTTPS GitHub Pages URL on Galaxy Chrome.
+2. Chrome menu should offer Install app or Add to home screen when manifest/HTTPS are recognized.
+3. Install and launch from the home-screen icon; browser address/navigation bars should be absent in standalone mode.
+4. Enter the same trip invite code on a second device and check shared changes.
