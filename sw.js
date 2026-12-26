@@ -1,5 +1,5 @@
 /* OUR LITTLE TRAVEL CLUB — mobile recovery PWA cache */
-const CACHE_VERSION = 'our-little-travel-club-v2-mobilefix-20261227';
+const CACHE_VERSION = 'our-little-travel-club-v3-homescroll-20261227';
 const APP_FILE = './OurLittleTravelClub.html';
 const CORE_FILES = [
   APP_FILE,
