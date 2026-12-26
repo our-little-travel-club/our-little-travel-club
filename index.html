@@ -3,11 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#285846">
   <meta http-equiv="refresh" content="0; url=./OurLittleTravelClub.html">
   <title>OUR LITTLE TRAVEL CLUB</title>
-  <script>location.replace(new URL('./OurLittleTravelClub.html', location.href).href);</script>
+  <script>
+    const next = new URL('./OurLittleTravelClub.html', location.href);
+    next.search = location.search;
+    next.hash = location.hash;
+    location.replace(next.href);
+  </script>
 </head>
 <body>
-  <a href="./OurLittleTravelClub.html">OUR LITTLE TRAVEL CLUB 열기</a>
+  <p>OUR LITTLE TRAVEL CLUB을 여는 중이야.</p>
+  <a href="./OurLittleTravelClub.html">여행 아지트 열기</a>
 </body>
 </html>
