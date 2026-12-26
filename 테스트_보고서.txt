@@ -1,0 +1,30 @@
+OUR LITTLE TRAVEL CLUB — 개선판 테스트 보고서
+
+실행한 검사
+- HTML inline JavaScript: Node.js 구문 검사 통과
+- Apps Script 서버 코드: Node.js 구문 검사 통과
+- 클라이언트 api() 호출 31개와 서버 read/write 허용 목록 대조: 누락 없음
+- READ API getPostAttachmentData 허용 목록 포함 확인
+- WRITE API uploadPostAttachment 허용 목록 포함 확인
+- 기존 Posts / Links 헤더에 누락 열을 추가하는 마이그레이션 코드 확인
+- 원본 이미지용 라이트박스 및 object-fit: contain 연결 확인
+- Google Maps URL 생성 경로 확인
+- 저장 후 전체 부트스트랩 재조회가 즉시 대기되지 않도록 백그라운드 디바운스 적용 확인
+
+기능 구현
+- 사진 원본 확대 보기, 동영상 크게 보기
+- 앨범 3개 동시 파일 조회
+- 게시판 첨부 업로드 및 승인된 게시글 첨부 다운로드 API
+- 게시판 링크 목록 및 본문 URL 자동 링크
+- 링크 카드의 Google 지도 검색 버튼
+- 클릭/포커스/저장 중 UI 피드백
+
+아직 수행하지 못한 검사
+- 사용자의 Google 계정에서 Apps Script 새 버전 배포 후 Drive 첨부 업로드/다운로드 실계정 검증
+- 서로 다른 실제 휴대폰 2대 이상에서 게시판 첨부 동기화 검증
+- 갤럭시 Chrome에서 원본 사진 표시/지도 앱 전환 실기기 검증
+
+주의
+- 게시판 첨부는 파일당 6MB, 게시글당 최대 5개입니다.
+- 새 서버 Code.gs를 기존 Apps Script 프로젝트에 반영하고 새 버전으로 배포해야 게시판 첨부 API가 활성화됩니다.
+- setup()을 다시 실행할 필요가 없습니다.

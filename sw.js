@@ -1,5 +1,5 @@
 /* OUR LITTLE TRAVEL CLUB — PWA app shell cache */
-const CACHE_VERSION = 'our-little-travel-club-v1';
+const CACHE_VERSION = 'our-little-travel-club-v2';
 const APP_FILE = './OurLittleTravelClub.html';
 const CORE_FILES = [
   APP_FILE,
