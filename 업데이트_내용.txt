@@ -1,0 +1,10 @@
+OUR LITTLE TRAVEL CLUB · 2026-12-27 업데이트
+
+GitHub 저장소 최상위에 다음 파일을 덮어써 주세요.
+- index.html
+- OurLittleTravelClub.html
+- manifest.json
+- sw.js
+- icons 폴더 전체
+
+서비스 워커 캐시 버전은 v8입니다. HTML은 네트워크 우선으로 확인해 이전 버전 화면이 오래 남는 문제를 줄였습니다. Apps Script API 요청은 캐시하지 않습니다.
