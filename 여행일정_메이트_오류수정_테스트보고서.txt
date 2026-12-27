@@ -1,0 +1,16 @@
+OUR LITTLE TRAVEL CLUB — 여행 일정/메이트 수정 테스트 보고서
+
+정적 검사 결과: PASS
+- HTML 인라인 JavaScript 구문 검사
+- Apps Script Code.gs JavaScript 구문 검사
+- ISO 날짜/시간 문자열 정규화 로직 점검
+- Schedule 날짜/시간을 스프레드시트 시간대 기준 문자열로 읽도록 수정
+- 새/수정 일정의 date/time 셀을 텍스트 형식으로 저장하도록 수정
+- saveMate 서버 응답 직후 로컬 state 즉시 갱신하도록 수정
+- 저장이 확인된 메이트의 후속 조회 실패 상태를 중립 안내로 표시
+- 모바일 일정 카드에서 긴 문자열 줄바꿈 확인
+- PWA 캐시 버전 증가 및 ZIP 무결성 검사
+
+실계정 테스트 한계:
+- Google Apps Script 실제 배포와 Google Sheets 저장/조회는 이 환경에서 실행하지 않았습니다.
+- 실제 여행 공간에서는 Code.gs를 새 버전으로 배포한 뒤 새 일정 1개와 여행 메이트 1개를 각각 추가해 확인해야 합니다.
