@@ -164,6 +164,10 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 .media-view .media-placeholder{z-index:0;}
 .media-action{display:flex;gap:7px;justify-content:flex-end;margin-top:8px;}
 .media-action button{flex:1;}
+.media-action{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+.media-action-secondary{margin-top:5px;}
+.shopping-card .tool-actions .soft{background:#e8f0e8;color:#315e46;border:1px solid #d5e3d5;}
+@media(max-width:649px){.tool-tabs{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(32px,auto));grid-auto-columns:max-content;align-content:start;max-height:84px;overflow-x:auto;overflow-y:hidden;gap:6px 7px;scroll-snap-type:x proximity;padding:2px 2px 8px;}.tool-tab{scroll-snap-align:start;}.tool-tabs::-webkit-scrollbar{display:none;}}
 .media-name{font-size:13px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;margin-bottom:5px;color:var(--ink)} .media-upload-note{font-size:11px;color:var(--muted);margin-top:5px} .media-action button:disabled{opacity:.5;cursor:not-allowed} .media-view:disabled{cursor:wait;opacity:.82}
 
 
@@ -248,7 +252,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
       <div class="panel home-clickable" data-panel-go="schedule" role="button" tabindex="0" aria-label="전체 일정 보기"><div class="mini-list" id="home-schedule"></div></div>
       <div class="section-head"><div><div class="kicker">TRAVEL NOTE</div><div class="section-title">여행 노트 미리보기</div><div class="section-desc">중요한 공지와 최신 기록을 최대 세 개만 보여줘.</div></div><button class="text-btn" data-go="links">여행 노트 ↗</button></div>
       <div class="panel"><div class="notebook-preview" id="home-notebook"></div></div>
-      <div class="section-head"><div><div class="kicker">READY FOR THE TRIP</div><div class="section-title">여행 준비 현황</div><div class="section-desc">준비물, 예약, 할 일과 장소 후기를 한눈에 확인해.</div></div><button class="text-btn" data-go="tools">여행 도구 ↗</button></div>
+      <div class="section-head"><div><div class="kicker">READY FOR THE TRIP</div><div class="section-title">여행 준비 현황</div><div class="section-desc">쇼핑 리스트, 예약, 할 일과 장소 후기를 한눈에 확인해.</div></div><button class="text-btn" data-go="tools">여행 도구 ↗</button></div>
       <div class="panel home-clickable" data-panel-go="tools" role="button" tabindex="0" aria-label="여행 도구 보기"><div class="mini-list" id="home-tools"></div></div>
       <div class="footer">우리끼리 모으는 여행의 작은 기록 · 우리들의 여행 아지트 ✳</div>
     </section>
@@ -283,10 +287,10 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 
 
     <section class="page" id="page-tools">
-      <div class="page-head"><div class="kicker">TRAVEL TOOLBOX</div><h1>여행 도구 🧰</h1><p>함께할 여행 메이트와 준비물, 예약, 가계부와 할 일을 관리해.</p></div>
+      <div class="page-head"><div class="kicker">TRAVEL TOOLBOX</div><h1>여행 도구 🧰</h1><p>함께할 여행 메이트와 쇼핑 리스트, 예약, 가계부와 할 일을 관리해.</p></div>
       <div class="tool-tabs" role="tablist" aria-label="여행 도구 메뉴">
         <button class="tool-tab active" data-tool-tab="mates">🫶 여행 메이트</button>
-        <button class="tool-tab" data-tool-tab="packing">🧳 준비물</button>
+        <button class="tool-tab" data-tool-tab="shopping">🛍️ 쇼핑 리스트</button>
         <button class="tool-tab" data-tool-tab="reservations">📌 예약 현황</button>
         <button class="tool-tab" data-tool-tab="expenses">💰 가계부</button>
         <button class="tool-tab" data-tool-tab="tasks">✅ 할 일</button>
@@ -296,11 +300,11 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
         <div class="tool-note">이름, 영문 이름, 역할과 연락처를 간단히 정리해. 이 정보는 같은 여행 공간에 참여한 친구들이 볼 수 있어.</div>
         <div class="mate-grid" id="mates-list"></div>
       </div>
-      <div class="tool-panel" id="tool-packing">
-        <div class="toolbar"><button class="primary" id="add-packing">＋ 준비물 추가</button></div>
-        <div class="tool-note">공동 준비물과 각자 챙길 개인 준비물을 나눠서 관리해. 체크한 항목은 모든 친구에게도 완료로 표시돼.</div>
-        <div class="tool-filter"><button class="active" data-packing-filter="all">전체</button><button data-packing-filter="shared">공동</button><button data-packing-filter="personal">개인</button></div>
-        <div class="tool-list" id="packing-list"></div>
+      <div class="tool-panel" id="tool-shopping">
+        <div class="toolbar"><button class="primary" id="add-shopping">＋ 구매 요청 추가</button></div>
+        <div class="tool-note">공동 구매와 개인 구매를 나눠 적어줘. 요청자와 구매 담당자, 수량, 진행 상태를 함께 공유하니 다른 친구가 다른 가게에서 대신 찾아 구매할 수도 있어.</div>
+        <div class="tool-filter"><button class="active" data-shopping-filter="all">전체</button><button data-shopping-filter="shared">공동 구매</button><button data-shopping-filter="personal">개인 구매</button></div>
+        <div class="tool-list" id="shopping-list"></div>
       </div>
       <div class="tool-panel" id="tool-reservations">
         <div class="toolbar"><button class="primary" id="add-reservation">＋ 예약 추가</button></div>
@@ -338,7 +342,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
       <div class="admin-section"><h3>☁️ 현재 공간 초대 및 공유</h3><p>아래 초대 코드를 공유하면 친구들이 같은 여행 공간에 참여해. 공간마다 스프레드시트와 사진 폴더가 따로 만들어져 다른 팀과 데이터가 섞이지 않아.</p><div class="workspace-code"><div><small>이 여행 공간의 초대 코드</small><strong id="workspace-code-value">불러오는 중…</strong></div><button class="outline small" id="copy-workspace-code">복사</button></div><div class="notice-box" style="margin-top:10px">친구에게 아래 초대 링크를 보내면 저장소 주소와 초대 코드가 함께 전달돼. 친구는 링크를 열고 바로 입장할 수 있어.</div><div class="toolbar" style="margin-top:10px"><button class="primary" id="copy-invite-link">친구 초대 링크 복사</button><button class="outline" id="refresh-now">지금 동기화</button><button class="outline" id="edit-access-code">초대 코드 변경</button><button class="outline" id="switch-from-admin">다른 여행 공간으로 이동</button></div></div>
       <div class="admin-section"><h3>☁️ Google Drive 연결</h3><p>버튼을 누르고 관리자 Google 계정에서 한 번 허용하면 끝이야. 사진과 첨부파일은 이 계정의 Drive에 자동으로 만들어지는 여행 전용 폴더에 저장돼.</p><div class="notice-box" id="storage-state-text">Google Drive 연결 상태를 확인하고 있어…</div><div class="toolbar" style="margin-top:10px"><button class="primary" id="authorize-drive" type="button">Google 계정으로 연결</button><button class="outline" id="refresh-drive-status" type="button">연결 확인</button><button class="outline" id="show-server-setup" type="button">저장 위치 변경</button></div></div>
       <div class="admin-section"><h3>🔐 관리자 메뉴 잠금</h3><p>원하면 관리자 화면에 PIN 번호를 설정할 수 있어. 이 잠금은 편의용이며, HTML 파일 자체를 열어보는 것을 막는 보안 기능은 아니야.</p><button class="outline" id="edit-pin">관리자 PIN 설정</button></div>
-      <div class="admin-section"><h3>🧹 여행 내용 초기화</h3><p>현재 선택된 여행 공간의 일정·링크·게시글·댓글·앨범·리뷰·여행 메이트·준비물·예약·가계부·할 일을 모든 참여자의 화면에서 삭제해. 다른 여행 공간에는 영향을 주지 않아. 새 여행을 시작하기 전 필요한 사진은 따로 저장해줘.</p><button class="danger" id="clear-data">공유 여행 데이터 모두 삭제</button></div>
+      <div class="admin-section"><h3>🧹 여행 내용 초기화</h3><p>현재 선택된 여행 공간의 일정·링크·게시글·댓글·앨범·리뷰·여행 메이트·쇼핑 리스트·예약·가계부·할 일을 모든 참여자의 화면에서 삭제해. 다른 여행 공간에는 영향을 주지 않아. 새 여행을 시작하기 전 필요한 사진은 따로 저장해줘.</p><button class="danger" id="clear-data">공유 여행 데이터 모두 삭제</button></div>
       <div class="admin-section"><h3>🚪 여행 공간 자체 삭제</h3><p>이 기능은 이 여행 공간 자체를 서비스에서 삭제하고 초대 코드를 사용할 수 없게 만들어. 일정·사진·게시글 등 모든 참여자의 여행 기록이 사라져. 다른 공간이나 다른 사람의 기기에서 이 방을 다시 볼 수 없어. 내 기기에서만 숨기려면 공간 전환 화면의 ‘나가기’를 사용해줘.</p><div class="notice-box">영구 삭제 전에 관리자 PIN을 설정해야 해. 삭제할 때 관리자 PIN과 여행 공간 이름을 다시 확인해.</div><button class="danger" id="delete-workspace" style="margin-top:10px">이 여행 공간 영구 삭제</button></div>
       <div class="footer">여행 공간마다 고유 초대 코드와 독립 저장소를 사용해. 다른 팀의 여행 기록과 섞이지 않아. ✳</div>
     </section>
@@ -354,6 +358,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 </div></nav>
 <div class="modal-wrap" id="modal-wrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div class="modal-title" id="modal-title"></div><button class="close" id="modal-close" aria-label="닫기">×</button></div><form id="modal-form"><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="outline" id="modal-cancel">취소</button><button type="submit" class="primary" id="modal-submit">저장하기</button></div></form></div></div>
 
+<input id="media-replace-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic" hidden>
 <div class="album-caption-wrap" id="album-caption-wrap" role="dialog" aria-modal="true" aria-labelledby="album-caption-title" aria-hidden="true">
   <section class="album-caption-panel">
     <div class="album-caption-head">
@@ -381,8 +386,8 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 'use strict';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const defaults=()=>({settings:{title:'우리들의 여행 아지트',destination:'여행지 미정',subtitle:'설레는 마음만 챙겨서 떠나자. 우리끼리 모으는 여행의 기록과 작고 확실한 행복들.',purpose:'우리만의 여행',startDate:'',endDate:'',people:5,accent:'#285846',paper:'#f5f3eb',card:'#fffefa',fontChoice:'system',fontFileName:'',bannerAssetId:'',fontAssetId:'',bannerData:'',fontData:'',adminPinEnabled:false},schedule:[],links:[],posts:[],media:[],reviews:[],packing:[],reservations:[],expenses:[],tasks:[],comments:[],mates:[]});
-let state={...defaults(),workspace:null},currentPage=(()=>{try{const p=sessionStorage.getItem('oltc_last_page_v2');return ['home','schedule','tools','links','album','more'].includes(p)?p:'home';}catch(e){return 'home';}})(),modalSave=null,boardFilter='all',toolTab='mates',reviewFilter='all',packingFilter='all',expenseFilter='all',taskFilter='all',adminUnlocked=false,accessCode='',syncTimer=null,galleryToken=0,afterSaveTimer=null;
+const defaults=()=>({settings:{title:'우리들의 여행 아지트',destination:'여행지 미정',subtitle:'설레는 마음만 챙겨서 떠나자. 우리끼리 모으는 여행의 기록과 작고 확실한 행복들.',purpose:'우리만의 여행',startDate:'',endDate:'',people:5,accent:'#285846',paper:'#f5f3eb',card:'#fffefa',fontChoice:'system',fontFileName:'',bannerAssetId:'',fontAssetId:'',bannerData:'',fontData:'',adminPinEnabled:false},schedule:[],links:[],posts:[],media:[],reviews:[],packing:[],shopping:[],reservations:[],expenses:[],tasks:[],comments:[],mates:[]});
+let state={...defaults(),workspace:null},currentPage=(()=>{try{const p=sessionStorage.getItem('oltc_last_page_v2');return ['home','schedule','tools','links','album','more'].includes(p)?p:'home';}catch(e){return 'home';}})(),modalSave=null,boardFilter='all',toolTab='mates',reviewFilter='all',packingFilter='all',shoppingFilter='all',expenseFilter='all',taskFilter='all',adminUnlocked=false,accessCode='',syncTimer=null,galleryToken=0,afterSaveTimer=null;
 const galleryDataCache=new Map();
 let hasServer=false;
 // 이 주소는 동기화 통신에만 내부적으로 사용하며 화면에는 표시하지 않습니다.
@@ -507,7 +512,7 @@ let snapshotWriteTimer=null;
 function makeLocalSnapshotRecord(){
   if(!accessCode||!state.workspace)return null;
   const safeState={...state,settings:{...state.settings,bannerData:'',fontData:''}};
-  return {key:snapshotKey(),savedAt:Date.now(),state:safeState,view:{page:currentPage,hubView,toolTab,linkCategoryFilter}};
+  return {key:snapshotKey(),savedAt:Date.now(),state:safeState,view:{page:currentPage,hubView,toolTab,linkCategoryFilter,shoppingFilter}};
 }
 async function persistLocalSnapshotNow(){
   const record=makeLocalSnapshotRecord();if(!record)return;
@@ -529,10 +534,10 @@ window.addEventListener('pagehide',()=>{
 function restoreSnapshotToScreen(record,code){
   if(!record||!record.state||!record.state.workspace)return false;
   const d=defaults();state={...d,...record.state,settings:{...d.settings,...(record.state.settings||{})}};
-  ['schedule','links','posts','media','reviews','packing','reservations','expenses','tasks','comments','mates'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+  ['schedule','links','posts','media','reviews','packing','shopping','reservations','expenses','tasks','comments','mates'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
   state.schedule=state.schedule.map(normalizeScheduleRecord);
   const page=record.view?.page||currentPage;currentPage=['home','schedule','tools','links','album','more'].includes(page)?page:'home';
-  if(record.view){hubView=record.view.hubView||hubView;toolTab=record.view.toolTab||toolTab;linkCategoryFilter=record.view.linkCategoryFilter||linkCategoryFilter;}
+  if(record.view){hubView=record.view.hubView||hubView;toolTab=record.view.toolTab||toolTab;if(toolTab==='packing')toolTab='shopping';linkCategoryFilter=record.view.linkCategoryFilter||linkCategoryFilter;shoppingFilter=record.view.shoppingFilter||shoppingFilter;}
   accessCode=normalizeSpaceCode(code);applySettings();
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+currentPage));
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===(currentPage==='admin'?'more':currentPage)));
@@ -542,11 +547,11 @@ function restoreSnapshotToScreen(record,code){
 function applyWriteResult(method,args,result){
   const saveMap={
     saveSchedule:'schedule',saveLink:'links',createPost:'posts',saveComment:'comments',saveMate:'mates',
-    saveReview:'reviews',uploadMedia:'media',savePackingItem:'packing',saveReservation:'reservations',saveExpense:'expenses',saveTask:'tasks',completeMediaUpload:'media'
+    saveReview:'reviews',uploadMedia:'media',savePackingItem:'packing',saveShoppingItem:'shopping',updateMediaCaption:'media',completeMediaReplacement:'media',saveReservation:'reservations',saveExpense:'expenses',saveTask:'tasks',completeMediaUpload:'media'
   };
   const removeMap={
     deleteSchedule:'schedule',deleteLink:'links',deleteMate:'mates',deleteReview:'reviews',deletePackingItem:'packing',
-    deleteReservation:'reservations',deleteExpense:'expenses',deleteTask:'tasks',deleteMedia:'media'
+    deleteReservation:'reservations',deleteExpense:'expenses',deleteTask:'tasks',deleteMedia:'media',deleteShoppingItem:'shopping'
   };
   let changed=false;
   if(method==='beginMediaUpload'&&result&&result.media){
@@ -558,6 +563,7 @@ function applyWriteResult(method,args,result){
   }else if(saveMap[method]&&result&&typeof result==='object'){
     const key=saveMap[method],item=result,arr=[...(state[key]||[])],index=arr.findIndex(x=>String(x.id)===String(item.id));
     if(index>=0)arr[index]={...arr[index],...item};else arr.unshift(item);state[key]=arr;changed=true;
+    if(method==='completeMediaReplacement'){galleryDataCache.delete(String(item.id));galleryThumbCache.delete(String(item.id));}
   }else if(removeMap[method]){
     const key=removeMap[method],target=String(args[1]||'');state[key]=(state[key]||[]).filter(x=>String(x.id)!==target);changed=true;
     if(method==='deleteMedia'){galleryDataCache.delete(target);galleryThumbCache?.delete?.(target);}
@@ -577,7 +583,7 @@ function applyWriteResult(method,args,result){
     const kind=args[1];if(kind==='banner'){state.settings.bannerAssetId='';state.settings.bannerData='';}else if(kind==='font'){state.settings.fontAssetId='';state.settings.fontFileName='';state.settings.fontData='';state.settings.fontChoice='system';}applySettings();changed=true;
   }else if(method==='setAdminPin'&&result){state.settings.adminPinEnabled=!!result.adminPinEnabled;changed=true;
   }else if(method==='clearTripContent'){
-    ['schedule','links','posts','media','reviews','packing','reservations','expenses','tasks','comments','mates'].forEach(k=>state[k]=[]);changed=true;
+    ['schedule','links','posts','media','reviews','packing','shopping','reservations','expenses','tasks','comments','mates'].forEach(k=>state[k]=[]);changed=true;
   }
   if(changed){try{renderPage(currentPage);}catch(e){console.warn('Local view update failed:',e);}saveLocalSnapshot();}
 }
@@ -663,7 +669,7 @@ function renderSavedSpaces(){
   box.innerHTML=list.map(x=>`<div class="saved-space"><div class="saved-space-copy"><b>${esc(x.title||'여행 공간')}</b><span>${esc(x.destination||'여행지 미정')}</span></div><div class="saved-space-actions"><button class="outline small" data-enter-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}">입장</button><button class="soft small" type="button" data-leave-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}" aria-label="${esc(x.title||'여행 공간')} 이 기기에서 나가기">나가기</button></div></div>`).join('');
 }
 let reloadInFlight=null,lastForegroundSyncAt=0;
-function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(accessCode&&document.visibilityState==='visible'&&!$('#modal-wrap').classList.contains('show'))reloadData(true).catch(()=>{});},45000);}
+function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(!accessCode||document.visibilityState!=='visible'||$('#modal-wrap').classList.contains('show'))return;const interval=(currentPage==='tools'&&toolTab==='shopping')?15000:45000;if(Date.now()-lastForegroundSyncAt<interval)return;lastForegroundSyncAt=Date.now();reloadData(true).catch(()=>{});},5000);}
 async function reloadData(silent=false){
   if(!accessCode)return;if(reloadInFlight)return reloadInFlight;
   const work=(async()=>{try{
@@ -756,10 +762,10 @@ function sortEvents(a,b){return (Number(a.day||1)-Number(b.day||1))||String(a.ti
 function renderHome(){
 const sch=[...state.schedule].sort(sortEvents).slice(0,3);$('#home-schedule').innerHTML=sch.length?sch.map(x=>`<div class="mini-row"><div class="mini-day">DAY ${esc(x.day||1)}</div><div class="mini-info"><div class="mini-name">${esc(x.title)}</div><div class="mini-sub">${esc(x.time||'시간 미정')}${x.detail?' · '+esc(x.detail):''}</div></div></div>`).join(''):empty('아직 정해진 일정이 없어!','관리자나 일정 메뉴에서 첫 번째 일정을 추가해봐.','🗓️');
 renderHomeNotebookPreview();
-const packed=state.packing.filter(x=>x.checked===true||String(x.checked)==='true').length,packTotal=state.packing.length;
+const bought=state.shopping.filter(x=>x.status==='purchased').length,shoppingTotal=state.shopping.length;
 const reserved=state.reservations.filter(x=>['reserved','paid'].includes(x.status)).length,resTotal=state.reservations.filter(x=>x.status!=='cancelled').length;
 const completed=state.tasks.filter(x=>x.status==='done').length,taskTotal=state.tasks.length;
-$('#home-tools').innerHTML=`<div class="mini-row"><div class="mini-day">🧳</div><div class="mini-info"><div class="mini-name">준비물</div><div class="mini-sub">${packed} / ${packTotal}개 챙김 완료</div></div><button class="text-btn" data-open-tools="packing">확인 ↗</button></div><div class="mini-row"><div class="mini-day">📌</div><div class="mini-info"><div class="mini-name">예약 현황</div><div class="mini-sub">${reserved} / ${resTotal}건 예약·결제 완료</div></div><button class="text-btn" data-open-tools="reservations">확인 ↗</button></div><div class="mini-row"><div class="mini-day">✅</div><div class="mini-info"><div class="mini-name">할 일</div><div class="mini-sub">${completed} / ${taskTotal}개 완료</div></div><button class="text-btn" data-open-tools="tasks">확인 ↗</button></div><div class="mini-row"><div class="mini-day">🫶</div><div class="mini-info"><div class="mini-name">여행 메이트</div><div class="mini-sub">${state.mates.length}명 등록</div></div><button class="text-btn" data-open-tools="mates">확인 ↗</button></div>`;
+$('#home-tools').innerHTML=`<div class="mini-row"><div class="mini-day">🛍️</div><div class="mini-info"><div class="mini-name">쇼핑 리스트</div><div class="mini-sub">${bought} / ${shoppingTotal}개 구매 완료</div></div><button class="text-btn" data-open-tools="shopping">확인 ↗</button></div><div class="mini-row"><div class="mini-day">📌</div><div class="mini-info"><div class="mini-name">예약 현황</div><div class="mini-sub">${reserved} / ${resTotal}건 예약·결제 완료</div></div><button class="text-btn" data-open-tools="reservations">확인 ↗</button></div><div class="mini-row"><div class="mini-day">✅</div><div class="mini-info"><div class="mini-name">할 일</div><div class="mini-sub">${completed} / ${taskTotal}개 완료</div></div><button class="text-btn" data-open-tools="tasks">확인 ↗</button></div><div class="mini-row"><div class="mini-day">🫶</div><div class="mini-info"><div class="mini-name">여행 메이트</div><div class="mini-sub">${state.mates.length}명 등록</div></div><button class="text-btn" data-open-tools="mates">확인 ↗</button></div>`;
 }
 function renderHomeNotebookPreview(){
   const box=$('#home-notebook'); if(!box)return;
@@ -826,13 +832,15 @@ async function renderGallery(){
   const token=++galleryToken,box=$('#gallery-list');galleryThumbQueue.clear();if(galleryObserver){galleryObserver.disconnect();galleryObserver=null;}
   if(!state.media.length&&!galleryLocalPendingItems.size){box.innerHTML=empty('첫 번째 사진을 기다리는 중!','여행 사진과 영상을 업로드해서 우리만의 공용 앨범을 만들어봐.','📸');return;}
   const items=[...galleryLocalPendingItems.values(),...state.media];
-  box.innerHTML=items.map(item=>{const ready=item.hasOriginal!==false;const date=new Date(item.createdAt);const dateText=Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR');const caption=String(item.caption||'').trim();return `<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기" ${ready?'':'disabled'}><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption">${caption?`<div class="media-name">${esc(caption)}</div>`:''}<div class="media-date">${esc(item.author||'여행 메이트')}${dateText?' · '+dateText:''}</div>${ready?'':`<div class="media-upload-note">${item.uploadStatus==='failed'?'원본 업로드 실패 · 파일을 다시 올려줘.':'원본 업로드 중 · 미리보기는 먼저 표시돼'}</div>`}<div class="media-action"><button class="outline small" data-save-original="${esc(item.id)}" ${ready?'':'disabled'}>원본 저장</button><button class="danger small" data-delete-media="${esc(item.id)}">삭제</button></div></div></article>`;}).join('');
+  box.innerHTML=items.map(item=>{const ready=item.hasOriginal!==false;const date=new Date(item.createdAt);const dateText=Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR');const caption=String(item.caption||'').trim();return `<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기" ${ready?'':'disabled'}><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption">${caption?`<div class="media-name">${esc(caption)}</div>`:''}<div class="media-date">${esc(item.author||'여행 메이트')}${dateText?' · '+dateText:''}</div>${ready?'':`<div class="media-upload-note">${item.uploadStatus==='failed'?'원본 업로드 실패 · 파일을 다시 올려줘.':'원본 업로드 중 · 미리보기는 먼저 표시돼'}</div>`}<div class="media-action media-action-main"><button class="outline small" data-save-original="${esc(item.id)}" ${ready?'':'disabled'}>원본 저장</button><button class="outline small" data-edit-media-caption="${esc(item.id)}" ${item.id.startsWith('local_')?'disabled':''}>설명 수정</button></div><div class="media-action media-action-secondary">${String(item.mimeType||'').startsWith('image/')?`<button class="soft small" data-replace-media="${esc(item.id)}" ${ready&&!galleryReplacementBusy.has(String(item.id))?'':'disabled'}>${galleryReplacementBusy.has(String(item.id))?'사진 교체 중…':'사진 교체'}</button>`:''}<button class="danger small" data-delete-media="${esc(item.id)}">삭제</button></div></div></article>`;}).join('');
   const cards=box.querySelectorAll('[data-media-thumb-card]');
   if('IntersectionObserver' in window){galleryObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;galleryObserver.unobserve(entry.target);const item=items.find(x=>String(x.id)===entry.target.dataset.mediaThumbCard);if(item)loadGalleryThumb(item,token,entry.target);});},{rootMargin:'220px 0px'});cards.forEach(card=>galleryObserver.observe(card));}
   else cards.forEach((card,index)=>{if(index<4){const item=items[index];loadGalleryThumb(item,token,card);}});
 }
 
 let lightboxObjectUrl='';
+const galleryReplacementBusy=new Set();
+let pendingReplaceMediaId='';
 function closeMediaLightbox(){const wrap=$('#media-lightbox');wrap.classList.remove('show');$('#lightbox-content').replaceChildren();document.body.classList.remove('viewer-open');if(lightboxObjectUrl){URL.revokeObjectURL(lightboxObjectUrl);lightboxObjectUrl='';}}
 function openMediaLightbox(item,data){
   const content=$('#lightbox-content');content.replaceChildren();
@@ -906,9 +914,9 @@ async function openPostAttachment(postId,fileId,fileName,mimeType){
 
 
 function money(v){return new Intl.NumberFormat('ko-KR').format(Number(v)||0)+'원';}
-function toolTabSwitch(tab){toolTab=tab;document.querySelectorAll('[data-tool-tab]').forEach(b=>b.classList.toggle('active',b.dataset.toolTab===tab));document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id==='tool-'+tab));renderToolPanel(tab);}
+function toolTabSwitch(tab){if(tab==='packing')tab='shopping';toolTab=tab;document.querySelectorAll('[data-tool-tab]').forEach(b=>b.classList.toggle('active',b.dataset.toolTab===tab));document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id==='tool-'+tab));renderToolPanel(tab);}
 function renderTools(){toolTabSwitch(toolTab);}
-function renderToolPanel(tab){if(tab==='mates')renderMates();if(tab==='packing')renderPacking();if(tab==='reservations')renderReservations();if(tab==='expenses')renderExpenses();if(tab==='tasks')renderTasks();}
+function renderToolPanel(tab){if(tab==='mates')renderMates();if(tab==='shopping')renderShopping();if(tab==='reservations')renderReservations();if(tab==='expenses')renderExpenses();if(tab==='tasks')renderTasks();}
 function renderReviews(){let arr=[...state.reviews].sort((a,b)=>new Date(b.visitDate||b.createdAt)-new Date(a.visitDate||a.createdAt));if(reviewFilter!=='all')arr=arr.filter(x=>x.category===reviewFilter);$('#reviews-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.placeName)}</div><div class="tool-card-meta">${x.category==='restaurant'?'🍜 맛집':'🏞️ 구경·관광'}${x.visitDate?' · '+esc(x.visitDate):''}${x.author?' · '+esc(x.author):''}</div></div><div class="rating-stars" aria-label="별점 ${Number(x.rating)||0}점">${'★'.repeat(Math.max(0,Math.min(5,Number(x.rating)||0)))}${'☆'.repeat(5-Math.max(0,Math.min(5,Number(x.rating)||0)))}</div></div>${x.price?`<div class="tool-card-meta">💳 ${esc(x.price)}</div>`:''}<div class="tool-card-body">${esc(x.body)}</div><div class="tool-actions">${x.url?`<a class="open-link" href="${safeUrl(x.url)}" target="_blank" rel="noopener">장소 링크 ↗</a>`:''}<button class="outline small" data-edit-review="${esc(x.id)}">수정</button><button class="danger small" data-delete-review="${esc(x.id)}">삭제</button></div></article>`).join(''):empty('아직 장소 리뷰가 없어.','다녀온 맛집이나 인상 깊었던 장소의 첫 리뷰를 남겨봐!','⭐');}
 function renderMates(){
   const box=$('#mates-list');if(!box)return;
@@ -942,7 +950,37 @@ const taskStatusLabel={pending:'미완',done:'완료',hold:'보류'};
 function renderTasks(){let arr=[...state.tasks].sort((a,b)=>({pending:0,hold:1,done:2}[a.status]??0)-({pending:0,hold:1,done:2}[b.status]??0)||String(a.dueDate||'9999').localeCompare(String(b.dueDate||'9999')));if(taskFilter!=='all')arr=arr.filter(x=>x.status===taskFilter);$('#tasks-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.title)}</div><div class="tool-card-meta">${x.assignee?'담당 '+esc(x.assignee):'담당자 미정'}${x.dueDate?' · 기한 '+esc(x.dueDate):''}</div></div><button class="tool-badge ${x.status==='done'?'done':x.status==='hold'?'hold':'warn'}" data-cycle-task="${esc(x.id)}" title="눌러서 상태 변경">${esc(taskStatusLabel[x.status]||'미완')} ↻</button></div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="outline small" data-edit-task="${esc(x.id)}">수정</button><button class="danger small" data-delete-task="${esc(x.id)}">삭제</button></div></article>`).join(''):empty('할 일이 아직 없어.','여행 전 준비할 일을 추가하고 상태를 체크해봐!','✅');}
 
 function reviewFields(){return [{name:'category',label:'장소 종류',type:'select',value:'restaurant',options:[{value:'restaurant',label:'맛집'},{value:'sightseeing',label:'구경·관광'}]},{name:'placeName',label:'장소 이름',placeholder:'예: 카페 이름 또는 관광지',required:true},{name:'rating',label:'별점',type:'select',value:'5',options:[1,2,3,4,5].map(n=>({value:String(n),label:'★'.repeat(n)+' ('+n+'점)'}))},{name:'visitDate',label:'방문 날짜',type:'date'},{name:'price',label:'가격대 (선택)',placeholder:'예: 1인 약 1,500엔'},{name:'url',label:'지도·장소 링크 (선택)',type:'text',placeholder:'https://...'},{name:'author',label:'작성자',placeholder:'이름 또는 별명'},{name:'body',label:'리뷰',type:'textarea',placeholder:'맛, 분위기, 좋았던 점과 아쉬웠던 점을 적어줘.',required:true}];}
-function packingFields(){return [{name:'scope',label:'준비물 구분',type:'select',value:'shared',options:[{value:'shared',label:'공동 준비물'},{value:'personal',label:'개인 준비물'}]},{name:'item',label:'준비물',placeholder:'예: 보조배터리',required:true},{name:'owner',label:'담당자 (개인 준비물인 경우)',placeholder:'예: 민지'},{name:'category',label:'분류',type:'select',value:'기타',options:['의류','세면·위생','전자기기','상비약','서류·금전','기타'].map(x=>({value:x,label:x}))},{name:'note',label:'메모 (선택)',placeholder:'수량이나 챙길 때 참고할 점'}];}
+function renderShopping(){
+  let arr=[...(state.shopping||[])].sort((a,b)=>{
+    const rank={wanted:0,looking:1,unavailable:2,purchased:3};
+    return (rank[a.status]??0)-(rank[b.status]??0)||String(a.item||'').localeCompare(String(b.item||''),'ko');
+  });
+  if(shoppingFilter!=='all')arr=arr.filter(x=>x.scope===shoppingFilter);
+  const statusLabel={wanted:'구매 요청',looking:'찾는 중',unavailable:'아직 못 찾음',purchased:'구매 완료'};
+  $('#shopping-list').innerHTML=arr.length?arr.map(x=>{
+    const bought=x.status==='purchased';
+    const scope=x.scope==='shared'?'공동 구매':'개인 구매';
+    const people=[x.requestedBy?`요청 ${esc(x.requestedBy)}`:'',x.buyer?`구매 담당 ${esc(x.buyer)}`:''].filter(Boolean).join(' · ');
+    return `<article class="tool-card shopping-card"><div class="tool-card-head"><div class="tool-card-title">${esc(x.item)}</div><span class="tool-badge ${bought?'done':(x.status==='unavailable'?'hold':'warn')}">${statusLabel[x.status]||'구매 요청'}</span></div><div class="tool-card-meta">${scope}${x.quantity?' · 수량 '+esc(x.quantity):''}${people?' · '+people:''}</div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="soft small" data-toggle-shopping="${esc(x.id)}">${bought?'구매 상태 되돌리기':'구매 완료로 표시'}</button><button class="outline small" data-edit-shopping="${esc(x.id)}">수정</button><button class="danger small" data-delete-shopping="${esc(x.id)}">삭제</button></div></article>`;
+  }).join(''):empty('쇼핑 리스트가 비어 있어.','필요한 물건을 올려두면 친구들이 다른 가게에서도 함께 찾아줄 수 있어!','🛍️');
+}
+function shoppingFields(){return [
+  {name:'scope',label:'구매 구분',type:'select',value:'shared',options:[{value:'shared',label:'공동 구매'},{value:'personal',label:'개인 구매'}]},
+  {name:'item',label:'구매할 물건',placeholder:'예: 한정판 과자, 선물용 키링',required:true},
+  {name:'quantity',label:'수량 (선택)',placeholder:'예: 2개'},
+  {name:'requestedBy',label:'요청자',placeholder:'예: 민지 (개인 구매는 필수)'},
+  {name:'buyer',label:'구매 담당자 (선택)',placeholder:'예: 지수 / 먼저 찾은 친구'},
+  {name:'status',label:'진행 상태',type:'select',value:'wanted',options:[{value:'wanted',label:'구매 요청'},{value:'looking',label:'찾는 중'},{value:'unavailable',label:'아직 못 찾음'},{value:'purchased',label:'구매 완료'}]},
+  {name:'note',label:'메모 (선택)',type:'textarea',placeholder:'색상·사이즈·가격대·찾아본 가게 등'}
+];}
+function addOrEditShoppingItem(item){
+  openModal(item?'쇼핑 항목 수정':'쇼핑 항목 추가',shoppingFields(),item||{scope:'shared',status:'wanted'},async v=>{
+    await api('saveShoppingItem',accessCode,{...v,id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()});
+    await afterSave();toast('쇼핑 리스트를 친구들과 공유했어!');
+  });
+}
+
+function packingFields(){return [{name:'scope',label:'준비물 구분' ,type:'select',value:'shared',options:[{value:'shared',label:'공동 준비물'},{value:'personal',label:'개인 준비물'}]},{name:'item',label:'준비물',placeholder:'예: 보조배터리',required:true},{name:'owner',label:'담당자 (개인 준비물인 경우)',placeholder:'예: 민지'},{name:'category',label:'분류',type:'select',value:'기타',options:['의류','세면·위생','전자기기','상비약','서류·금전','기타'].map(x=>({value:x,label:x}))},{name:'note',label:'메모 (선택)',placeholder:'수량이나 챙길 때 참고할 점'}];}
 function reservationFields(){return [{name:'category',label:'예약 종류',type:'select',value:'stay',options:[{value:'stay',label:'숙소'},{value:'restaurant',label:'식당'},{value:'transport',label:'교통'},{value:'ticket',label:'여행 티켓'},{value:'activity',label:'체험·액티비티'},{value:'other',label:'기타'}]},{name:'name',label:'예약 항목 이름',placeholder:'예: 호텔 이름 / 식당 이름',required:true},{name:'date',label:'이용 날짜',type:'date'},{name:'status',label:'예약 상태',type:'select',value:'needed',options:[{value:'needed',label:'확인 필요 / 미예약'},{value:'reserved',label:'예약 완료'},{value:'paid',label:'결제 완료'},{value:'cancelled',label:'취소'}]},{name:'owner',label:'담당자',placeholder:'예약 확인 담당자'},{name:'url',label:'예약 페이지 링크 (선택)',type:'text',placeholder:'https://...'},{name:'note',label:'예약 메모',type:'textarea',placeholder:'예약자 이름, 인원, 예약번호 일부 등 참고사항'}];}
 function expenseFields(){return [{name:'scope',label:'지출 구분',type:'select',value:'shared',options:[{value:'shared',label:'공용 지출'},{value:'personal',label:'개인 지출'}]},{name:'description',label:'지출 내용',placeholder:'예: 공항에서 숙소까지 택시',required:true},{name:'amount',label:'금액 (원)',type:'number',step:'1',placeholder:'예: 25000',required:true},{name:'category',label:'분류',type:'select',value:'교통',options:['교통','숙박','식비','관광·티켓','쇼핑','기타'].map(x=>({value:x,label:x}))},{name:'date',label:'지출 날짜',type:'date'},{name:'owner',label:'개인 지출자 (개인 지출인 경우)',placeholder:'예: 민지'},{name:'payer',label:'결제한 사람 (선택)',placeholder:'예: 민지'}];}
 function taskFields(){return [{name:'title',label:'할 일',placeholder:'예: 여권 유효기간 확인',required:true},{name:'assignee',label:'담당자',placeholder:'예: 민지'},{name:'dueDate',label:'기한',type:'date'},{name:'status',label:'상태',type:'select',value:'pending',options:[{value:'pending',label:'미완'},{value:'done',label:'완료'},{value:'hold',label:'보류'}]},{name:'note',label:'메모',type:'textarea',placeholder:'세부 내용이나 준비 사항'}];}
@@ -1061,9 +1099,8 @@ $('#board-list').addEventListener('click',async e=>{
 
 $('#add-review').onclick=()=>addOrEditReview();
 $('#reviews-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-review]')?.dataset.editReview,del=e.target.closest('[data-delete-review]')?.dataset.deleteReview;if(ed)addOrEditReview(getById(state.reviews,ed));if(del&&confirm('이 장소 리뷰를 삭제할까?')){try{await api('deleteReview',accessCode,del);await afterSave();toast('리뷰를 삭제했어.');}catch(err){toast(err.message);}}});
-$('#add-packing').onclick=()=>addOrEditPacking();
-$('#packing-list').addEventListener('change',async e=>{const input=e.target.closest('[data-toggle-packing]');if(!input)return;const item=getById(state.packing,input.dataset.togglePacking);if(!item)return;try{await api('savePackingItem',accessCode,{...item,checked:input.checked});await afterSave();toast(input.checked?'준비 완료로 체크했어!':'체크를 해제했어.');}catch(err){toast(err.message);}});
-$('#packing-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-packing]')?.dataset.editPacking,del=e.target.closest('[data-delete-packing]')?.dataset.deletePacking;if(ed)addOrEditPacking(getById(state.packing,ed));if(del&&confirm('이 준비물을 삭제할까?')){try{await api('deletePackingItem',accessCode,del);await afterSave();toast('준비물을 삭제했어.');}catch(err){toast(err.message);}}});
+$('#add-shopping').onclick=()=>addOrEditShoppingItem();
+$('#shopping-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-shopping]')?.dataset.editShopping,del=e.target.closest('[data-delete-shopping]')?.dataset.deleteShopping,toggle=e.target.closest('[data-toggle-shopping]')?.dataset.toggleShopping;if(ed)addOrEditShoppingItem(getById(state.shopping,ed));if(del&&confirm('이 쇼핑 항목을 삭제할까?')){try{await api('deleteShoppingItem',accessCode,del);await afterSave();toast('쇼핑 항목을 삭제했어.');}catch(err){toast(err.message);}}if(toggle){const item=getById(state.shopping,toggle);if(!item)return;try{await api('saveShoppingItem',accessCode,{...item,status:item.status==='purchased'?'wanted':'purchased'});await afterSave();toast(item.status==='purchased'?'구매 요청 상태로 되돌렸어.':'구매 완료로 표시했어!');}catch(err){toast(err.message);}}});
 $('#add-reservation').onclick=()=>addOrEditReservation();
 $('#reservations-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-reservation]')?.dataset.editReservation,del=e.target.closest('[data-delete-reservation]')?.dataset.deleteReservation;if(ed)addOrEditReservation(getById(state.reservations,ed));if(del&&confirm('이 예약 기록을 삭제할까?')){try{await api('deleteReservation',accessCode,del);await afterSave();toast('예약 기록을 삭제했어.');}catch(err){toast(err.message);}}});
 $('#add-expense').onclick=()=>addOrEditExpense();
@@ -1074,10 +1111,10 @@ $('#add-mate').onclick=()=>addOrEditMate();
 $('#mates-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-mate]')?.dataset.editMate,del=e.target.closest('[data-delete-mate]')?.dataset.deleteMate;if(ed)addOrEditMate(getById(state.mates,ed));if(del&&confirm('이 여행 메이트 정보를 삭제할까?')){try{await api('deleteMate',accessCode,del);await afterSave();toast('여행 메이트를 삭제했어.');}catch(err){toast(err.message);}}});
 document.querySelectorAll('[data-tool-tab]').forEach(b=>b.addEventListener('click',()=>toolTabSwitch(b.dataset.toolTab)));
 document.querySelectorAll('[data-review-filter]').forEach(b=>b.addEventListener('click',()=>{reviewFilter=b.dataset.reviewFilter;document.querySelectorAll('[data-review-filter]').forEach(x=>x.classList.toggle('active',x===b));renderReviews();}));
-document.querySelectorAll('[data-packing-filter]').forEach(b=>b.addEventListener('click',()=>{packingFilter=b.dataset.packingFilter;document.querySelectorAll('[data-packing-filter]').forEach(x=>x.classList.toggle('active',x===b));renderPacking();}));
+document.querySelectorAll('[data-shopping-filter]').forEach(b=>b.addEventListener('click',()=>{shoppingFilter=b.dataset.shoppingFilter;document.querySelectorAll('[data-shopping-filter]').forEach(x=>x.classList.toggle('active',x===b));renderShopping();}));
 document.querySelectorAll('[data-expense-filter]').forEach(b=>b.addEventListener('click',()=>{expenseFilter=b.dataset.expenseFilter;document.querySelectorAll('[data-expense-filter]').forEach(x=>x.classList.toggle('active',x===b));renderExpenses();}));
 document.querySelectorAll('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{taskFilter=b.dataset.taskFilter;document.querySelectorAll('[data-task-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTasks();}));
-$('#home-tools').addEventListener('click',e=>{const button=e.target.closest('[data-open-tools]');if(button){showPage('tools');toolTabSwitch(button.dataset.openTools||'packing');}});
+$('#home-tools').addEventListener('click',e=>{const button=e.target.closest('[data-open-tools]');if(button){showPage('tools');toolTabSwitch(button.dataset.openTools||'shopping');}});
 document.querySelectorAll('[data-panel-go]').forEach(panel=>{const go=()=>showPage(panel.dataset.panelGo);panel.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea'))return;go();});panel.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===panel){e.preventDefault();go();}});});
 function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]||'');r.onerror=()=>reject(r.error||new Error('파일을 읽지 못했어.'));r.readAsDataURL(blob);});}
 function base64ToBytes(raw){const bin=atob(raw||'');const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
@@ -1163,15 +1200,51 @@ async function uploadSelectedMedia(files,captionValues){
   finally{mediaUploadBusy=false;if(uploadButton){uploadButton.removeAttribute('aria-busy');uploadButton.style.pointerEvents='';}}
 }
 let pendingAlbumCaptionFiles=[];
-function closeAlbumCaptionDialog(){const wrap=$('#album-caption-wrap');if(wrap){wrap.classList.remove('show');wrap.setAttribute('aria-hidden','true');}pendingAlbumCaptionFiles=[];}
-function openAlbumCaptionDialog(files){
-  pendingAlbumCaptionFiles=[...files];
+let pendingAlbumCaptionEditId='';
+function closeAlbumCaptionDialog(){const wrap=$('#album-caption-wrap');if(wrap){wrap.classList.remove('show');wrap.setAttribute('aria-hidden','true');}pendingAlbumCaptionFiles=[];pendingAlbumCaptionEditId='';}
+function openAlbumCaptionEditDialog(item){
+  pendingAlbumCaptionFiles=[];pendingAlbumCaptionEditId=String(item.id);
   const wrap=$('#album-caption-wrap'),fields=$('#album-caption-fields');
-  fields.innerHTML=files.map((file,index)=>{const mime=getAlbumFileMime(file),isVideo=mime.startsWith('video/');return `<section class="album-caption-file"><div class="album-caption-file-head"><span class="album-caption-file-icon">${isVideo?'▶':'▧'}</span><div class="album-caption-file-name">${index+1}. ${esc(file.name|| (isVideo?'동영상':'사진'))}</div></div><textarea name="caption_${index}" maxlength="200" placeholder="예: 바닷가에서 둘이 찍은 사진" aria-label="${index+1}번 파일 설명"></textarea><div class="album-caption-counter">선택 사항 · 최대 200자</div></section>`;}).join('');
-  $('#album-caption-title').textContent=`${files.length}개 파일의 설명`;
+  fields.innerHTML=`<section class="album-caption-file"><div class="album-caption-file-head"><span class="album-caption-file-icon">✎</span><div class="album-caption-file-name">${esc(item.caption?'사진 설명':'설명 없는 사진')}</div></div><textarea name="caption_edit" maxlength="200" placeholder="사진이나 동영상 설명을 적어줘." aria-label="미디어 설명 수정">${esc(item.caption||'')}</textarea><div class="album-caption-counter">최대 200자 · 비워두면 설명이 삭제돼.</div></section>`;
+  $('#album-caption-title').textContent='설명 수정';$('#album-caption-submit').textContent='설명 저장';
   wrap.classList.add('show');wrap.setAttribute('aria-hidden','false');
   setTimeout(()=>fields.querySelector('textarea')?.focus({preventScroll:true}),80);
 }
+function openAlbumCaptionDialog(files){
+  pendingAlbumCaptionEditId='';pendingAlbumCaptionFiles=[...files];
+  const wrap=$('#album-caption-wrap'),fields=$('#album-caption-fields');
+  fields.innerHTML=files.map((file,index)=>{const mime=getAlbumFileMime(file),isVideo=mime.startsWith('video/');return `<section class="album-caption-file"><div class="album-caption-file-head"><span class="album-caption-file-icon">${isVideo?'▶':'▧'}</span><div class="album-caption-file-name">${index+1}. ${esc(file.name|| (isVideo?'동영상':'사진'))}</div></div><textarea name="caption_${index}" maxlength="200" placeholder="예: 바닷가에서 둘이 찍은 사진" aria-label="${index+1}번 파일 설명"></textarea><div class="album-caption-counter">선택 사항 · 최대 200자</div></section>`;}).join('');
+  $('#album-caption-title').textContent=`${files.length}개 파일의 설명`;$('#album-caption-submit').textContent='설명 저장 후 업로드';
+  wrap.classList.add('show');wrap.setAttribute('aria-hidden','false');
+  setTimeout(()=>fields.querySelector('textarea')?.focus({preventScroll:true}),80);
+}
+async function replaceAlbumImage(file,mediaId){
+  const item=getById(state.media,mediaId);if(!item)throw new Error('교체할 사진을 찾을 수 없어.');
+  if(!isAlbumMediaFile(file)||!getAlbumFileMime(file).startsWith('image/'))throw new Error('교체할 사진 파일을 선택해줘.');
+  if(file.size>100*1024*1024)throw new Error('파일 하나당 최대 100MB까지 올릴 수 있어.');
+  if(mediaUploadBusy)throw new Error('다른 미디어 업로드가 진행 중이야. 완료 후 다시 시도해줘.');
+  mediaUploadBusy=true;galleryReplacementBusy.add(String(mediaId));renderGallery();
+  const status=$('#media-upload-status');if(status){status.classList.add('uploading');status.textContent='새 사진 미리보기 준비 중…';}
+  let upload=null;
+  try{
+    const thumb=await makeThumbBlob(file),thumbnailBase64=thumb?await blobToBase64(thumb):'';
+    upload=await api('beginMediaReplacement',accessCode,mediaId,{fileName:file.name,mimeType:getAlbumFileMime(file),size:file.size},{thumbnailBase64,thumbnailMimeType:thumb?.type||'image/webp'});
+    const chunkSize=Number(upload.chunkSize)||4*1024*1024,totalChunks=Math.ceil(file.size/chunkSize);let nextIndex=0,completedBytes=0;
+    const worker=async()=>{while(true){const index=nextIndex++;if(index>=totalChunks)return;const offset=index*chunkSize,blob=file.slice(offset,Math.min(file.size,offset+chunkSize)),b64=await blobToBase64(blob);await api('uploadFileChunk',accessCode,upload.uploadId,offset,b64);completedBytes+=blob.size;const pct=Math.min(100,Math.round(completedBytes/file.size*100));if(status)status.textContent=`사진 교체 중 · ${pct}%`;setSyncStatus(`사진 교체 중 ${pct}%`);}};
+    await Promise.all(Array.from({length:Math.min(3,totalChunks)},()=>worker()));
+    await api('completeMediaReplacement',accessCode,upload.uploadId);
+    galleryDataCache.delete(String(mediaId));galleryThumbCache.delete(String(mediaId));
+    const localThumb=galleryLocalPreviewCache.get(String(mediaId));if(localThumb&&String(localThumb).startsWith('blob:'))URL.revokeObjectURL(localThumb);galleryLocalPreviewCache.delete(String(mediaId));
+    await afterSave();renderGallery();toast('사진을 새 이미지로 교체했어! 설명과 등록 정보는 그대로 유지했어.');
+  }catch(err){if(upload?.uploadId){try{await api('failMediaUpload',accessCode,upload.uploadId,String(err?.message||err));}catch(_){}}throw err;
+  }finally{galleryReplacementBusy.delete(String(mediaId));mediaUploadBusy=false;if(status){status.classList.remove('uploading');status.textContent='';}renderGallery();}
+}
+
+$('#media-replace-input').addEventListener('change',async e=>{
+  const file=e.currentTarget.files?.[0],mediaId=pendingReplaceMediaId;e.currentTarget.value='';pendingReplaceMediaId='';if(!file||!mediaId)return;
+  try{await replaceAlbumImage(file,mediaId);}catch(err){toast(err.message||'사진을 교체하지 못했어. 기존 사진은 유지돼.');}
+});
+
 $('#media-upload').addEventListener('change',e=>{
   const files=Array.from(e.currentTarget.files||[]);e.currentTarget.value='';
   if(!files.length)return;
@@ -1186,7 +1259,14 @@ $('#album-caption-close').addEventListener('click',closeAlbumCaptionDialog);
 $('#album-caption-cancel').addEventListener('click',closeAlbumCaptionDialog);
 $('#album-caption-wrap').addEventListener('click',e=>{if(e.target.id==='album-caption-wrap')closeAlbumCaptionDialog();});
 $('#album-caption-form').addEventListener('submit',e=>{
-  e.preventDefault();if(!pendingAlbumCaptionFiles.length)return;
+  e.preventDefault();
+  if(pendingAlbumCaptionEditId){
+    const mediaId=pendingAlbumCaptionEditId,fd=new FormData(e.currentTarget),caption=String(fd.get('caption_edit')||'').trim().slice(0,200);
+    closeAlbumCaptionDialog();
+    (async()=>{try{await api('updateMediaCaption',accessCode,mediaId,caption);await afterSave();toast('사진 설명을 수정했어!');}catch(err){toast(err.message||'설명을 수정하지 못했어.');}})();
+    return;
+  }
+  if(!pendingAlbumCaptionFiles.length)return;
   const files=[...pendingAlbumCaptionFiles],fd=new FormData(e.currentTarget),values={};
   files.forEach((file,index)=>{values[`caption_${index}`]=String(fd.get(`caption_${index}`)||'').trim().slice(0,200);});
   closeAlbumCaptionDialog();
@@ -1195,6 +1275,10 @@ $('#album-caption-form').addEventListener('submit',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#album-caption-wrap')?.classList.contains('show'))closeAlbumCaptionDialog();});
 $('#gallery-list').addEventListener('click',async e=>{
+  const editCaption=e.target.closest('[data-edit-media-caption]')?.dataset.editMediaCaption;
+  if(editCaption){const item=getById(state.media,editCaption);if(item)openAlbumCaptionEditDialog(item);return;}
+  const replace=e.target.closest('[data-replace-media]')?.dataset.replaceMedia;
+  if(replace){const item=getById(state.media,replace);if(!item)return;pendingReplaceMediaId=String(item.id);const picker=$('#media-replace-input');picker.value='';picker.click();return;}
   const save=e.target.closest('[data-save-original]')?.dataset.saveOriginal;
   if(save){
     const item=getById(state.media,save);if(!item)return;if(item.hasOriginal===false){toast('원본 업로드가 아직 끝나지 않았어. 미리보기는 먼저 볼 수 있어!');return;}
@@ -1250,7 +1334,7 @@ $('#delete-workspace').onclick=()=>{
 $('#edit-access-code').onclick=()=>openModal('이 여행 공간의 초대 코드 변경',[{name:'newCode',label:'새 초대 코드',placeholder:'8자 이상, 기억하기 쉬운 코드',required:true,help:'코드는 대소문자를 구분하지 않아. 변경 즉시 예전 코드는 사용할 수 없어.'},{name:'confirmCode',label:'새 코드 다시 입력',placeholder:'새 코드를 한 번 더 입력해줘.',required:true}],{},async v=>{if(v.newCode.trim().toUpperCase()!==v.confirmCode.trim().toUpperCase())throw new Error('두 코드가 서로 달라.');if(v.newCode.trim().length<8)throw new Error('초대 코드는 8자 이상으로 설정해줘.');const old=accessCode;const next=v.newCode.trim().toUpperCase();await api('changeAccessCode',old,next);forgetSpace(old);accessCode=next;rememberSpace(accessCode,state.workspace,state.settings);applySettings();toast('초대 코드를 변경했어. 참여자들에게 새 코드를 알려줘!');});
 $('#copy-workspace-code').onclick=()=>navigator.clipboard?.writeText(accessCode).then(()=>toast('초대 코드를 복사했어!'));
 $('#copy-invite-link').onclick=async()=>{const url=new URL(location.href);url.search='';url.searchParams.set('server',API_ENDPOINT);url.searchParams.set('code',accessCode);try{await navigator.clipboard.writeText(url.href);toast('관리자 저장소 주소와 초대 코드가 포함된 링크를 복사했어!');}catch(e){prompt('친구에게 보낼 초대 링크를 복사해줘.',url.href);}};
-$('#clear-data').onclick=async()=>{if(!confirm('현재 여행의 일정·링크·게시글·앨범·리뷰·준비물·예약·가계부·할 일을 모든 친구의 화면에서 삭제할까?'))return;if(!confirm('삭제한 내용은 되돌릴 수 없어. 계속할까?'))return;try{await api('clearTripContent',accessCode);await afterSave();toast('현재 여행 공간의 모든 기록을 초기화했어.');}catch(e){toast(e.message);}};
+$('#clear-data').onclick=async()=>{if(!confirm('현재 여행의 일정·링크·게시글·앨범·리뷰·쇼핑 리스트·예약·가계부·할 일을 모든 친구의 화면에서 삭제할까?'))return;if(!confirm('삭제한 내용은 되돌릴 수 없어. 계속할까?'))return;try{await api('clearTripContent',accessCode);await afterSave();toast('현재 여행 공간의 모든 기록을 초기화했어.');}catch(e){toast(e.message);}};
 $('#refresh-now').onclick=()=>reloadData(false).catch(()=>{});
 function refreshOnForeground(){if(!accessCode||document.visibilityState!=='visible')return;if(Date.now()-lastForegroundSyncAt<8000)return;lastForegroundSyncAt=Date.now();reloadData(true).catch(()=>{});}
 window.addEventListener('focus',refreshOnForeground);
