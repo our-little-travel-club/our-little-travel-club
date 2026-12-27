@@ -71,8 +71,8 @@ button,.file-label,a.open-link{transition:transform .13s ease,filter .13s ease,b
 button:active,.file-label:active{transform:scale(.965);filter:brightness(.94);}
 button:focus-visible,.file-label:focus-within,a:focus-visible{outline:3px solid #9dbb9b;outline-offset:2px;}
 button:disabled{opacity:.58;cursor:wait;transform:none!important;}
-#modal-submit.busy{display:inline-flex;align-items:center;gap:8px;}
-#modal-submit.busy:before{content:"";width:12px;height:12px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;animation:olc-spin .7s linear infinite;}
+#modal-submit.busy,#gate-form button.is-loading{display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+#modal-submit.busy:before,#gate-form button.is-loading:before{content:"";width:12px;height:12px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;animation:olc-spin .7s linear infinite;flex:none;}
 @keyframes olc-spin{to{transform:rotate(360deg)}}
 .media-view img{cursor:zoom-in;transition:transform .2s ease;}
 .media-view img:active{transform:scale(.985);}
@@ -337,7 +337,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const defaults=()=>({settings:{title:'우리들의 여행 아지트',destination:'여행지 미정',subtitle:'설레는 마음만 챙겨서 떠나자. 우리끼리 모으는 여행의 기록과 작고 확실한 행복들.',purpose:'우리만의 여행',startDate:'',endDate:'',people:5,accent:'#285846',paper:'#f5f3eb',card:'#fffefa',fontChoice:'system',fontFileName:'',bannerAssetId:'',fontAssetId:'',bannerData:'',fontData:'',adminPinEnabled:false},schedule:[],links:[],posts:[],media:[],reviews:[],packing:[],reservations:[],expenses:[],tasks:[],comments:[],mates:[]});
-let state={...defaults(),workspace:null},currentPage='home',modalSave=null,boardFilter='all',toolTab='mates',reviewFilter='all',packingFilter='all',expenseFilter='all',taskFilter='all',adminUnlocked=false,accessCode='',syncTimer=null,galleryToken=0,afterSaveTimer=null;
+let state={...defaults(),workspace:null},currentPage=(()=>{try{const p=sessionStorage.getItem('oltc_last_page_v2');return ['home','schedule','tools','links','album','more'].includes(p)?p:'home';}catch(e){return 'home';}})(),modalSave=null,boardFilter='all',toolTab='mates',reviewFilter='all',packingFilter='all',expenseFilter='all',taskFilter='all',adminUnlocked=false,accessCode='',syncTimer=null,galleryToken=0,afterSaveTimer=null;
 const galleryDataCache=new Map();
 let hasServer=false;
 // 이 주소는 동기화 통신에만 내부적으로 사용하며 화면에는 표시하지 않습니다.
@@ -423,18 +423,114 @@ async function remoteApi(method,args){
   }catch(error){setSyncStatus('저장 실패 · 다시 시도해줘',true);throw error;}
 }
 function api(method,...args){
-  const runner=getAppsScriptRunner();
+  const runner=getAppsScriptRunner();let request;
   if(runner){
-    return new Promise((resolve,reject)=>{
-      try{
-        const call=runner.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e&&e.message?e.message:String(e))));
-        call[method](...args);
-      }catch(e){reject(e);}
+    request=new Promise((resolve,reject)=>{
+      try{const call=runner.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e&&e.message?e.message:String(e))));call[method](...args);}
+      catch(e){reject(e);}
     });
+  }else{
+    // Static GitHub Pages deployment uses the private POST + JSONP receipt channel.
+    request=remoteApi(method,args);
   }
-  // 다운로드한 OurLittleTravelClub.html을 더블클릭해도 내부 API로 공유 서버와 통신합니다.
-  return remoteApi(method,args);
+  return request.then(result=>{if(!READ_API_METHODS.has(method))applyWriteResult(method,args,result);return result;});
 }
+
+// Version 2: keep a small local snapshot of each visited trip. It contains
+// metadata/text only (never photo/video blobs) and is shown immediately on return.
+const SNAPSHOT_DB_NAME='oltc_workspace_snapshots_v2', SNAPSHOT_STORE='spaces';
+function snapshotKey(code=accessCode,server=API_ENDPOINT){
+  const raw=normalizeServerEndpoint(server)||String(server||'');
+  const source=raw+'|'+normalizeSpaceCode(code);let hash=2166136261;
+  for(let i=0;i<source.length;i++){hash^=source.charCodeAt(i);hash=Math.imul(hash,16777619);}
+  return 'space_'+(hash>>>0).toString(36);
+}
+function openSnapshotDb(){return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('IndexedDB unavailable'));return;}
+  const request=indexedDB.open(SNAPSHOT_DB_NAME,1);
+  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(SNAPSHOT_STORE))db.createObjectStore(SNAPSHOT_STORE,{keyPath:'key'});};
+  request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('snapshot DB open failed'));
+});}
+async function readLocalSnapshot(code,server){
+  const key=snapshotKey(code,server);let indexedRecord=null,fallbackRecord=null;
+  try{const db=await openSnapshotDb();indexedRecord=await new Promise((resolve,reject)=>{const tx=db.transaction(SNAPSHOT_STORE,'readonly');const req=tx.objectStore(SNAPSHOT_STORE).get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});db.close();}catch(e){}
+  try{const raw=localStorage.getItem('oltc_snapshot_fallback_'+key);fallbackRecord=raw?JSON.parse(raw):null;}catch(e){}
+  const record=Number(fallbackRecord?.savedAt||0)>Number(indexedRecord?.savedAt||0)?fallbackRecord:indexedRecord;
+  return record&&record.state?record:null;
+}
+let snapshotWriteTimer=null;
+function makeLocalSnapshotRecord(){
+  if(!accessCode||!state.workspace)return null;
+  const safeState={...state,settings:{...state.settings,bannerData:'',fontData:''}};
+  return {key:snapshotKey(),savedAt:Date.now(),state:safeState,view:{page:currentPage,hubView,toolTab,linkCategoryFilter}};
+}
+async function persistLocalSnapshotNow(){
+  const record=makeLocalSnapshotRecord();if(!record)return;
+  clearTimeout(snapshotWriteTimer);snapshotWriteTimer=null;
+  const raw=JSON.stringify(record);
+  try{const db=await openSnapshotDb();await new Promise((resolve,reject)=>{const tx=db.transaction(SNAPSHOT_STORE,'readwrite');tx.objectStore(SNAPSHOT_STORE).put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('snapshot transaction aborted'));});db.close();}
+  catch(e){if(raw.length<1800000){try{localStorage.setItem('oltc_snapshot_fallback_'+record.key,raw);}catch(_){}}}
+}
+function saveLocalSnapshot(){
+  if(!accessCode||!state.workspace)return;
+  clearTimeout(snapshotWriteTimer);
+  snapshotWriteTimer=setTimeout(()=>persistLocalSnapshotNow().catch(e=>console.warn('Local snapshot save failed:',e)),80);
+}
+// A pagehide fallback protects the latest page and saved text if a user refreshes
+// before the debounced IndexedDB transaction has finished.
+window.addEventListener('pagehide',()=>{
+  try{const record=makeLocalSnapshotRecord();if(!record)return;const raw=JSON.stringify(record);if(raw.length<1800000)localStorage.setItem('oltc_snapshot_fallback_'+record.key,raw);}catch(e){}
+});
+function restoreSnapshotToScreen(record,code){
+  if(!record||!record.state||!record.state.workspace)return false;
+  const d=defaults();state={...d,...record.state,settings:{...d.settings,...(record.state.settings||{})}};
+  ['schedule','links','posts','media','reviews','packing','reservations','expenses','tasks','comments','mates'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+  state.schedule=state.schedule.map(normalizeScheduleRecord);
+  const page=record.view?.page||currentPage;currentPage=['home','schedule','tools','links','album','more'].includes(page)?page:'home';
+  if(record.view){hubView=record.view.hubView||hubView;toolTab=record.view.toolTab||toolTab;linkCategoryFilter=record.view.linkCategoryFilter||linkCategoryFilter;}
+  accessCode=normalizeSpaceCode(code);applySettings();
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+currentPage));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===(currentPage==='admin'?'more':currentPage)));
+  renderPage(currentPage);openApp();rememberSpace(accessCode,state.workspace,state.settings);
+  setSyncStatus('저장된 화면 표시 · 최신 정보 확인 중');return true;
+}
+function applyWriteResult(method,args,result){
+  const saveMap={
+    saveSchedule:'schedule',saveLink:'links',createPost:'posts',saveComment:'comments',saveMate:'mates',
+    saveReview:'reviews',uploadMedia:'media',savePackingItem:'packing',saveReservation:'reservations',saveExpense:'expenses',saveTask:'tasks',completeMediaUpload:'media'
+  };
+  const removeMap={
+    deleteSchedule:'schedule',deleteLink:'links',deleteMate:'mates',deleteReview:'reviews',deletePackingItem:'packing',
+    deleteReservation:'reservations',deleteExpense:'expenses',deleteTask:'tasks',deleteMedia:'media'
+  };
+  let changed=false;
+  if(saveMap[method]&&result&&typeof result==='object'){
+    const key=saveMap[method],item=result,arr=[...(state[key]||[])],index=arr.findIndex(x=>String(x.id)===String(item.id));
+    if(index>=0)arr[index]={...arr[index],...item};else arr.unshift(item);state[key]=arr;changed=true;
+  }else if(removeMap[method]){
+    const key=removeMap[method],target=String(args[1]||'');state[key]=(state[key]||[]).filter(x=>String(x.id)!==target);changed=true;
+    if(method==='deleteMedia'){galleryDataCache.delete(target);galleryThumbCache?.delete?.(target);}
+  }else if(method==='deletePost'){
+    const target=String(args[1]||'');state.posts=state.posts.filter(x=>String(x.id)!==target);state.comments=state.comments.filter(x=>String(x.postId)!==target);changed=true;
+  }else if(method==='deleteComment'){
+    const target=String(args[1]||''),remove=new Set([target]);let added=true;
+    while(added){added=false;state.comments.forEach(x=>{if(remove.has(String(x.parentId))&&!remove.has(String(x.id))){remove.add(String(x.id));added=true;}});}
+    state.comments=state.comments.filter(x=>!remove.has(String(x.id)));changed=true;
+  }else if(method==='saveTripSettings'&&result&&typeof result==='object'){
+    state.settings={...state.settings,...result};applySettings();changed=true;
+  }else if(method==='uploadAsset'&&result&&result.id){
+    const kind=args[1],payload=args[2]||{};if(kind==='banner'){state.settings.bannerAssetId=result.id;state.settings.bannerData=payload.base64?'data:'+(payload.mimeType||'image/jpeg')+';base64,'+payload.base64:'';}
+    else if(kind==='font'){state.settings.fontAssetId=result.id;state.settings.fontFileName=result.fileName||'';state.settings.fontData=payload.base64?'data:'+(payload.mimeType||'font/woff2')+';base64,'+payload.base64:'';}
+    applySettings();changed=true;
+  }else if(method==='removeAsset'){
+    const kind=args[1];if(kind==='banner'){state.settings.bannerAssetId='';state.settings.bannerData='';}else if(kind==='font'){state.settings.fontAssetId='';state.settings.fontFileName='';state.settings.fontData='';state.settings.fontChoice='system';}applySettings();changed=true;
+  }else if(method==='setAdminPin'&&result){state.settings.adminPinEnabled=!!result.adminPinEnabled;changed=true;
+  }else if(method==='clearTripContent'){
+    ['schedule','links','posts','media','reviews','packing','reservations','expenses','tasks','comments','mates'].forEach(k=>state[k]=[]);changed=true;
+  }
+  if(changed){try{renderPage(currentPage);}catch(e){console.warn('Local view update failed:',e);}saveLocalSnapshot();}
+}
+
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400);}
 function normalizeScheduleDate(value){
   if(value==null||value==='')return '';
@@ -465,7 +561,17 @@ function shade(hex){try{let h=hex.replace('#','');let n=parseInt(h,16);let r=Mat
 function setTheme(){const s=state.settings;document.documentElement.style.setProperty('--green',s.accent||'#285846');document.documentElement.style.setProperty('--green2',shade(s.accent||'#285846'));document.documentElement.style.setProperty('--paper',s.paper||'#f5f3eb');document.documentElement.style.setProperty('--card',s.card||'#fffefa');let f='"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';if(s.fontChoice==='serif')f='Georgia,"Noto Serif KR",serif';if(s.fontChoice==='rounded')f='"Arial Rounded MT Bold","Apple SD Gothic Neo",system-ui,sans-serif';if(s.fontChoice==='custom'&&s.fontData){let tag=document.getElementById('custom-font-style');if(!tag){tag=document.createElement('style');tag.id='custom-font-style';document.head.appendChild(tag);}tag.textContent=`@font-face{font-family:TravelCustomFont;src:url("${s.fontData}")}body{--font:TravelCustomFont,"Apple SD Gothic Neo",sans-serif}`;f='TravelCustomFont,"Apple SD Gothic Neo",sans-serif';}else{document.getElementById('custom-font-style')?.remove();}document.documentElement.style.setProperty('--font',f);}
 function applySettings(){const s=state.settings;setTheme();$('#brand-name').textContent=s.title||'우리들의 여행 아지트';$('#hero-title').textContent=s.title||'우리들의 여행 아지트';$('#hero-subtitle').textContent=s.subtitle||'';$('#hero-dates').textContent=dateRange();$('#hero-people').textContent=`👯 함께하는 ${s.people||5}명`;$('#hero-destination').textContent=`📍 ${s.destination||'여행지 미정'}`;$('#stat-people').textContent=`${s.people||5}명`;$('#stat-duration').textContent=s.startDate&&s.endDate?`${tripDays()-1}박 ${tripDays()}일`:'기간 미정';$('#stat-purpose').textContent=s.purpose||'우리만의 여행';const hero=$('#hero');if(s.bannerData){hero.style.backgroundImage=`url("${s.bannerData}")`;hero.classList.remove('no-image');}else{hero.style.backgroundImage='';hero.classList.add('no-image');}$('#admin-preview').innerHTML=`${esc(s.title||'우리들의 여행 아지트')} ✳<br><small style="font-size:10px;font-weight:600;opacity:.85">${esc(s.destination||'여행지 미정')} · 우리들의 작은 여행 아지트</small>`;const codeEl=$('#workspace-code-value');if(codeEl)codeEl.textContent=accessCode||'초대 코드 없음';document.title=(s.title||'우리들의 여행 아지트')+' · 여행 아지트';}
 function setSyncStatus(text,offline=false){const el=$('#sync-status');if(!el)return;el.textContent=(offline?'● ':'● ')+text;el.classList.toggle('offline',offline);}
-async function hydrateAssets(newSettings,oldSettings){const s=newSettings;const old=oldSettings||{};if(s.bannerAssetId&&s.bannerAssetId===old.bannerAssetId&&old.bannerData)s.bannerData=old.bannerData;else if(s.bannerAssetId){try{s.bannerData=await api('getAssetData',accessCode,'banner');}catch(e){console.warn('banner load',e);s.bannerData='';}}else s.bannerData='';if(s.fontAssetId&&s.fontAssetId===old.fontAssetId&&old.fontData)s.fontData=old.fontData;else if(s.fontAssetId){try{s.fontData=await api('getAssetData',accessCode,'font');}catch(e){console.warn('font load',e);s.fontData='';}}else s.fontData='';return s;}
+async function hydrateAssets(newSettings,oldSettings){
+  const s=newSettings,old=oldSettings||{};
+  const bannerPromise=s.bannerAssetId&&s.bannerAssetId===old.bannerAssetId&&old.bannerData
+    ? Promise.resolve(old.bannerData)
+    : (s.bannerAssetId?api('getAssetData',accessCode,'banner').catch(e=>{console.warn('banner load',e);return '';}):Promise.resolve(''));
+  const fontPromise=s.fontAssetId&&s.fontAssetId===old.fontAssetId&&old.fontData
+    ? Promise.resolve(old.fontData)
+    : (s.fontAssetId?api('getAssetData',accessCode,'font').catch(e=>{console.warn('font load',e);return '';}):Promise.resolve(''));
+  const [bannerData,fontData]=await Promise.all([bannerPromise,fontPromise]);
+  s.bannerData=bannerData;s.fontData=fontData;return s;
+}
 function normalizeSpaceCode(value){return String(value||'').trim().toUpperCase();}
 function getSavedSpaces(){
   let raw=[];try{const parsed=JSON.parse(localStorage.getItem('ourtrip_saved_spaces')||'[]');raw=Array.isArray(parsed)?parsed:[];}catch(e){}
@@ -506,25 +612,49 @@ function renderSavedSpaces(){
   box.innerHTML=list.map(x=>`<div class="saved-space"><div class="saved-space-copy"><b>${esc(x.title||'여행 공간')}</b><span>${esc(x.destination||'여행지 미정')}</span></div><div class="saved-space-actions"><button class="outline small" data-enter-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}">입장</button><button class="soft small" type="button" data-leave-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}" aria-label="${esc(x.title||'여행 공간')} 이 기기에서 나가기">나가기</button></div></div>`).join('');
 }
 let reloadInFlight=null,lastForegroundSyncAt=0;
-function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(accessCode&&document.visibilityState==='visible'&&!$('#modal-wrap').classList.contains('show'))reloadData(true).catch(()=>{});},90000);}
+function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(accessCode&&document.visibilityState==='visible'&&!$('#modal-wrap').classList.contains('show'))reloadData(true).catch(()=>{});},45000);}
 async function reloadData(silent=false){
   if(!accessCode)return;if(reloadInFlight)return reloadInFlight;
   const work=(async()=>{try{
-    const oldSettings=state.settings;const oldSnapshot=JSON.stringify({workspace:state.workspace,settings:{...oldSettings,bannerData:'',fontData:''},schedule:state.schedule,links:state.links,posts:state.posts,media:state.media,reviews:state.reviews,packing:state.packing,reservations:state.reservations,expenses:state.expenses,tasks:state.tasks,comments:state.comments,mates:state.mates});
-    const data=await api('getBootstrap',accessCode);const d=defaults();const next={...d,...data,settings:{...d.settings,...(data.settings||{})}};next.schedule=(Array.isArray(next.schedule)?next.schedule:[]).map(normalizeScheduleRecord);next.settings=await hydrateAssets(next.settings,oldSettings);
-    const newSnapshot=JSON.stringify({workspace:next.workspace,settings:{...next.settings,bannerData:'',fontData:''},schedule:next.schedule,links:next.links,posts:next.posts,media:next.media,reviews:next.reviews,packing:next.packing,reservations:next.reservations,expenses:next.expenses,tasks:next.tasks,comments:next.comments,mates:next.mates});
-    state=next;applySettings();if(oldSnapshot!==newSnapshot||!document.body.classList.contains('ready'))renderPage(currentPage);setSyncStatus('공유 동기화 완료');if(!silent)toast('현재 여행 공간을 동기화했어!');
+    const oldSettings=state.settings;
+    const data=await api('getBootstrap',accessCode);
+    const d=defaults(),next={...d,...data,settings:{...d.settings,...(data.settings||{})}};
+    next.schedule=(Array.isArray(next.schedule)?next.schedule:[]).map(normalizeScheduleRecord);
+    // Paint the useful text/data UI first. Banner and custom font bytes are optional
+    // decoration and are fetched in parallel after the workspace is already usable.
+    state=next;applySettings();
+    // Do not stringify/compare every dataset on the main thread. Re-render only
+    // the currently visible page; background sync is intentionally cheap on mobile.
+    renderPage(currentPage);
+    setSyncStatus('공유 데이터 동기화 완료');saveLocalSnapshot();
+    const requestCode=accessCode,workspaceId=next.workspace?.id;
+    hydrateAssets(next.settings,oldSettings).then(hydrated=>{
+      if(accessCode===requestCode&&state.workspace?.id===workspaceId){state.settings={...state.settings,bannerData:hydrated.bannerData,fontData:hydrated.fontData};applySettings();saveLocalSnapshot();}
+    }).catch(e=>console.warn('Optional trip assets could not be refreshed:',e));
+    if(!silent)toast('현재 여행 공간을 동기화했어!');
   }catch(e){setSyncStatus('연결 확인 필요',true);if(/초대 코드/.test(String(e.message||''))){const bad=accessCode;accessCode='';forgetSpace(bad);document.body.classList.remove('ready');$('#access-gate').style.display='grid';$('#gate-note').textContent='초대 코드가 변경됐거나 유효하지 않아. 새 코드를 확인해줘.';}if(!silent)toast(e.message||'동기화에 실패했어.');throw e;}})();
   reloadInFlight=work;try{return await work;}finally{if(reloadInFlight===work)reloadInFlight=null;}
 }
-function afterSave(writeConfirmed=false){
-  setSyncStatus('저장 완료 · 화면 반영 중');
-  if(afterSaveTimer)clearTimeout(afterSaveTimer);
-  afterSaveTimer=setTimeout(()=>{afterSaveTimer=null;reloadData(true).catch(()=>setSyncStatus(writeConfirmed?'저장 완료 · 서버 목록 재확인 대기 중':'저장됨 · 동기화 재시도 필요',!writeConfirmed));},650);
-  return Promise.resolve();
+async function afterSave(writeConfirmed=true){
+  // The write response is authoritative. Persist the current view before the form
+  // closes so an immediate refresh cannot discard the just-saved page or text.
+  await persistLocalSnapshotNow().catch(e=>console.warn('Local snapshot save failed:',e));
+  setSyncStatus(writeConfirmed?'저장 완료 · 친구들과 공유됐어':'저장 완료 · 공유 상태 확인 중');
 }
 function openApp(){document.body.classList.add('ready');$('#access-gate').style.display='none';}
-async function enterWithCode(rawCode){const code=String(rawCode||'').trim().toUpperCase();if(!code||code.length<8)throw new Error('초대 코드를 입력해줘.');const ok=await api('verifyAccessCode',code);if(!ok)throw new Error('초대 코드가 맞지 않아. 공간을 만든 사람에게 다시 확인해줘.');accessCode=code;try{await reloadData(true);rememberSpace(code,state.workspace,state.settings);openApp();startSyncTimer();}catch(err){accessCode='';throw err;}}
+async function enterWithCode(rawCode){
+  const code=String(rawCode||'').trim().toUpperCase();if(!code||code.length<8)throw new Error('초대 코드를 입력해줘.');
+  accessCode=code;
+  const cached=await readLocalSnapshot(code,API_ENDPOINT);
+  if(cached&&restoreSnapshotToScreen(cached,code)){
+    startSyncTimer();
+    // Revalidate and refresh in the background; never blank the cached page first.
+    reloadData(true).catch(()=>setSyncStatus('저장된 화면 · 서버 재연결 대기 중',true));
+    return;
+  }
+  try{await reloadData(true);rememberSpace(code,state.workspace,state.settings);openApp();startSyncTimer();}
+  catch(err){accessCode='';throw err;}
+}
 function workspaceFields(){return [{name:'title',label:'여행 공간 이름',placeholder:'예: 우리 가족의 제주 여행',required:true},{name:'destination',label:'여행지',placeholder:'예: 오사카, 일본 / 제주도 / 파리',required:true},{name:'subtitle',label:'메인 소개 문구',type:'textarea',placeholder:'함께할 사람들에게 보여줄 한 줄 소개'},{name:'startDate',label:'출발일',type:'date'},{name:'endDate',label:'귀국일',type:'date'},{name:'people',label:'여행 인원',type:'number',step:'1',value:'5',required:true}];}
 let workspaceCreateOpen=false,pendingWorkspaceRequestKey='';
 function createWorkspaceFlow(){
@@ -535,7 +665,7 @@ function createWorkspaceFlow(){
     pendingWorkspaceRequestKey='';workspaceCreateOpen=false;openApp();startSyncTimer();adminUnlocked=true;showPage('admin');toast('새 여행 공간을 만들었어! 초대 코드를 친구들에게 공유해줘.');
   });
 }
-$('#gate-form').addEventListener('submit',async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;btn.textContent='접속 확인 중…';try{await enterWithCode($('#gate-code').value);}catch(err){$('#gate-note').textContent=err.message;$('#gate-note').style.color='#b45c48';}finally{btn.disabled=false;btn.textContent='여행 아지트 입장하기';}});
+$('#gate-form').addEventListener('submit',async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;btn.classList.add('is-loading');btn.setAttribute('aria-busy','true');btn.textContent='여행 공간 확인 중…';try{await enterWithCode($('#gate-code').value);}catch(err){$('#gate-note').textContent=err.message;$('#gate-note').style.color='#b45c48';}finally{btn.disabled=false;btn.classList.remove('is-loading');btn.removeAttribute('aria-busy');btn.textContent='여행 아지트 입장하기';}});
 $('#create-space').addEventListener('click',()=>{if(!hasServer){openStorageSetup();return;}createWorkspaceFlow();});
 $('#saved-spaces').addEventListener('click',async e=>{
   const leave=e.target.closest('[data-leave-space]');
@@ -765,9 +895,10 @@ function showPage(name){
   if(name==='admin'&&state.settings.adminPinEnabled&&!adminUnlocked){openPinGate();return;}
   if(name==='board'||name==='chat'){hubView='chat';name='links';}
   const allowed=new Set(['home','schedule','tools','links','album','more','admin']);if(!allowed.has(name))name='home';
-  currentPage=name;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+  currentPage=name;try{sessionStorage.setItem('oltc_last_page_v2',name);}catch(e){}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
   const navName=name==='admin'?'more':name;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===navName));
-  window.scrollTo({top:0,behavior:'smooth'});renderPage(name);
+  window.scrollTo({top:0,behavior:'smooth'});renderPage(name);saveLocalSnapshot();
 }
 document.querySelector('.bottom-nav').addEventListener('click',e=>{const button=e.target.closest('.nav-item[data-page]');if(!button)return;e.preventDefault();showPage(button.dataset.page);});
 $('#top-admin').addEventListener('click',()=>showPage('admin'));
@@ -975,12 +1106,13 @@ $('#board-list').addEventListener('click',async e=>{
 
 function designFields(){return [{name:'title',label:'사이트 이름',required:true},{name:'subtitle',label:'메인 배너 소개 문구',type:'textarea',help:'줄바꿈을 넣으면 배너에서도 그대로 보여.'},{name:'fontChoice',label:'사이트 글꼴',type:'select',value:'system',options:[{value:'system',label:'기본 깔끔한 글꼴'},{value:'rounded',label:'둥글고 귀여운 글꼴'},{value:'serif',label:'차분한 명조 글꼴'},{value:'custom',label:'내가 업로드한 글꼴'}]},{name:'accent',label:'메인 포인트 색상',type:'color',value:'#285846'},{name:'paper',label:'페이지 배경색',type:'color',value:'#f5f3eb'},{name:'card',label:'카드 배경색',type:'color',value:'#fffefa'}];}
 function tripFields(){return [{name:'title',label:'여행 사이트 이름',placeholder:'예: 우리들의 오사카 여행',required:true},{name:'destination',label:'여행지',placeholder:'예: 오사카, 일본 / 제주도',required:true},{name:'purpose',label:'여행의 목적',placeholder:'예: 놀고 먹기! / 역사와 문화 배우기',required:true},{name:'startDate',label:'출발일',type:'date'},{name:'endDate',label:'귀국일',type:'date'},{name:'people',label:'여행 인원',type:'number',step:'1',value:'5',required:true}];}
-function openTripInfoModal(){openModal('여행 기본 정보',tripFields(),state.settings,async v=>{await api('saveTripSettings',accessCode,{...state.settings,...v,people:Number(v.people)||5});await afterSave();toast('여행 정보를 친구들과 공유했어!');});}
+function settingsPayload(s){const keys=['title','destination','subtitle','purpose','startDate','endDate','people','accent','paper','card','fontChoice','fontFileName'];const out={};keys.forEach(k=>{if(s&&s[k]!==undefined)out[k]=s[k];});return out;}
+function openTripInfoModal(){openModal('여행 기본 정보',tripFields(),state.settings,async v=>{await api('saveTripSettings',accessCode,{...settingsPayload(state.settings),...v,people:Number(v.people)||5});await afterSave();toast('여행 정보를 친구들과 공유했어!');});}
 function readFileData(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file);});}
-async function saveDesign(v){const next={...state.settings,...v};const banner=$('#design-banner')?.files?.[0];const font=$('#design-font')?.files?.[0];if(banner){if(!banner.type.startsWith('image/'))throw new Error('이미지 파일을 선택해줘.');if(banner.size>4*1024*1024)throw new Error('배너 이미지는 4MB 이하로 선택해줘.');const p=await fileAsPayload(banner);await api('uploadAsset',accessCode,'banner',p);}
+async function saveDesign(v){const next={...settingsPayload(state.settings),...v};const banner=$('#design-banner')?.files?.[0];const font=$('#design-font')?.files?.[0];if(banner){if(!banner.type.startsWith('image/'))throw new Error('이미지 파일을 선택해줘.');if(banner.size>4*1024*1024)throw new Error('배너 이미지는 4MB 이하로 선택해줘.');const p=await fileAsPayload(banner);await api('uploadAsset',accessCode,'banner',p);}
 if(font){if(!/\.(woff2?|ttf|otf)$/i.test(font.name))throw new Error('WOFF, WOFF2, TTF, OTF 글꼴 파일을 선택해줘.');if(font.size>2*1024*1024)throw new Error('글꼴 파일은 2MB 이하로 선택해줘.');const p=await fileAsPayload(font);await api('uploadAsset',accessCode,'font',p);next.fontChoice='custom';next.fontFileName=font.name;}
 await api('saveTripSettings',accessCode,next);await afterSave();toast('디자인을 모든 친구에게 적용했어!');}
-$('#edit-design').onclick=()=>{openModal('사이트 디자인 설정',designFields(),state.settings,saveDesign);$('#modal-fields').insertAdjacentHTML('beforeend',`<div class="field"><label>메인 배너 이미지</label><input id="design-banner" type="file" accept="image/*"><div class="help">휴대폰 사진이나 직접 만든 배너를 선택해줘. 4MB 이하 권장.</div>${state.settings.bannerAssetId?'<div class="help">현재 배너 이미지가 등록돼 있어.</div>':''}</div><div class="field"><label>내 글꼴 파일 (선택)</label><input id="design-font" type="file" accept=".woff,.woff2,.ttf,.otf"><div class="help">WOFF, WOFF2, TTF, OTF 파일을 업로드할 수 있어. 2MB 이하 권장.</div></div><div class="field"><button type="button" class="danger small" id="remove-banner">배너 이미지 제거</button> <button type="button" class="outline small" id="remove-font">업로드한 글꼴 초기화</button></div>`);$('#remove-banner').onclick=async()=>{try{await api('removeAsset',accessCode,'banner');await afterSave();closeModal();toast('배너 이미지를 제거했어.');}catch(e){toast(e.message);}};$('#remove-font').onclick=async()=>{try{await api('removeAsset',accessCode,'font');await api('saveTripSettings',accessCode,{...state.settings,fontChoice:'system',fontFileName:''});await afterSave();closeModal();toast('기본 글꼴로 바꿨어.');}catch(e){toast(e.message);}};};
+$('#edit-design').onclick=()=>{openModal('사이트 디자인 설정',designFields(),state.settings,saveDesign);$('#modal-fields').insertAdjacentHTML('beforeend',`<div class="field"><label>메인 배너 이미지</label><input id="design-banner" type="file" accept="image/*"><div class="help">휴대폰 사진이나 직접 만든 배너를 선택해줘. 4MB 이하 권장.</div>${state.settings.bannerAssetId?'<div class="help">현재 배너 이미지가 등록돼 있어.</div>':''}</div><div class="field"><label>내 글꼴 파일 (선택)</label><input id="design-font" type="file" accept=".woff,.woff2,.ttf,.otf"><div class="help">WOFF, WOFF2, TTF, OTF 파일을 업로드할 수 있어. 2MB 이하 권장.</div></div><div class="field"><button type="button" class="danger small" id="remove-banner">배너 이미지 제거</button> <button type="button" class="outline small" id="remove-font">업로드한 글꼴 초기화</button></div>`);$('#remove-banner').onclick=async()=>{try{await api('removeAsset',accessCode,'banner');await afterSave();closeModal();toast('배너 이미지를 제거했어.');}catch(e){toast(e.message);}};$('#remove-font').onclick=async()=>{try{await api('removeAsset',accessCode,'font');await api('saveTripSettings',accessCode,{...settingsPayload(state.settings),fontChoice:'system',fontFileName:''});await afterSave();closeModal();toast('기본 글꼴로 바꿨어.');}catch(e){toast(e.message);}};};
 $('#edit-trip').onclick=openTripInfoModal;
 $('#new-trip').onclick=createWorkspaceFlow;
 $('#edit-pin').onclick=()=>openModal('관리자 PIN 설정',[{name:'currentPin',label:'현재 관리자 PIN (이미 설정했다면 입력)',type:'password',placeholder:'기존 PIN을 입력해줘.',required:!!state.settings.adminPinEnabled,help:'처음 설정할 때는 비워둬도 돼. PIN을 바꾸거나 해제할 때는 현재 PIN 확인이 필요해.'},{name:'newPin',label:'새 관리자 PIN (비워두면 잠금 해제)',type:'password',placeholder:'숫자 또는 문자 4~12자리',help:'PIN 원문은 브라우저에 내려보내지 않고 서버에서 확인해.'}],{},async v=>{const next=String(v.newPin||'').trim();if(next&&(next.length<4||next.length>12))throw new Error('PIN은 4~12자리로 설정해줘.');const result=await api('setAdminPin',accessCode,String(v.currentPin||''),next);state.settings.adminPinEnabled=!!result.adminPinEnabled;adminUnlocked=true;await afterSave();toast(next?'관리자 PIN을 설정했어.':'관리자 PIN 잠금을 해제했어.');});
@@ -1007,31 +1139,22 @@ document.addEventListener('visibilitychange',refreshOnForeground);
 async function init(){
   renderSavedSpaces();
   if(!API_ENDPOINT){
-    hasServer=false;
-    $('#gate-note').textContent='저장소 주소를 확인할 수 없어. 여행 공간에 저장된 주소가 있으면 아래 목록에서 다시 시도해줘.';
+    hasServer=false;$('#gate-note').textContent='저장소 주소를 확인할 수 없어. 여행 공간에 저장된 주소가 있으면 아래 목록에서 다시 시도해줘.';
     $('#create-space').disabled=true;$('#gate-code').disabled=false;$('#gate-form button').disabled=false;
-    if($('#storage-state-text'))$('#storage-state-text').textContent='저장 공간 주소 확인 필요';
-    return;
+    if($('#storage-state-text'))$('#storage-state-text').textContent='저장 공간 주소 확인 필요';return;
   }
-  $('#gate-note').textContent='여행 저장소에 연결하고 있어…';
-  try{
-    const health=await api('ping');
-    if(!health||health.ok!==true)throw new Error('공유 서버 응답을 확인할 수 없어.');
-    hasServer=true;$('#create-space').disabled=false;$('#gate-code').disabled=false;$('#gate-form button').disabled=false;
-    $('#gate-note').textContent='여행 공간에 입장하거나 새로운 공간을 만들어줘.';$('#gate-note').style.color='';
-    if($('#storage-state-text'))$('#storage-state-text').textContent='연결됨 · 이 여행의 파일은 관리자 저장 공간에 보관돼.';
-  }catch(e){
-    hasServer=false;$('#gate-note').textContent='여행 저장 공간에 연결할 수 없어. 초대 링크나 관리자 연결 주소를 확인해줘.';$('#gate-note').style.color='#a45a45';
-    if($('#storage-state-text'))$('#storage-state-text').textContent='연결을 확인할 수 없어.';
-    // 연결 확인 실패 시에도 초대 코드 입력과 최근 공간 버튼은 사용할 수 있도록 둡니다.
-    $('#create-space').disabled=true;$('#gate-code').disabled=false;$('#gate-form button').disabled=false;console.error('Our Little Travel Club connection failed:',e);return;
-  }
+  // The configured endpoint is enough to enable the portal. The first real
+  // workspace request verifies the connection; no separate startup ping roundtrip.
+  hasServer=true;$('#create-space').disabled=false;$('#gate-code').disabled=false;$('#gate-form button').disabled=false;
+  $('#gate-note').textContent='여행 공간에 입장하거나 새로운 공간을 만들어줘.';
+  if($('#storage-state-text'))$('#storage-state-text').textContent='저장된 여행 화면을 먼저 표시하고 최신 정보는 뒤에서 확인해.';
+
   const urlCode=requestedInviteCode;
   if(urlCode){$('#gate-code').value=urlCode;try{await enterWithCode(urlCode);return;}catch(e){$('#gate-note').textContent='초대 링크로 자동 입장하지 못했어. 코드를 다시 확인해줘.';}}
   const saved=localStorage.getItem('ourtrip_last_space')||localStorage.getItem('travel_shared_access_code');
   const savedServer=normalizeServerEndpoint(localStorage.getItem('ourtrip_last_server'));
-  if(saved&&savedServer&&savedServer!==API_ENDPOINT){try{setServerEndpoint(savedServer);}catch(e){}}
-  if(saved){$('#gate-code').value=saved;try{await enterWithCode(saved);localStorage.removeItem('travel_shared_access_code');}catch(e){$('#gate-note').textContent='최근 여행 공간에 자동으로 입장하지 못했어. 아래 목록이나 초대 코드로 다시 입장해줘.';}}
+  if(savedServer&&savedServer!==API_ENDPOINT){try{setServerEndpoint(savedServer);}catch(e){}}
+  if(saved){$('#gate-code').value=saved;try{await enterWithCode(saved);localStorage.removeItem('travel_shared_access_code');}catch(e){$('#gate-note').textContent='최근 여행 공간의 저장된 화면을 복구하지 못했어. 아래 목록이나 초대 코드로 다시 입장해줘.';}}
 }
 
 init();
