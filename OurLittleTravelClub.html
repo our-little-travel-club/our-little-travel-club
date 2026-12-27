@@ -190,6 +190,33 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
   }
 }
 
+
+/* 261227b_003: keep album descriptions visible on both photo and video cards */
+.media-card .media-caption{padding:10px 11px 12px;min-width:0;}
+.media-card .media-caption .media-name{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;text-overflow:clip;overflow:visible;font-size:12px;font-weight:800;line-height:1.55;margin:0 0 7px;color:var(--ink);}
+.media-card .media-caption .media-date{font-size:10px;line-height:1.45;color:var(--muted);margin-top:2px;}
+.album-caption-wrap{display:none;position:fixed;inset:0;z-index:90;background:#172a21b8;padding:14px;align-items:flex-end;justify-content:center;backdrop-filter:blur(5px);}
+.album-caption-wrap.show{display:flex;}
+.album-caption-panel{width:min(620px,100%);max-height:min(90dvh,820px);display:flex;flex-direction:column;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px 24px 18px 18px;padding:18px;box-shadow:0 24px 72px #13251e55;}
+.album-caption-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;flex:none;}
+.album-caption-kicker{font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--green);}
+.album-caption-head h2{font-size:18px;font-weight:950;margin:4px 0 5px;color:var(--ink);}
+.album-caption-head p{font-size:11px;line-height:1.5;color:var(--muted);margin:0;}
+.album-caption-close{flex:none;width:34px;height:34px;border:0;border-radius:11px;background:#eff1e9;color:#607164;font-size:22px;}
+.album-caption-panel>form{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden;}
+.album-caption-fields{flex:1 1 auto;max-height:min(62dvh,560px);overflow:auto;overscroll-behavior:contain;padding:2px 2px 10px;min-height:0;}
+.album-caption-file{border:1px solid var(--line);border-radius:14px;background:#fbfbf6;padding:11px;margin:0 0 9px;}
+.album-caption-file-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0;}
+.album-caption-file-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:9px;background:#e9f0e8;color:var(--green);font-size:15px;}
+.album-caption-file-name{min-width:0;font-size:11px;font-weight:850;line-height:1.4;overflow-wrap:anywhere;color:var(--ink);}
+.album-caption-file textarea{display:block;width:100%;min-height:68px;resize:vertical;border:1px solid #e0e5db;border-radius:10px;padding:10px;background:white;color:var(--ink);font:inherit;font-size:12px;line-height:1.5;outline:none;}
+.album-caption-file textarea:focus{border-color:#86a994;box-shadow:0 0 0 3px #86a99422;}
+.album-caption-counter{font-size:9px;text-align:right;color:var(--muted);margin-top:4px;}
+.album-caption-actions{display:flex;gap:8px;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--line);flex:none;background:var(--card);}
+.album-caption-actions button{min-width:112px;}
+@media(min-width:650px){.album-caption-wrap{align-items:center}.album-caption-panel{border-radius:22px;}.album-caption-fields{max-height:55vh;}}
+@media(max-width:649px){.album-caption-wrap{padding:0;align-items:flex-end}.album-caption-panel{max-height:90dvh;border-radius:23px 23px 0 0;padding:16px 15px max(14px,env(safe-area-inset-bottom));}.album-caption-actions button{flex:1;min-width:0;}}
+
 </style>
 </head>
 <body>
@@ -326,6 +353,23 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
   <button class="nav-item" data-page="more"><span class="nav-emoji">＋</span>더 보기</button>
 </div></nav>
 <div class="modal-wrap" id="modal-wrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div class="modal-title" id="modal-title"></div><button class="close" id="modal-close" aria-label="닫기">×</button></div><form id="modal-form"><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="outline" id="modal-cancel">취소</button><button type="submit" class="primary" id="modal-submit">저장하기</button></div></form></div></div>
+
+<div class="album-caption-wrap" id="album-caption-wrap" role="dialog" aria-modal="true" aria-labelledby="album-caption-title" aria-hidden="true">
+  <section class="album-caption-panel">
+    <div class="album-caption-head">
+      <div><div class="album-caption-kicker">LITTLE MOMENTS</div><h2 id="album-caption-title">사진 설명 적기</h2><p>사진과 동영상마다 짧은 설명을 남길 수 있어. 설명은 선택 사항이야.</p></div>
+      <button type="button" class="album-caption-close" id="album-caption-close" aria-label="닫기">×</button>
+    </div>
+    <form id="album-caption-form">
+      <div class="album-caption-fields" id="album-caption-fields"></div>
+      <div class="album-caption-actions">
+        <button type="button" class="outline" id="album-caption-cancel">취소</button>
+        <button type="submit" class="primary" id="album-caption-submit">설명 저장 후 업로드</button>
+      </div>
+    </form>
+  </section>
+</div>
+
 <div class="lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-label="원본 미디어 보기">
   <button class="lightbox-close" id="lightbox-close" aria-label="닫기">×</button>
   <div class="lightbox-content" id="lightbox-content"></div>
@@ -1039,11 +1083,20 @@ function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new Fi
 function base64ToBytes(raw){const bin=atob(raw||'');const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
 async function downloadBlobByChunks(method,args,totalSize,mimeType){const parts=[];const chunk=1024*1024;for(let offset=0;offset<totalSize;offset+=chunk){const b64=await api(method,accessCode,...args,offset,Math.min(chunk,totalSize-offset));parts.push(base64ToBytes(b64));setSyncStatus(`파일 불러오는 중 ${Math.min(100,Math.round((offset+chunk)/totalSize*100))}%`);}return new Blob(parts,{type:mimeType||'application/octet-stream'});}
 async function downloadMediaBlob(mediaId){const info=await api('getMediaInfo',accessCode,mediaId);return downloadBlobByChunks('getMediaChunk',[mediaId],info.size,info.mimeType);}
+function getAlbumFileMime(file){
+  const declared=String(file&&file.type||'').toLowerCase().split(';')[0].trim();
+  if(declared.startsWith('image/')||declared.startsWith('video/'))return declared;
+  const ext=String(file&&file.name||'').split('.').pop().toLowerCase();
+  const map={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',avif:'image/avif',heic:'image/heic',heif:'image/heif',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff',mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm',ogv:'video/ogg','3gp':'video/3gpp',avi:'video/x-msvideo',mkv:'video/x-matroska'};
+  return map[ext]||'';
+}
+function isAlbumMediaFile(file){return /^(image|video)\//.test(getAlbumFileMime(file));}
 async function makeThumbBlob(file){
-  if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))return null;
+  const mime=getAlbumFileMime(file);
+  if(!mime)return null;
   let source=null,video=null,objectUrl='';
   try{
-    if(file.type.startsWith('video/')){
+    if(mime.startsWith('video/')){
       objectUrl=URL.createObjectURL(file);video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='metadata';video.src=objectUrl;
       await new Promise((resolve,reject)=>{video.onloadeddata=()=>resolve();video.onerror=()=>reject(new Error('동영상 미리보기를 만들 수 없어.'));setTimeout(()=>reject(new Error('동영상 미리보기 생성 시간이 초과됐어.')),7000);});
       try{video.currentTime=Math.min(1,Math.max(0,(video.duration||1)*0.1));await new Promise(resolve=>{video.onseeked=resolve;setTimeout(resolve,1000);});}catch(e){}
@@ -1062,7 +1115,7 @@ async function makeThumbBlob(file){
 }
 async function uploadInChunks(file,purpose,progressPrefix,caption=''){
   if(file.size>100*1024*1024)throw new Error('파일 하나당 최대 100MB까지 올릴 수 있어.');
-  const mime=file.type||'application/octet-stream';
+  const mime=getAlbumFileMime(file)||'application/octet-stream';
   // The small preview is generated and shared before the full-size original starts uploading.
   const thumb=await makeThumbBlob(file);
   const thumbnailBase64=thumb?await blobToBase64(thumb):'';
@@ -1093,27 +1146,54 @@ function fileAsPayload(file){return new Promise((resolve,reject)=>{const r=new F
 let mediaUploadBusy=false;
 window.addEventListener('beforeunload',e=>{if(mediaUploadBusy){e.preventDefault();e.returnValue='파일 업로드가 진행 중이야. 페이지를 나가면 업로드와 작성 내용이 사라질 수 있어.';return e.returnValue;}});
 async function uploadSelectedMedia(files,captionValues){
-  const status=$('#media-upload-status');let added=0,failed=0;mediaUploadBusy=true;status.classList.add('uploading');status.textContent=`업로드 준비 중 · 0/${files.length}`;
+  const status=$('#media-upload-status');let added=0,failed=0;mediaUploadBusy=true;if(status){status.classList.add('uploading');status.textContent=`업로드 준비 중 · 0/${files.length}`;}
   const uploadButton=$('.file-label');if(uploadButton){uploadButton.setAttribute('aria-busy','true');uploadButton.style.pointerEvents='none';}
   try{
     for(let i=0;i<files.length;i++){
       const file=files[i],caption=String(captionValues[`caption_${i}`]||'').trim().slice(0,200);
-      if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){failed++;continue;}
+      if(!isAlbumMediaFile(file)){failed++;toast(`${file.name||'선택한 파일'}: 지원하는 사진 또는 동영상 형식이 아니야.`);continue;}
       if(file.size>100*1024*1024){toast(`${file.name}: 파일당 최대 100MB까지 올릴 수 있어.`);failed++;continue;}
-      status.textContent=`미리보기 준비 중 · ${i+1}/${files.length}`;
-      try{await uploadInChunks(file,'media',`앨범 ${i+1}/${files.length}`,caption);added++;status.textContent=`업로드 확인 중 · ${added}/${files.length}`;}
+      if(status)status.textContent=`미리보기 준비 중 · ${i+1}/${files.length}`;
+      try{await uploadInChunks(file,'media',`앨범 ${i+1}/${files.length}`,caption);added++;if(status)status.textContent=`업로드 확인 중 · ${added}/${files.length}`;}
       catch(err){failed++;console.error(err);const msg=String(err?.message||'');toast(/권한|승인|Drive API|편집자|배포자/i.test(msg)?`Drive 업로드 준비가 필요해: ${msg}`:`업로드 실패: ${msg||'다시 시도해줘.'}`);}
     }
-    status.classList.remove('uploading');status.textContent=added?`${added}개 파일 업로드 완료${failed?` · ${failed}개 실패`:''}`:'업로드된 파일이 없어.';
+    if(status){status.classList.remove('uploading');status.textContent=added?`${added}개 파일 업로드 완료${failed?` · ${failed}개 실패`:''}`:'업로드된 파일이 없어.';}
     if(added)toast(`${added}개 파일을 공용 앨범에 올렸어!`);
-  }catch(err){status.classList.remove('uploading');status.textContent='업로드 상태를 확인해줘.';toast(err.message||'업로드 처리 중 문제가 생겼어.');}
+  }catch(err){if(status){status.classList.remove('uploading');status.textContent='업로드 상태를 확인해줘.';}toast(err.message||'업로드 처리 중 문제가 생겼어.');}
   finally{mediaUploadBusy=false;if(uploadButton){uploadButton.removeAttribute('aria-busy');uploadButton.style.pointerEvents='';}}
 }
+let pendingAlbumCaptionFiles=[];
+function closeAlbumCaptionDialog(){const wrap=$('#album-caption-wrap');if(wrap){wrap.classList.remove('show');wrap.setAttribute('aria-hidden','true');}pendingAlbumCaptionFiles=[];}
+function openAlbumCaptionDialog(files){
+  pendingAlbumCaptionFiles=[...files];
+  const wrap=$('#album-caption-wrap'),fields=$('#album-caption-fields');
+  fields.innerHTML=files.map((file,index)=>{const mime=getAlbumFileMime(file),isVideo=mime.startsWith('video/');return `<section class="album-caption-file"><div class="album-caption-file-head"><span class="album-caption-file-icon">${isVideo?'▶':'▧'}</span><div class="album-caption-file-name">${index+1}. ${esc(file.name|| (isVideo?'동영상':'사진'))}</div></div><textarea name="caption_${index}" maxlength="200" placeholder="예: 바닷가에서 둘이 찍은 사진" aria-label="${index+1}번 파일 설명"></textarea><div class="album-caption-counter">선택 사항 · 최대 200자</div></section>`;}).join('');
+  $('#album-caption-title').textContent=`${files.length}개 파일의 설명`;
+  wrap.classList.add('show');wrap.setAttribute('aria-hidden','false');
+  setTimeout(()=>fields.querySelector('textarea')?.focus({preventScroll:true}),80);
+}
 $('#media-upload').addEventListener('change',e=>{
-  const files=[...e.target.files];e.target.value='';if(!files.length)return;if(files.length>50){toast('한 번에 최대 50개까지 올릴 수 있어.');return;}
-  const fields=files.map((file,index)=>({name:`caption_${index}`,label:`${index+1}. ${file.type.startsWith('video/')?'동영상':'사진'} · ${file.name}`,type:'textarea',placeholder:'예: 바닷가에서 둘이 찍은 사진',help:'설명은 선택 사항이야. 최대 200자까지 적을 수 있어.'}));
-  openModal(`${files.length}개 파일의 설명`,fields,{},values=>{uploadSelectedMedia(files,values).catch(err=>{console.error(err);toast(err?.message||'사진 업로드를 시작하지 못했어.');});toast('미리보기를 앨범에 먼저 표시하고 있어. 원본은 뒤에서 계속 업로드돼!');},'설명 저장 후 업로드');
+  const files=Array.from(e.currentTarget.files||[]);e.currentTarget.value='';
+  if(!files.length)return;
+  if(files.length>50){toast('한 번에 최대 50개까지 올릴 수 있어.');return;}
+  const valid=files.filter(file=>isAlbumMediaFile(file));
+  const invalid=files.length-valid.length;
+  if(invalid)toast(`${invalid}개 파일은 사진·동영상 형식으로 확인되지 않아 제외했어.`);
+  if(!valid.length){toast('올릴 수 있는 사진이나 동영상 파일을 선택해줘.');return;}
+  openAlbumCaptionDialog(valid);
 });
+$('#album-caption-close').addEventListener('click',closeAlbumCaptionDialog);
+$('#album-caption-cancel').addEventListener('click',closeAlbumCaptionDialog);
+$('#album-caption-wrap').addEventListener('click',e=>{if(e.target.id==='album-caption-wrap')closeAlbumCaptionDialog();});
+$('#album-caption-form').addEventListener('submit',e=>{
+  e.preventDefault();if(!pendingAlbumCaptionFiles.length)return;
+  const files=[...pendingAlbumCaptionFiles],fd=new FormData(e.currentTarget),values={};
+  files.forEach((file,index)=>{values[`caption_${index}`]=String(fd.get(`caption_${index}`)||'').trim().slice(0,200);});
+  closeAlbumCaptionDialog();
+  uploadSelectedMedia(files,values).catch(err=>{console.error(err);toast(err?.message||'사진·동영상 업로드를 시작하지 못했어.');});
+  toast('미리보기를 앨범에 먼저 표시하고 있어. 원본은 뒤에서 계속 업로드돼!');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#album-caption-wrap')?.classList.contains('show'))closeAlbumCaptionDialog();});
 $('#gallery-list').addEventListener('click',async e=>{
   const save=e.target.closest('[data-save-original]')?.dataset.saveOriginal;
   if(save){
