@@ -40,7 +40,7 @@ main{padding-top:16px}.page{display:none;animation:fade .18s ease}.page.active{d
 .page-head{padding:8px 2px 14px}.page-head .kicker{margin-bottom:7px}.page-head h1{font-size:26px;font-weight:950;letter-spacing:-.03em;margin:0}.page-head p{font-size:11px;color:var(--muted);line-height:1.55;margin:7px 0 0}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.primary,.soft,.danger,.outline{border:0;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:900}.primary{background:var(--green);color:white;box-shadow:0 5px 12px #2858461c}.soft{background:var(--mint);color:var(--green)}.danger{background:#fae9e3;color:#a44f3d}.outline{background:var(--card);border:1px solid var(--line);color:var(--green)}.small{padding:7px 9px;font-size:10px;border-radius:9px}
 .schedule-list,.board-list{display:flex;flex-direction:column;gap:10px}
 /* Schedule planner view: isolated styles, existing schedule CRUD remains unchanged. */
-.schedule-planner{display:flex;flex-direction:column;gap:13px}.planner-day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 4px 14px #344b3607;min-width:0}.planner-day-head{display:flex;align-items:center;gap:9px;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid var(--line)}.planner-day-number{background:var(--mint);color:var(--green);border-radius:11px;padding:7px 9px;font-size:11px;font-weight:950;flex:none}.planner-day-date{font-size:12px;font-weight:950}.planner-day-weekday{font-size:10px;color:var(--muted);margin-left:4px}.planner-timeline{display:flex;flex-direction:column;gap:0}.planner-slot{display:grid;grid-template-columns:48px minmax(0,1fr);min-height:43px;border-bottom:1px solid #eeede5}.planner-slot:last-child{border-bottom:0}.planner-hour{padding:10px 5px 0 0;color:#9b9c8d;font-size:10px;font-weight:850;text-align:right}.planner-slot-content{min-width:0;padding:5px 0 5px 10px;border-left:1px solid #e3e5d9;display:flex;flex-direction:column;gap:5px}.planner-event{min-width:0;background:#edf3e9;border-left:3px solid var(--green2);border-radius:9px;padding:7px 9px}.planner-event-time{font-size:9px;color:#8a744f;font-weight:950;margin-bottom:3px}.planner-event-title{font-size:11px;font-weight:950;line-height:1.35;overflow-wrap:anywhere}.planner-event-tag{font-size:9px;color:var(--green2);margin-top:3px}.planner-event-detail{font-size:10px;color:var(--muted);line-height:1.45;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.planner-event-actions{display:flex;gap:5px;margin-top:6px}.planner-unscheduled{margin-top:10px;padding:9px;background:#faf5e9;border-radius:10px}.planner-unscheduled-title{font-size:10px;font-weight:950;color:#96784a;margin-bottom:6px}.planner-unscheduled .planner-event{background:#fffefa;border-left-color:#c9a66a}.planner-empty-day{padding:12px 10px;color:#a0a394;font-size:10px;text-align:center;background:#fafaf5;border-radius:9px}.schedule-list.is-planner{display:block}.schedule-list.is-list{display:flex;flex-direction:column;gap:10px}
+.schedule-planner{display:flex;flex-direction:column;gap:13px}.planner-day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 4px 14px #344b3607;min-width:0}.planner-day-head{display:flex;align-items:center;gap:9px;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid var(--line)}.planner-day-number{background:var(--mint);color:var(--green);border-radius:11px;padding:7px 9px;font-size:11px;font-weight:950;flex:none}.planner-day-date{font-size:12px;font-weight:950}.planner-day-weekday{font-size:10px;color:var(--muted);margin-left:4px}.planner-timeline{display:flex;flex-direction:column;gap:0}.planner-slot{display:grid;grid-template-columns:66px minmax(0,1fr);min-height:43px;border-bottom:1px solid #eeede5}.planner-slot:last-child{border-bottom:0}.planner-hour{min-width:0;white-space:nowrap;padding:10px 10px 0 3px;color:#9b9c8d;font-size:10.5px;font-weight:850;text-align:right;line-height:1.35}.planner-slot-content{min-width:0;padding:5px 0 5px 10px;border-left:1px solid #e3e5d9;display:flex;flex-direction:column;gap:5px}.planner-event{min-width:0;background:#edf3e9;border-left:3px solid var(--green2);border-radius:9px;padding:7px 9px}.planner-event-time{font-size:9px;color:#8a744f;font-weight:950;margin-bottom:3px}.planner-event-title{font-size:11px;font-weight:950;line-height:1.35;overflow-wrap:anywhere}.planner-event-tag{font-size:9px;color:var(--green2);margin-top:3px}.planner-event-detail{font-size:10px;color:var(--muted);line-height:1.45;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.planner-event-actions{display:flex;gap:5px;margin-top:6px}.planner-unscheduled{margin-top:10px;padding:9px;background:#faf5e9;border-radius:10px}.planner-unscheduled-title{font-size:10px;font-weight:950;color:#96784a;margin-bottom:6px}.planner-unscheduled .planner-event{background:#fffefa;border-left-color:#c9a66a}.planner-empty-day{padding:12px 10px;color:#a0a394;font-size:10px;text-align:center;background:#fafaf5;border-radius:9px}.schedule-list.is-planner{display:block}.schedule-list.is-list{display:flex;flex-direction:column;gap:10px}
 .schedule-card{display:grid;grid-template-columns:53px minmax(0,1fr);gap:11px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 4px 14px #344b3607}.schedule-card>div:last-child{min-width:0;max-width:100%;overflow-wrap:anywhere}.event-time{max-width:100%;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}.day-badge{background:#e9efe5;color:var(--green);border-radius:12px;min-height:54px;display:flex;flex-direction:column;justify-content:center;align-items:center}.day-badge b{font-size:16px}.day-badge span{font-size:9px;font-weight:850;margin-top:2px}.event-time{font-size:10px;color:#a17b4d;font-weight:900;margin:1px 0 4px}.event-title{font-size:13px;font-weight:950;line-height:1.35}.event-detail{font-size:11px;color:var(--muted);line-height:1.6;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}.event-actions{display:flex;gap:6px;margin-top:9px}
 .link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.link-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px;min-height:145px;display:flex;flex-direction:column;box-shadow:0 4px 14px #344b3607;min-width:0}.link-top{display:flex;justify-content:space-between;align-items:center;gap:5px}.link-icon{width:35px;height:35px;border-radius:12px;background:#f7eadf;display:grid;place-items:center;font-size:17px}.link-category{font-size:9px;color:#92754b;font-weight:900;background:#f7f0e1;border-radius:30px;padding:5px 7px}.link-card h3{font-size:13px;margin:11px 0 4px;font-weight:950;overflow-wrap:anywhere}.link-card p{font-size:10px;color:var(--muted);line-height:1.5;margin:0 0 10px;flex:1;overflow-wrap:anywhere}.link-bottom{display:flex;justify-content:space-between;align-items:center;gap:5px}.open-link{font-size:10px;color:var(--green);font-weight:950;text-decoration:none}.link-actions{display:flex;gap:4px}
 .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.media-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #344b3608;min-width:0}.media-view{aspect-ratio:1.1;background:#e9eee4;display:grid;place-items:center;overflow:hidden;position:relative}.media-view img,.media-view video{display:block;width:100%;height:100%;object-fit:cover}.media-type{position:absolute;left:8px;top:8px;border-radius:20px;padding:5px 7px;background:#20382dbd;color:white;font-size:9px;font-weight:900;pointer-events:none}.media-caption{padding:10px}.media-name{font-size:11px;font-weight:850;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.media-date{font-size:9px;color:var(--muted);margin-top:4px}.media-action{margin-top:8px}
@@ -229,6 +229,32 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 .album-caption-actions button{min-width:112px;}
 @media(min-width:650px){.album-caption-wrap{align-items:center}.album-caption-panel{border-radius:22px;}.album-caption-fields{max-height:55vh;}}
 @media(max-width:649px){.album-caption-wrap{padding:0;align-items:flex-end}.album-caption-panel{max-height:90dvh;border-radius:23px 23px 0 0;padding:16px 15px max(14px,env(safe-area-inset-bottom));}.album-caption-actions button{flex:1;min-width:0;}}
+
+
+/* Home schedule preview: compact weekly timetable, isolated from the schedule-page view. */
+.mini-list.home-weekly-host{display:block;min-width:0;}
+.home-weekly-wrap{min-width:0;}
+.home-weekly-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 1px 10px;}
+.home-weekly-heading>div{display:flex;flex-direction:column;gap:3px;}
+.home-weekly-heading span{font-size:8px;letter-spacing:.16em;font-weight:950;color:#93a18f;}
+.home-weekly-heading strong{font-size:12px;font-weight:950;color:var(--ink);}
+.home-weekly-heading>small{font-size:9px;color:var(--muted);white-space:nowrap;}
+.home-weekly-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;border:1px solid #e8e8dd;border-radius:14px;background:#fffefa;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cbd7c9 transparent;}
+.home-weekly-grid{display:grid;width:100%;align-items:stretch;}
+.home-weekly-corner,.home-weekly-day-head,.home-weekly-time,.home-weekly-cell{min-width:0;border-right:1px solid #eeeee5;border-bottom:1px solid #eeeee5;}
+.home-weekly-corner{display:flex;align-items:center;justify-content:center;background:#f5f6ef;color:#98a092;font-size:8px;font-weight:950;letter-spacing:.08em;}
+.home-weekly-day-head{min-height:61px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 3px;background:#f5f7f1;text-align:center;}
+.home-weekly-day-label{font-size:8px;color:#8ca08b;font-weight:950;letter-spacing:.04em;white-space:nowrap;}
+.home-weekly-day-head b{font-size:10px;color:var(--green);font-weight:950;white-space:nowrap;}
+.home-weekly-day-head small{font-size:9px;color:var(--muted);}
+.home-weekly-time{display:flex;align-items:flex-start;justify-content:flex-end;padding:10px 8px 8px 3px;background:#fafaf6;color:#8e9789;font-size:9px;font-weight:950;line-height:1.35;white-space:nowrap;}
+.home-weekly-cell{min-height:48px;padding:4px;display:flex;flex-direction:column;gap:4px;background:#fffefa;}
+.home-weekly-event{min-width:0;max-width:100%;padding:5px 5px 5px 6px;border-left:2px solid var(--green2);border-radius:7px;background:#edf3e9;color:#425c49;overflow:hidden;}
+.home-weekly-event b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9px;line-height:1.3;font-weight:950;overflow-wrap:anywhere;}
+.home-weekly-event small{display:block;margin-top:3px;color:#8b7954;font-size:8px;line-height:1.25;overflow-wrap:anywhere;}
+.home-weekly-empty-slot{display:block;min-height:34px;border-radius:6px;background:linear-gradient(180deg,#fafaf6,#fffefa);}
+.home-weekly-more{margin:8px 2px 0;color:var(--muted);font-size:9px;line-height:1.5;text-align:right;}
+.home-weekly-wrap .empty{margin:0;}
 
 </style>
 </head>
@@ -781,8 +807,60 @@ $('#authorize-drive').onclick=async()=>{
 };
 function empty(title,desc,emoji='✳'){return `<div class="empty"><div class="empty-emoji">${emoji}</div><strong>${esc(title)}</strong>${esc(desc)}</div>`;}
 function sortEvents(a,b){return (Number(a.day||1)-Number(b.day||1))||String(a.time||'').localeCompare(String(b.time||''));}
+function renderHomeSchedulePreview(){
+  const root=$('#home-schedule'); if(!root)return;
+  root.classList.add('home-weekly-host');
+  const source=Array.isArray(state.schedule)?state.schedule.map(normalizeScheduleRecord):[];
+  if(!source.length){root.innerHTML=empty('아직 정해진 일정이 없어!','관리자나 일정 메뉴에서 첫 번째 일정을 추가해봐.','🗓️');return;}
+
+  const maxDay=Math.min(31,Math.max(tripDays(),...source.map(x=>Math.max(1,Number(x.day)||1))));
+  const visibleDays=Math.min(7,maxDay);
+  const days=Array.from({length:visibleDays},(_,i)=>i+1);
+  const byDay=new Map(days.map(day=>[day,source.filter(x=>(Number(x.day)||1)===day)]));
+  const dayDate=day=>{
+    const explicit=(byDay.get(day)||[]).find(x=>x.date)?.date;
+    if(explicit)return normalizeScheduleDate(explicit);
+    const start=normalizeScheduleDate(state.settings?.startDate);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(start))return '';
+    const d=new Date(start+'T12:00:00');d.setDate(d.getDate()+day-1);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const parseTime=value=>{
+    const normalized=normalizeScheduleTime(value),m=String(normalized||'').match(/^(\d{1,2}):(\d{2})$/);
+    if(!m)return null;
+    const h=Number(m[1]),minute=Number(m[2]);
+    return h>=0&&h<=23&&minute>=0&&minute<=59?`${String(h).padStart(2,'0')}:${String(minute).padStart(2,'0')}`:null;
+  };
+  const timedEvents=source.map(x=>({...x,_homeTime:parseTime(x.time)}));
+  const times=[...new Set(timedEvents.map(x=>x._homeTime).filter(Boolean))].sort((a,b)=>{
+    const [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number);
+    return ah*60+am-(bh*60+bm);
+  });
+  const hasUnscheduled=timedEvents.some(x=>!x._homeTime);
+  const rowTimes=[...times,...(hasUnscheduled?['미정']:[])];
+  const columnStyle=`grid-template-columns:58px repeat(${visibleDays},minmax(84px,1fr));min-width:${58+visibleDays*84}px`;
+  const dateHead=day=>{
+    const date=dayDate(day);
+    if(!date)return `<span class="home-weekly-day-label">DAY ${day}</span><b>여행 ${day}일 차</b>`;
+    const d=new Date(date+'T12:00:00');
+    const weekday=d.toLocaleDateString('ko-KR',{weekday:'short'});
+    return `<span class="home-weekly-day-label">DAY ${day}</span><b>${esc(fmtDate(date))}</b><small>${esc(weekday)}</small>`;
+  };
+  const header=`<div class="home-weekly-corner">TIME</div>${days.map(day=>`<div class="home-weekly-day-head">${dateHead(day)}</div>`).join('')}`;
+  const rows=rowTimes.map(time=>{
+    const isUnscheduled=time==='미정';
+    const cells=days.map(day=>{
+      const items=timedEvents.filter(x=>(Number(x.day)||1)===day&&(isUnscheduled?!x._homeTime:x._homeTime===time));
+      const cards=items.map(x=>`<div class="home-weekly-event" title="${esc(x.title||'제목 없는 일정')}"><b>${esc(x.title||'제목 없는 일정')}</b>${x.tag?`<small>${esc(x.tag)}</small>`:''}</div>`).join('');
+      return `<div class="home-weekly-cell">${cards||'<span class="home-weekly-empty-slot" aria-hidden="true"></span>'}</div>`;
+    }).join('');
+    return `<div class="home-weekly-time">${esc(time)}</div>${cells}`;
+  }).join('');
+  const spanLabel=visibleDays===1?'DAY 01':`DAY 01 — ${String(visibleDays).padStart(2,'0')}`;
+  root.innerHTML=`<div class="home-weekly-wrap"><div class="home-weekly-heading"><div><span>WEEKLY PLANNER</span><strong>${spanLabel}</strong></div><small>시간별 일정</small></div><div class="home-weekly-scroll"><div class="home-weekly-grid" style="${columnStyle}">${header}${rows}</div></div>${maxDay>7?`<div class="home-weekly-more">이후 ${maxDay-7}일 차 일정은 전체 일정에서 확인할 수 있어.</div>`:''}</div>`;
+}
 function renderHome(){
-const sch=[...state.schedule].sort(sortEvents).slice(0,3);$('#home-schedule').innerHTML=sch.length?sch.map(x=>`<div class="mini-row"><div class="mini-day">DAY ${esc(x.day||1)}</div><div class="mini-info"><div class="mini-name">${esc(x.title)}</div><div class="mini-sub">${esc(x.time||'시간 미정')}${x.detail?' · '+esc(x.detail):''}</div></div></div>`).join(''):empty('아직 정해진 일정이 없어!','관리자나 일정 메뉴에서 첫 번째 일정을 추가해봐.','🗓️');
+renderHomeSchedulePreview();
 renderHomeNotebookPreview();
 const bought=state.shopping.filter(x=>x.status==='purchased').length,shoppingTotal=state.shopping.length;
 const reserved=state.reservations.filter(x=>['reserved','paid'].includes(x.status)).length,resTotal=state.reservations.filter(x=>x.status!=='cancelled').length;
