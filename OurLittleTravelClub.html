@@ -164,6 +164,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 .media-view .media-placeholder{z-index:0;}
 .media-action{display:flex;gap:7px;justify-content:flex-end;margin-top:8px;}
 .media-action button{flex:1;}
+.media-name{font-size:13px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;margin-bottom:5px;color:var(--ink)} .media-upload-note{font-size:11px;color:var(--muted);margin-top:5px} .media-action button:disabled{opacity:.5;cursor:not-allowed} .media-view:disabled{cursor:wait;opacity:.82}
 
 
 
@@ -358,7 +359,7 @@ let API_ENDPOINT = normalizeServerEndpoint(queryParams.get('server')) || normali
 const requestedInviteCode = String(queryParams.get('code')||'').trim();
 function setServerEndpoint(value){const clean=normalizeServerEndpoint(value);if(!clean)throw new Error('Apps Script 웹 앱 주소 형식이 올바르지 않아. https://script.google.com/macros/s/.../exec 주소를 넣어줘.');API_ENDPOINT=clean;localStorage.setItem('ourtrip_server_endpoint',clean);return clean;}
 if(API_ENDPOINT)localStorage.setItem('ourtrip_server_endpoint',API_ENDPOINT);
-const READ_API_METHODS=new Set(['ping','verifyAccessCode','getWorkspaceInfo','getBootstrap','getDriveStorageInfo','getDriveAuthorizationInfo','getMediaData','getPostAttachmentData','getAssetData','getMediaThumbData','getMediaInfo','getMediaChunk','getPostAttachmentInfo','getPostAttachmentChunk','getPostAttachmentThumbData']);
+const READ_API_METHODS=new Set(['ping','verifyAccessCode','getWorkspaceInfo','getBootstrap','getDriveStorageInfo','getDriveAuthorizationInfo','getMediaData','getPostAttachmentData','getAssetData','getMediaThumbData','getMediaThumbBatchData','getMediaInfo','getMediaChunk','getPostAttachmentInfo','getPostAttachmentChunk','getPostAttachmentThumbData']);
 let jsonpSequence=0;
 function getAppsScriptRunner(){
   try{if(typeof google!=='undefined'&&google&&google.script&&google.script.run)return google.script.run;}catch(e){}
@@ -504,7 +505,13 @@ function applyWriteResult(method,args,result){
     deleteReservation:'reservations',deleteExpense:'expenses',deleteTask:'tasks',deleteMedia:'media'
   };
   let changed=false;
-  if(saveMap[method]&&result&&typeof result==='object'){
+  if(method==='beginMediaUpload'&&result&&result.media){
+    const item=result.media,arr=[...(state.media||[])],index=arr.findIndex(x=>String(x.id)===String(item.id));
+    if(index>=0)arr[index]={...arr[index],...item};else arr.unshift(item);state.media=arr;changed=true;
+  }else if(method==='failMediaUpload'&&result&&result.id){
+    const arr=[...(state.media||[])],index=arr.findIndex(x=>String(x.id)===String(result.id));
+    if(index>=0){arr[index]={...arr[index],...result};state.media=arr;changed=true;}
+  }else if(saveMap[method]&&result&&typeof result==='object'){
     const key=saveMap[method],item=result,arr=[...(state[key]||[])],index=arr.findIndex(x=>String(x.id)===String(item.id));
     if(index>=0)arr[index]={...arr[index],...item};else arr.unshift(item);state[key]=arr;changed=true;
   }else if(removeMap[method]){
@@ -743,28 +750,39 @@ $('#link-category-filter').addEventListener('click',e=>{const button=e.target.cl
 function renderLinks(){if(!['all',...categories].includes(linkCategoryFilter))linkCategoryFilter='all';const filters=['all',...categories];$('#link-category-filter').innerHTML=filters.map(c=>`<button type="button" aria-pressed="${linkCategoryFilter===c?'true':'false'}" class="${linkCategoryFilter===c?'active':''}" data-link-category="${esc(c)}">${c==='all'?'전체':esc(c)}</button>`).join('');const arr=state.links.filter(x=>linkCategoryFilter==='all'||x.category===linkCategoryFilter);$('#link-list').innerHTML=arr.length?arr.map(x=>`<article class="link-card"><div class="link-top"><div class="link-icon">${esc(x.icon||icons[x.category]||'🔗')}</div><span class="link-category">${esc(x.category||'기타')}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.note||'')}</p>${x.mapQuery?`<div class="link-address">📍 ${esc(x.mapQuery)}</div>`:''}<div class="link-bottom"><a class="open-link" href="${safeUrl(x.url)}" target="_blank" rel="noopener">링크 열기 ↗</a><button class="map-btn" data-map-link="${esc(x.id)}">🗺️ 지도 보기</button><div class="link-actions"><button class="outline small" data-edit-link="${esc(x.id)}">수정</button><button class="danger small" data-delete-link="${esc(x.id)}">삭제</button></div></div></article>`).join(''):empty('아직 등록된 링크가 없어.','숙소, 맛집 지도, 예약 페이지 등 필요한 주소를 직접 추가해줘.','🔗');}
 
 function safeUrl(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?esc(u.href):'#';}catch{return '#';}}
-const galleryThumbCache=new Map(),galleryThumbPending=new Map();let galleryObserver=null;
+const galleryThumbCache=new Map(),galleryThumbPending=new Map(),galleryLocalPreviewCache=new Map(),galleryLocalPendingItems=new Map();
+let galleryObserver=null,galleryThumbQueue=new Map(),galleryThumbBatchTimer=null,galleryThumbBatchBusy=false;
+const GALLERY_THUMB_DB='oltc_gallery_thumbs_v1',GALLERY_THUMB_STORE='thumbs';
+function openGalleryThumbDb(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB unavailable'));return;}const req=indexedDB.open(GALLERY_THUMB_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(GALLERY_THUMB_STORE))db.createObjectStore(GALLERY_THUMB_STORE,{keyPath:'key'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('thumbnail cache unavailable'));});}
+function galleryThumbKey(id){return snapshotKey()+'|'+String(id);}
+async function getLocalGalleryThumb(id){try{const db=await openGalleryThumbDb();const result=await new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_THUMB_STORE,'readonly');const req=tx.objectStore(GALLERY_THUMB_STORE).get(galleryThumbKey(id));req.onsuccess=()=>resolve(req.result?.data||'');req.onerror=()=>reject(req.error);});db.close();return result;}catch(e){return '';}}
+async function saveLocalGalleryThumb(id,data){if(!data||data.length>110000)return;try{const db=await openGalleryThumbDb();await new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_THUMB_STORE,'readwrite');const store=tx.objectStore(GALLERY_THUMB_STORE);store.put({key:galleryThumbKey(id),data,savedAt:Date.now()});const all=store.getAll();all.onsuccess=()=>{const rows=(all.result||[]).sort((a,b)=>Number(a.savedAt)-Number(b.savedAt));const excess=rows.length-260;if(excess>0)rows.slice(0,excess).forEach(x=>store.delete(x.key));};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(e){}}
+function displayGalleryThumb(id,data,token,card){if(!data||token!==galleryToken||!card?.isConnected)return;const view=card.querySelector('.media-view');if(!view||view.querySelector('img'))return;const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=data;img.alt='여행 사진 미리보기';view.prepend(img);const placeholder=view.querySelector('.media-placeholder');if(placeholder)placeholder.hidden=true;const mediaType=view.querySelector('.media-type');if(mediaType)mediaType.hidden=true;}
+function scheduleGalleryThumbBatch(){if(galleryThumbBatchTimer)return;galleryThumbBatchTimer=setTimeout(flushGalleryThumbBatch,45);}
+async function flushGalleryThumbBatch(){galleryThumbBatchTimer=null;if(galleryThumbBatchBusy||!galleryThumbQueue.size)return;galleryThumbBatchBusy=true;const entries=[...galleryThumbQueue.entries()].slice(0,6);entries.forEach(([id])=>galleryThumbQueue.delete(id));const ids=entries.map(([id])=>id);const request=api('getMediaThumbBatchData',accessCode,ids).catch(error=>{console.warn('Gallery thumbnail batch failed',error);return [];});
+  let timeoutId=null;const timeout=new Promise(resolve=>{timeoutId=setTimeout(()=>resolve(null),2000);});
+  const first=await Promise.race([request,timeout]);if(first!==null&&timeoutId!==null)clearTimeout(timeoutId);
+  if(first===null){entries.forEach(([id,entry])=>{if(entry.token===galleryToken&&entry.card?.isConnected){const label=entry.card.querySelector('.media-placeholder');if(label&&!entry.card.querySelector('img'))label.textContent='미리보기 연결 중';}});}
+  // A slow response never blocks the album UI. It is still accepted in the background and cached for next time.
+  const apply=rows=>{const map=new Map((Array.isArray(rows)?rows:[]).map(x=>[String(x.id),String(x.data||'')]));for(const [id,entry] of entries){const data=map.get(String(id))||'';if(data){galleryThumbCache.set(id,data);displayGalleryThumb(id,data,entry.token,entry.card);saveLocalGalleryThumb(id,data);}}};
+  if(first!==null)await apply(first);else request.then(apply).catch(()=>{});
+  galleryThumbBatchBusy=false;if(galleryThumbQueue.size)scheduleGalleryThumbBatch();
+}
 async function loadGalleryThumb(item,token,card){
   try{
+    const localPreview=galleryLocalPreviewCache.get(item.id);if(localPreview){displayGalleryThumb(item.id,localPreview,token,card);return;}
     let data=galleryThumbCache.get(item.id);
-    if(data===undefined){
-      let pending=galleryThumbPending.get(item.id);
-      if(!pending){pending=api('getMediaThumbData',accessCode,item.id).catch(()=> '');galleryThumbPending.set(item.id,pending);}
-      data=await pending;galleryThumbPending.delete(item.id);
-      // 오래된 소형 사진 중 서버 썸네일이 없는 경우에만, 화면에 가까워졌을 때 한 번 생성한다.
-      if(!data&&Number(item.fileSize||0)>0&&Number(item.fileSize||0)<=1024*1024){try{const original=await downloadMediaBlob(item.id);data=await makeThumbDataUrl(original);}catch(e){}}
-      galleryThumbCache.set(item.id,data||'');
-    }
-    if(token!==galleryToken||!card.isConnected)return;
-    const view=card.querySelector('.media-view');if(!view||view.querySelector('img'))return;
-    if(data){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=data;img.alt='여행 사진 미리보기';view.prepend(img);const placeholder=view.querySelector('.media-placeholder');if(placeholder)placeholder.hidden=true;const mediaType=view.querySelector('.media-type');if(mediaType)mediaType.hidden=true;}
-  }catch(error){galleryThumbPending.delete(item.id);}
+    if(data===undefined){data=await getLocalGalleryThumb(item.id);if(data)galleryThumbCache.set(item.id,data);}
+    if(data){displayGalleryThumb(item.id,data,token,card);return;}
+    if(!item.hasThumbnail)return;
+    galleryThumbQueue.set(String(item.id),{item,token,card});scheduleGalleryThumbBatch();
+  }catch(error){console.warn('Gallery thumbnail load failed:',error);}
 }
 async function renderGallery(){
-  const token=++galleryToken,box=$('#gallery-list');if(galleryObserver){galleryObserver.disconnect();galleryObserver=null;}
-  if(!state.media.length){box.innerHTML=empty('첫 번째 사진을 기다리는 중!','여행 사진과 영상을 업로드해서 우리만의 공용 앨범을 만들어봐.','📸');return;}
-  const items=state.media.slice();
-  box.innerHTML=items.map(item=>`<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기"><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption"><div class="media-date">${esc(item.author||'여행 메이트')} · ${new Date(item.createdAt).toLocaleDateString('ko-KR')}</div><div class="media-action"><button class="outline small" data-save-original="${esc(item.id)}">원본 저장</button><button class="danger small" data-delete-media="${esc(item.id)}">삭제</button></div></div></article>`).join('');
+  const token=++galleryToken,box=$('#gallery-list');galleryThumbQueue.clear();if(galleryObserver){galleryObserver.disconnect();galleryObserver=null;}
+  if(!state.media.length&&!galleryLocalPendingItems.size){box.innerHTML=empty('첫 번째 사진을 기다리는 중!','여행 사진과 영상을 업로드해서 우리만의 공용 앨범을 만들어봐.','📸');return;}
+  const items=[...galleryLocalPendingItems.values(),...state.media];
+  box.innerHTML=items.map(item=>{const ready=item.hasOriginal!==false;const date=new Date(item.createdAt);const dateText=Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR');const caption=String(item.caption||'').trim();return `<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기" ${ready?'':'disabled'}><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption">${caption?`<div class="media-name">${esc(caption)}</div>`:''}<div class="media-date">${esc(item.author||'여행 메이트')}${dateText?' · '+dateText:''}</div>${ready?'':`<div class="media-upload-note">${item.uploadStatus==='failed'?'원본 업로드 실패 · 파일을 다시 올려줘.':'원본 업로드 중 · 미리보기는 먼저 표시돼'}</div>`}<div class="media-action"><button class="outline small" data-save-original="${esc(item.id)}" ${ready?'':'disabled'}>원본 저장</button><button class="danger small" data-delete-media="${esc(item.id)}">삭제</button></div></div></article>`;}).join('');
   const cards=box.querySelectorAll('[data-media-thumb-card]');
   if('IntersectionObserver' in window){galleryObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;galleryObserver.unobserve(entry.target);const item=items.find(x=>String(x.id)===entry.target.dataset.mediaThumbCard);if(item)loadGalleryThumb(item,token,entry.target);});},{rootMargin:'220px 0px'});cards.forEach(card=>galleryObserver.observe(card));}
   else cards.forEach((card,index)=>{if(index<4){const item=items[index];loadGalleryThumb(item,token,card);}});
@@ -1027,58 +1045,79 @@ async function makeThumbBlob(file){
   try{
     if(file.type.startsWith('video/')){
       objectUrl=URL.createObjectURL(file);video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='metadata';video.src=objectUrl;
-      await new Promise((resolve,reject)=>{video.onloadeddata=()=>resolve();video.onerror=()=>reject(new Error('동영상 미리보기를 만들 수 없어.'));setTimeout(()=>reject(new Error('동영상 썸네일 생성 시간이 초과됐어.')),9000);});
-      try{video.currentTime=Math.min(1,Math.max(0,(video.duration||1)*0.1));await new Promise(resolve=>{video.onseeked=resolve;setTimeout(resolve,1400);});}catch(e){}
+      await new Promise((resolve,reject)=>{video.onloadeddata=()=>resolve();video.onerror=()=>reject(new Error('동영상 미리보기를 만들 수 없어.'));setTimeout(()=>reject(new Error('동영상 미리보기 생성 시간이 초과됐어.')),7000);});
+      try{video.currentTime=Math.min(1,Math.max(0,(video.duration||1)*0.1));await new Promise(resolve=>{video.onseeked=resolve;setTimeout(resolve,1000);});}catch(e){}
       source=video;
     }else if(window.createImageBitmap){source=await createImageBitmap(file);}
     else{objectUrl=URL.createObjectURL(file);const img=new Image();img.src=objectUrl;await img.decode();source=img;}
     const w=source.videoWidth||source.width||source.naturalWidth||1,h=source.videoHeight||source.height||source.naturalHeight||1;
-    const scale=Math.min(1,280/Math.max(w,h));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
-    const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(source,0,0,canvas.width,canvas.height);
-    let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.42));
-    if(!blob||blob.type!=='image/webp')blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.42));
-    if(blob&&blob.size>105*1024){const scale2=0.68;canvas.width=Math.max(1,Math.round(canvas.width*scale2));canvas.height=Math.max(1,Math.round(canvas.height*scale2));const ctx2=canvas.getContext('2d',{alpha:false});ctx2.drawImage(source,0,0,canvas.width,canvas.height);blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.28));if(!blob||blob.type!=='image/webp')blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.28));}
-    return blob&&blob.size<=120*1024?blob:null;
+    const scale=Math.min(1,360/Math.max(w,h));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+    const ctx=canvas.getContext('2d',{alpha:true});ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.48));
+    if(!blob||blob.type!=='image/webp')blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.48));
+    if(blob&&blob.size>60*1024){const shrink=0.78;canvas.width=Math.max(1,Math.round(canvas.width*shrink));canvas.height=Math.max(1,Math.round(canvas.height*shrink));const ctx2=canvas.getContext('2d',{alpha:true});ctx2.drawImage(source,0,0,canvas.width,canvas.height);blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.34));if(!blob||blob.type!=='image/webp')blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.34));}
+    return blob&&blob.size<=64*1024?blob:null;
   }catch(e){console.warn('thumbnail skipped',e);return null;}
   finally{if(source&&source.close)try{source.close();}catch(e){}if(objectUrl)URL.revokeObjectURL(objectUrl);}
 }
-async function makeThumbDataUrl(blob){try{const file=new File([blob],'legacy-preview',{type:blob.type||'image/jpeg'});const thumb=await makeThumbBlob(file);if(!thumb)return '';return 'data:'+(thumb.type||'image/webp')+';base64,'+await blobToBase64(thumb);}catch(e){return '';}}
-async function uploadInChunks(file,purpose,progressPrefix){
+async function uploadInChunks(file,purpose,progressPrefix,caption=''){
   if(file.size>100*1024*1024)throw new Error('파일 하나당 최대 100MB까지 올릴 수 있어.');
   const mime=file.type||'application/octet-stream';
-  const upload=await api('beginFileUpload',accessCode,{purpose,fileName:file.name,mimeType:mime,size:file.size});
+  // The small preview is generated and shared before the full-size original starts uploading.
+  const thumb=await makeThumbBlob(file);
+  const thumbnailBase64=thumb?await blobToBase64(thumb):'';
+  let upload,mediaId='',localPendingId='',localPreviewUrl='';
+  if(purpose==='media'){
+    // Show this device's lightweight preview immediately; the shared card is created next.
+    if(thumb){localPendingId='local_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);localPreviewUrl=URL.createObjectURL(thumb);galleryLocalPreviewCache.set(localPendingId,localPreviewUrl);galleryLocalPendingItems.set(localPendingId,{id:localPendingId,mimeType:mime,caption,author:'여행 메이트',createdAt:new Date().toISOString(),hasThumbnail:true,hasOriginal:false,uploadStatus:'uploading'});renderGallery();}
+    try{
+      upload=await api('beginMediaUpload',accessCode,{purpose,fileName:file.name,mimeType:mime,size:file.size},{caption,author:'여행 메이트',thumbnailBase64,thumbnailMimeType:thumb?.type||'image/webp'});
+      mediaId=String(upload.media?.id||'');
+      if(localPendingId){galleryLocalPendingItems.delete(localPendingId);galleryLocalPreviewCache.delete(localPendingId);}
+      if(mediaId&&localPreviewUrl){galleryLocalPreviewCache.set(mediaId,localPreviewUrl);galleryThumbCache.set(mediaId,localPreviewUrl);}
+      if(mediaId){renderGallery();saveLocalSnapshot();}
+    }catch(error){if(localPendingId){galleryLocalPendingItems.delete(localPendingId);galleryLocalPreviewCache.delete(localPendingId);renderGallery();}if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);throw error;}
+  }else{
+    upload=await api('beginFileUpload',accessCode,{purpose,fileName:file.name,mimeType:mime,size:file.size});
+  }
   const chunkSize=Number(upload.chunkSize)||4*1024*1024;
-  let offset=0;
-  while(offset<file.size){const blob=file.slice(offset,Math.min(file.size,offset+chunkSize));const b64=await blobToBase64(blob);const result=await api('uploadFileChunk',accessCode,upload.uploadId,offset,b64);offset=Number(result.nextOffset)||Math.min(file.size,offset+blob.size);setSyncStatus(`${progressPrefix} ${Math.min(100,Math.round(offset/file.size*100))}%`);}
-  let thumbnailBase64='';const thumb=await makeThumbBlob(file);if(thumb)thumbnailBase64=await blobToBase64(thumb);
-  if(purpose==='media')return api('completeMediaUpload',accessCode,upload.uploadId,{caption:'',author:'여행 메이트',thumbnailBase64,thumbnailMimeType:thumb?.type||'image/webp'});
-  return api('completePostAttachmentUpload',accessCode,upload.uploadId,{thumbnailBase64,thumbnailMimeType:thumb?.type||'image/webp'});
+  const totalChunks=Math.ceil(file.size/chunkSize);let nextIndex=0,completedBytes=0;
+  const worker=async()=>{while(true){const index=nextIndex++;if(index>=totalChunks)return;const offset=index*chunkSize;const blob=file.slice(offset,Math.min(file.size,offset+chunkSize));const b64=await blobToBase64(blob);await api('uploadFileChunk',accessCode,upload.uploadId,offset,b64);completedBytes+=blob.size;const pct=Math.min(100,Math.round(completedBytes/file.size*100));setSyncStatus(`${progressPrefix} ${pct}%`);const status=document.querySelector('#media-upload-status');if(status)status.textContent=`원본 업로드 중 · ${pct}% · ${progressPrefix}`;}};
+  try{
+    await Promise.all(Array.from({length:Math.min(3,totalChunks)},()=>worker()));
+    const completed=purpose==='media'?await api('completeMediaUpload',accessCode,upload.uploadId,{caption,author:'여행 메이트'}):await api('completePostAttachmentUpload',accessCode,upload.uploadId,{thumbnailBase64,thumbnailMimeType:thumb?.type||'image/webp'});
+    return completed;
+  }catch(error){if(purpose==='media'){try{await api('failMediaUpload',accessCode,upload.uploadId,String(error?.message||error));}catch(e){}}throw error;}
 }
-
 function fileAsPayload(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>{const s=String(r.result);const ext=(file.name.split('.').pop()||'').toLowerCase();const inferred=ext==='woff2'?'font/woff2':ext==='woff'?'font/woff':ext==='ttf'?'font/ttf':ext==='otf'?'font/otf':file.type;resolve({base64:s.split(',')[1],mimeType:inferred,fileName:file.name});};r.onerror=()=>reject(r.error);r.readAsDataURL(file);});}
 let mediaUploadBusy=false;
 window.addEventListener('beforeunload',e=>{if(mediaUploadBusy){e.preventDefault();e.returnValue='파일 업로드가 진행 중이야. 페이지를 나가면 업로드와 작성 내용이 사라질 수 있어.';return e.returnValue;}});
-$('#media-upload').addEventListener('change',async e=>{
-  const files=[...e.target.files];if(!files.length)return;if(files.length>50){toast('한 번에 최대 50개까지 올릴 수 있어.');e.target.value='';return;}
+async function uploadSelectedMedia(files,captionValues){
   const status=$('#media-upload-status');let added=0,failed=0;mediaUploadBusy=true;status.classList.add('uploading');status.textContent=`업로드 준비 중 · 0/${files.length}`;
   const uploadButton=$('.file-label');if(uploadButton){uploadButton.setAttribute('aria-busy','true');uploadButton.style.pointerEvents='none';}
   try{
     for(let i=0;i<files.length;i++){
-      const file=files[i];if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){failed++;continue;}
+      const file=files[i],caption=String(captionValues[`caption_${i}`]||'').trim().slice(0,200);
+      if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){failed++;continue;}
       if(file.size>100*1024*1024){toast(`${file.name}: 파일당 최대 100MB까지 올릴 수 있어.`);failed++;continue;}
-      status.textContent=`업로드 중 · ${i+1}/${files.length} · ${file.name}`;
-      try{await uploadInChunks(file,'media',`앨범 ${i+1}/${files.length}`);added++;status.textContent=`서버 저장 확인 중 · ${added}/${files.length}`;}
+      status.textContent=`미리보기 준비 중 · ${i+1}/${files.length}`;
+      try{await uploadInChunks(file,'media',`앨범 ${i+1}/${files.length}`,caption);added++;status.textContent=`업로드 확인 중 · ${added}/${files.length}`;}
       catch(err){failed++;console.error(err);const msg=String(err?.message||'');toast(/권한|승인|Drive API|편집자|배포자/i.test(msg)?`Drive 업로드 준비가 필요해: ${msg}`:`업로드 실패: ${msg||'다시 시도해줘.'}`);}
     }
-    await afterSave();status.classList.remove('uploading');status.textContent=added?`${added}개 파일 업로드 완료${failed?` · ${failed}개 실패`:''}`:'업로드된 파일이 없어.';
+    status.classList.remove('uploading');status.textContent=added?`${added}개 파일 업로드 완료${failed?` · ${failed}개 실패`:''}`:'업로드된 파일이 없어.';
     if(added)toast(`${added}개 파일을 공용 앨범에 올렸어!`);
   }catch(err){status.classList.remove('uploading');status.textContent='업로드 상태를 확인해줘.';toast(err.message||'업로드 처리 중 문제가 생겼어.');}
-  finally{mediaUploadBusy=false;e.target.value='';if(uploadButton){uploadButton.removeAttribute('aria-busy');uploadButton.style.pointerEvents='';}}
+  finally{mediaUploadBusy=false;if(uploadButton){uploadButton.removeAttribute('aria-busy');uploadButton.style.pointerEvents='';}}
+}
+$('#media-upload').addEventListener('change',e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;if(files.length>50){toast('한 번에 최대 50개까지 올릴 수 있어.');return;}
+  const fields=files.map((file,index)=>({name:`caption_${index}`,label:`${index+1}. ${file.type.startsWith('video/')?'동영상':'사진'} · ${file.name}`,type:'textarea',placeholder:'예: 바닷가에서 둘이 찍은 사진',help:'설명은 선택 사항이야. 최대 200자까지 적을 수 있어.'}));
+  openModal(`${files.length}개 파일의 설명`,fields,{},values=>{uploadSelectedMedia(files,values).catch(err=>{console.error(err);toast(err?.message||'사진 업로드를 시작하지 못했어.');});toast('미리보기를 앨범에 먼저 표시하고 있어. 원본은 뒤에서 계속 업로드돼!');},'설명 저장 후 업로드');
 });
 $('#gallery-list').addEventListener('click',async e=>{
   const save=e.target.closest('[data-save-original]')?.dataset.saveOriginal;
   if(save){
-    const item=getById(state.media,save);if(!item)return;
+    const item=getById(state.media,save);if(!item)return;if(item.hasOriginal===false){toast('원본 업로드가 아직 끝나지 않았어. 미리보기는 먼저 볼 수 있어!');return;}
     const btn=e.target.closest('[data-save-original]');
     try{
       btn.disabled=true;btn.textContent='불러오는 중…';
@@ -1093,9 +1132,9 @@ $('#gallery-list').addEventListener('click',async e=>{
     return;
   }
   const view=e.target.closest('[data-view-media]');
-  if(view){const item=getById(state.media,view.dataset.viewMedia);if(!item)return;try{let blob=galleryDataCache.get(item.id);if(!blob){toast('원본 파일을 불러오는 중…');blob=await downloadMediaBlob(item.id);galleryDataCache.set(item.id,blob);}if(lightboxObjectUrl)URL.revokeObjectURL(lightboxObjectUrl);lightboxObjectUrl=URL.createObjectURL(blob);openMediaLightbox(item,lightboxObjectUrl);}catch(err){toast(err.message||'원본 파일을 불러오지 못했어.');}return;}
+  if(view){const item=getById(state.media,view.dataset.viewMedia);if(!item)return;if(item.hasOriginal===false){toast('원본 업로드가 아직 끝나지 않았어.');return;}try{let blob=galleryDataCache.get(item.id);if(!blob){toast('원본 파일을 불러오는 중…');blob=await downloadMediaBlob(item.id);galleryDataCache.set(item.id,blob);}if(lightboxObjectUrl)URL.revokeObjectURL(lightboxObjectUrl);lightboxObjectUrl=URL.createObjectURL(blob);openMediaLightbox(item,lightboxObjectUrl);}catch(err){toast(err.message||'원본 파일을 불러오지 못했어.');}return;}
   const del=e.target.closest('[data-delete-media]')?.dataset.deleteMedia;
-  if(del&&confirm('이 사진 또는 영상을 모든 친구의 공용 앨범에서 삭제할까?')){try{await api('deleteMedia',accessCode,del);galleryDataCache.delete(del);galleryThumbCache.delete(del);await afterSave();toast('앨범에서 삭제했어.');}catch(err){toast(err.message);}}
+  if(del&&confirm('이 사진 또는 영상을 모든 친구의 공용 앨범에서 삭제할까?')){try{await api('deleteMedia',accessCode,del);galleryDataCache.delete(del);galleryThumbCache.delete(del);const localThumb=galleryLocalPreviewCache.get(del);if(localThumb&&String(localThumb).startsWith('blob:'))URL.revokeObjectURL(localThumb);galleryLocalPreviewCache.delete(del);await afterSave();toast('앨범에서 삭제했어.');}catch(err){toast(err.message);}}
 });
 $('#board-list').addEventListener('click',async e=>{
   const file=e.target.closest('[data-post-attachment]');
