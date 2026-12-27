@@ -1,5 +1,5 @@
 /* OUR LITTLE TRAVEL CLUB — mobile recovery PWA cache */
-const CACHE_VERSION = 'our-little-travel-club-v4-schedule-mates-20261227';
+const CACHE_VERSION = 'our-little-travel-club-v5-space-leave-delete-20261227';
 const APP_FILE = './OurLittleTravelClub.html';
 const CORE_FILES = [
   APP_FILE,

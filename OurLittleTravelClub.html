@@ -48,7 +48,7 @@ main{padding-top:16px}.page{display:none;animation:fade .18s ease}.page.active{d
 .gate-mark{width:56px;height:56px;margin:0 auto 18px;border-radius:20px;background:var(--green);color:white;display:grid;place-items:center;font-size:28px}
 .gate-kicker{font-size:9px;letter-spacing:.2em;color:#91a18f;font-weight:950}.gate-card h1{font-size:31px;letter-spacing:-.08em;line-height:1.2;margin:12px 0}.gate-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 22px}.gate-card input{display:block;width:100%;border:1px solid var(--line);border-radius:13px;background:white;padding:14px 13px;font-size:14px;text-align:center;margin-bottom:9px}.gate-submit{width:100%;padding:14px}.gate-note{font-size:10px;color:var(--muted);margin-top:14px;line-height:1.6}
 
-.portal-card{max-width:430px}.gate-panel{background:#faf9f3;border:1px solid var(--line);border-radius:17px;padding:14px;margin-top:12px;text-align:left}.gate-panel h2,.saved-spaces-wrap h2{font-size:13px;margin:0 0 10px;font-weight:950}.gate-panel p{font-size:10px;line-height:1.6;margin:0 0 10px}.gate-panel input{margin-bottom:8px}.saved-spaces-wrap{margin-top:15px;text-align:left}.saved-spaces{display:flex;flex-direction:column;gap:7px}.saved-space{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#faf9f3;border:1px solid var(--line);border-radius:13px;padding:10px}.saved-space-copy{min-width:0}.saved-space-copy b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-space-copy span{display:block;font-size:9px;color:var(--muted);margin-top:3px}.saved-space button{flex:none}.workspace-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#f7f6ef;border:1px dashed #cbd6c7;border-radius:13px}.workspace-code strong{font-size:13px;letter-spacing:.04em;overflow-wrap:anywhere}.workspace-code small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
+.portal-card{max-width:430px}.gate-panel{background:#faf9f3;border:1px solid var(--line);border-radius:17px;padding:14px;margin-top:12px;text-align:left}.gate-panel h2,.saved-spaces-wrap h2{font-size:13px;margin:0 0 10px;font-weight:950}.gate-panel p{font-size:10px;line-height:1.6;margin:0 0 10px}.gate-panel input{margin-bottom:8px}.saved-spaces-wrap{margin-top:15px;text-align:left}.saved-spaces{display:flex;flex-direction:column;gap:7px}.saved-space{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#faf9f3;border:1px solid var(--line);border-radius:13px;padding:10px}.saved-space-copy{min-width:0}.saved-space-copy b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-space-copy span{display:block;font-size:9px;color:var(--muted);margin-top:3px}.saved-space button{flex:none}.saved-space-actions{display:flex;align-items:center;gap:6px;flex:none}.saved-space-actions button{white-space:nowrap}.workspace-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#f7f6ef;border:1px dashed #cbd6c7;border-radius:13px}.workspace-code strong{font-size:13px;letter-spacing:.04em;overflow-wrap:anywhere}.workspace-code small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
 .sync-pill{font-size:9px;color:var(--green);background:var(--mint);padding:6px 8px;border-radius:20px;white-space:nowrap;font-weight:900}.sync-pill.offline{color:#956044;background:#f7eadf}
 body.ready .access-gate{display:none}body.ready .app-shell{display:block}body.ready .bottom-nav{display:flex}
 @media(min-width:650px){.app-shell{padding-left:22px;padding-right:22px}.hero{padding:34px}.hero p{font-size:13px}.stats{gap:12px}.stat{padding:16px}.stat-value{font-size:17px}.link-grid,.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.modal-wrap{align-items:center}.modal{border-radius:23px}.bottom-nav{padding-left:18px;padding-right:18px}}
@@ -311,6 +311,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
       <div class="admin-section"><h3>☁️ Google Drive 연결</h3><p>버튼을 누르고 관리자 Google 계정에서 한 번 허용하면 끝이야. 사진과 첨부파일은 이 계정의 Drive에 자동으로 만들어지는 여행 전용 폴더에 저장돼.</p><div class="notice-box" id="storage-state-text">Google Drive 연결 상태를 확인하고 있어…</div><div class="toolbar" style="margin-top:10px"><button class="primary" id="authorize-drive" type="button">Google 계정으로 연결</button><button class="outline" id="refresh-drive-status" type="button">연결 확인</button><button class="outline" id="show-server-setup" type="button">저장 위치 변경</button></div></div>
       <div class="admin-section"><h3>🔐 관리자 메뉴 잠금</h3><p>원하면 관리자 화면에 PIN 번호를 설정할 수 있어. 이 잠금은 편의용이며, HTML 파일 자체를 열어보는 것을 막는 보안 기능은 아니야.</p><button class="outline" id="edit-pin">관리자 PIN 설정</button></div>
       <div class="admin-section"><h3>🧹 여행 내용 초기화</h3><p>현재 선택된 여행 공간의 일정·링크·게시글·댓글·앨범·리뷰·여행 메이트·준비물·예약·가계부·할 일을 모든 참여자의 화면에서 삭제해. 다른 여행 공간에는 영향을 주지 않아. 새 여행을 시작하기 전 필요한 사진은 따로 저장해줘.</p><button class="danger" id="clear-data">공유 여행 데이터 모두 삭제</button></div>
+      <div class="admin-section"><h3>🚪 여행 공간 자체 삭제</h3><p>이 기능은 이 여행 공간 자체를 서비스에서 삭제하고 초대 코드를 사용할 수 없게 만들어. 일정·사진·게시글 등 모든 참여자의 여행 기록이 사라져. 다른 공간이나 다른 사람의 기기에서 이 방을 다시 볼 수 없어. 내 기기에서만 숨기려면 공간 전환 화면의 ‘나가기’를 사용해줘.</p><div class="notice-box">영구 삭제 전에 관리자 PIN을 설정해야 해. 삭제할 때 관리자 PIN과 여행 공간 이름을 다시 확인해.</div><button class="danger" id="delete-workspace" style="margin-top:10px">이 여행 공간 영구 삭제</button></div>
       <div class="footer">여행 공간마다 고유 초대 코드와 독립 저장소를 사용해. 다른 팀의 여행 기록과 섞이지 않아. ✳</div>
     </section>
   </main>
@@ -335,7 +336,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 'use strict';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const defaults=()=>({settings:{title:'우리들의 여행 아지트',destination:'여행지 미정',subtitle:'설레는 마음만 챙겨서 떠나자. 우리끼리 모으는 여행의 기록과 작고 확실한 행복들.',purpose:'우리만의 여행',startDate:'',endDate:'',people:5,accent:'#285846',paper:'#f5f3eb',card:'#fffefa',fontChoice:'system',fontFileName:'',bannerAssetId:'',fontAssetId:'',bannerData:'',fontData:'',adminPin:''},schedule:[],links:[],posts:[],media:[],reviews:[],packing:[],reservations:[],expenses:[],tasks:[],comments:[],mates:[]});
+const defaults=()=>({settings:{title:'우리들의 여행 아지트',destination:'여행지 미정',subtitle:'설레는 마음만 챙겨서 떠나자. 우리끼리 모으는 여행의 기록과 작고 확실한 행복들.',purpose:'우리만의 여행',startDate:'',endDate:'',people:5,accent:'#285846',paper:'#f5f3eb',card:'#fffefa',fontChoice:'system',fontFileName:'',bannerAssetId:'',fontAssetId:'',bannerData:'',fontData:'',adminPinEnabled:false},schedule:[],links:[],posts:[],media:[],reviews:[],packing:[],reservations:[],expenses:[],tasks:[],comments:[],mates:[]});
 let state={...defaults(),workspace:null},currentPage='home',modalSave=null,boardFilter='all',toolTab='mates',reviewFilter='all',packingFilter='all',expenseFilter='all',taskFilter='all',adminUnlocked=false,accessCode='',syncTimer=null,galleryToken=0,afterSaveTimer=null;
 const galleryDataCache=new Map();
 let hasServer=false;
@@ -488,8 +489,22 @@ function rememberSpace(code,workspace,settings){
   list.unshift({code:normalized,server,workspaceId,title:settings?.title||workspace?.name||'여행 공간',destination:settings?.destination||'',lastUsed:new Date().toISOString()});
   localStorage.setItem('ourtrip_saved_spaces',JSON.stringify(list.slice(0,12)));localStorage.setItem('ourtrip_last_space',normalized);localStorage.setItem('ourtrip_last_server',server);renderSavedSpaces();
 }
-function forgetSpace(code){const normalized=normalizeSpaceCode(code);const list=getSavedSpaces().filter(x=>!(normalizeSpaceCode(x.code)===normalized&&(normalizeServerEndpoint(x.server||'')||x.server||'')===(normalizeServerEndpoint(API_ENDPOINT)||API_ENDPOINT)));localStorage.setItem('ourtrip_saved_spaces',JSON.stringify(list));if(normalizeSpaceCode(localStorage.getItem('ourtrip_last_space'))===normalized)localStorage.removeItem('ourtrip_last_space');renderSavedSpaces();}
-function renderSavedSpaces(){const wrap=$('#saved-spaces-wrap'),box=$('#saved-spaces');const list=getSavedSpaces();if(!wrap||!box)return;wrap.hidden=!list.length;box.innerHTML=list.map(x=>`<div class="saved-space"><div class="saved-space-copy"><b>${esc(x.title||'여행 공간')}</b><span>${esc(x.destination||'여행지 미정')}</span></div><button class="outline small" data-enter-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}">입장</button></div>`).join('');}
+function forgetSpace(code,serverValue){
+  const normalized=normalizeSpaceCode(code);
+  const targetServer=normalizeServerEndpoint(serverValue||API_ENDPOINT)||String(serverValue||API_ENDPOINT||'');
+  const list=getSavedSpaces().filter(x=>!(normalizeSpaceCode(x.code)===normalized&&(normalizeServerEndpoint(x.server||'')||x.server||'')===targetServer));
+  localStorage.setItem('ourtrip_saved_spaces',JSON.stringify(list));
+  if(normalizeSpaceCode(localStorage.getItem('ourtrip_last_space'))===normalized && (!(normalizeServerEndpoint(localStorage.getItem('ourtrip_last_server')||'')) || normalizeServerEndpoint(localStorage.getItem('ourtrip_last_server')||'')===targetServer)){
+    localStorage.removeItem('ourtrip_last_space');localStorage.removeItem('ourtrip_last_server');
+  }
+  if(normalizeSpaceCode(localStorage.getItem('travel_shared_access_code'))===normalized)localStorage.removeItem('travel_shared_access_code');
+  renderSavedSpaces();
+}
+function renderSavedSpaces(){
+  const wrap=$('#saved-spaces-wrap'),box=$('#saved-spaces');const list=getSavedSpaces();if(!wrap||!box)return;
+  wrap.hidden=!list.length;
+  box.innerHTML=list.map(x=>`<div class="saved-space"><div class="saved-space-copy"><b>${esc(x.title||'여행 공간')}</b><span>${esc(x.destination||'여행지 미정')}</span></div><div class="saved-space-actions"><button class="outline small" data-enter-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}">입장</button><button class="soft small" type="button" data-leave-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}" aria-label="${esc(x.title||'여행 공간')} 이 기기에서 나가기">나가기</button></div></div>`).join('');
+}
 let reloadInFlight=null,lastForegroundSyncAt=0;
 function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(accessCode&&document.visibilityState==='visible'&&!$('#modal-wrap').classList.contains('show'))reloadData(true).catch(()=>{});},90000);}
 async function reloadData(silent=false){
@@ -522,7 +537,19 @@ function createWorkspaceFlow(){
 }
 $('#gate-form').addEventListener('submit',async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;btn.textContent='접속 확인 중…';try{await enterWithCode($('#gate-code').value);}catch(err){$('#gate-note').textContent=err.message;$('#gate-note').style.color='#b45c48';}finally{btn.disabled=false;btn.textContent='여행 아지트 입장하기';}});
 $('#create-space').addEventListener('click',()=>{if(!hasServer){openStorageSetup();return;}createWorkspaceFlow();});
-$('#saved-spaces').addEventListener('click',async e=>{const btn=e.target.closest('[data-enter-space]');if(!btn)return;btn.disabled=true;try{setServerEndpoint(btn.dataset.server||API_ENDPOINT);await enterWithCode(btn.dataset.enterSpace);}catch(err){$('#gate-note').textContent=err.message;}finally{btn.disabled=false;}});
+$('#saved-spaces').addEventListener('click',async e=>{
+  const leave=e.target.closest('[data-leave-space]');
+  if(leave){
+    const code=leave.dataset.leaveSpace,server=leave.dataset.server||API_ENDPOINT;
+    const title=leave.closest('.saved-space')?.querySelector('.saved-space-copy b')?.textContent||'이 여행 공간';
+    if(!confirm(`"${title}"에서 나갈까?\n\n이 기기의 최근 방문 목록에서만 사라져. 여행 기록과 다른 사람의 화면에는 아무 영향이 없고, 초대 코드를 다시 입력하면 언제든 돌아올 수 있어.`))return;
+    forgetSpace(code,server);toast('이 기기의 목록에서 여행 공간을 숨겼어. 초대 코드로 다시 입장할 수 있어.');return;
+  }
+  const btn=e.target.closest('[data-enter-space]');if(!btn)return;btn.disabled=true;
+  try{setServerEndpoint(btn.dataset.server||API_ENDPOINT);await enterWithCode(btn.dataset.enterSpace);}
+  catch(err){$('#gate-note').textContent=err.message;}
+  finally{btn.disabled=false;}
+});
 function switchToPortal(){if(syncTimer)clearInterval(syncTimer);syncTimer=null;accessCode='';adminUnlocked=false;state={...defaults(),workspace:null};document.body.classList.remove('ready');$('#access-gate').style.display='grid';$('#gate-code').value='';renderSavedSpaces();}
 $('#switch-workspace').onclick=switchToPortal;$('#switch-from-admin').onclick=switchToPortal;$('#more-switch').onclick=switchToPortal;
 $('#show-server-setup').onclick=()=>openStorageSetup();
@@ -729,7 +756,7 @@ function addOrEditTask(item){openModal(item?'할 일 수정':'할 일 추가',ta
 
 function renderPage(name){if(name==='home')renderHome();if(name==='schedule')renderSchedule();if(name==='links')renderHub();if(name==='album')renderGallery();if(name==='board')renderHub();if(name==='tools')renderTools();if(name==='admin'){applySettings();refreshDriveStorageStatus();}}
 function showPage(name){
-  if(name==='admin'&&state.settings.adminPin&&!adminUnlocked){openPinGate();return;}
+  if(name==='admin'&&state.settings.adminPinEnabled&&!adminUnlocked){openPinGate();return;}
   if(name==='board'||name==='chat'){hubView='chat';name='links';}
   const allowed=new Set(['home','schedule','tools','links','album','more','admin']);if(!allowed.has(name))name='home';
   currentPage=name;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
@@ -950,8 +977,19 @@ await api('saveTripSettings',accessCode,next);await afterSave();toast('디자인
 $('#edit-design').onclick=()=>{openModal('사이트 디자인 설정',designFields(),state.settings,saveDesign);$('#modal-fields').insertAdjacentHTML('beforeend',`<div class="field"><label>메인 배너 이미지</label><input id="design-banner" type="file" accept="image/*"><div class="help">휴대폰 사진이나 직접 만든 배너를 선택해줘. 4MB 이하 권장.</div>${state.settings.bannerAssetId?'<div class="help">현재 배너 이미지가 등록돼 있어.</div>':''}</div><div class="field"><label>내 글꼴 파일 (선택)</label><input id="design-font" type="file" accept=".woff,.woff2,.ttf,.otf"><div class="help">WOFF, WOFF2, TTF, OTF 파일을 업로드할 수 있어. 2MB 이하 권장.</div></div><div class="field"><button type="button" class="danger small" id="remove-banner">배너 이미지 제거</button> <button type="button" class="outline small" id="remove-font">업로드한 글꼴 초기화</button></div>`);$('#remove-banner').onclick=async()=>{try{await api('removeAsset',accessCode,'banner');await afterSave();closeModal();toast('배너 이미지를 제거했어.');}catch(e){toast(e.message);}};$('#remove-font').onclick=async()=>{try{await api('removeAsset',accessCode,'font');await api('saveTripSettings',accessCode,{...state.settings,fontChoice:'system',fontFileName:''});await afterSave();closeModal();toast('기본 글꼴로 바꿨어.');}catch(e){toast(e.message);}};};
 $('#edit-trip').onclick=openTripInfoModal;
 $('#new-trip').onclick=createWorkspaceFlow;
-$('#edit-pin').onclick=()=>openModal('관리자 PIN 설정',[{name:'adminPin',label:'새 관리자 PIN (비워두면 잠금 해제)',placeholder:'숫자 또는 문자 4~12자리',help:'공유 설정에 저장돼. PIN을 설정하면 친구들도 관리자 메뉴를 열 때 같은 PIN을 입력해야 해.'}],{adminPin:state.settings.adminPin},async v=>{if(v.adminPin&&v.adminPin.length<4)throw new Error('PIN은 4자리 이상으로 설정해줘.');await api('saveTripSettings',accessCode,{...state.settings,adminPin:v.adminPin});adminUnlocked=true;await afterSave();toast(v.adminPin?'공유 관리자 PIN을 설정했어.':'관리자 잠금을 해제했어.');});
-function openPinGate(){openModal('관리자 확인',[{name:'pin',label:'관리자 PIN',type:'password',required:true,placeholder:'관리자 PIN을 입력해줘.'}],{},async v=>{if(v.pin!==state.settings.adminPin)throw new Error('PIN이 맞지 않아.');adminUnlocked=true;closeModal();showPage('admin');toast('관리자 모드로 들어왔어.');},'확인');}
+$('#edit-pin').onclick=()=>openModal('관리자 PIN 설정',[{name:'currentPin',label:'현재 관리자 PIN (이미 설정했다면 입력)',type:'password',placeholder:'기존 PIN을 입력해줘.',required:!!state.settings.adminPinEnabled,help:'처음 설정할 때는 비워둬도 돼. PIN을 바꾸거나 해제할 때는 현재 PIN 확인이 필요해.'},{name:'newPin',label:'새 관리자 PIN (비워두면 잠금 해제)',type:'password',placeholder:'숫자 또는 문자 4~12자리',help:'PIN 원문은 브라우저에 내려보내지 않고 서버에서 확인해.'}],{},async v=>{const next=String(v.newPin||'').trim();if(next&&(next.length<4||next.length>12))throw new Error('PIN은 4~12자리로 설정해줘.');const result=await api('setAdminPin',accessCode,String(v.currentPin||''),next);state.settings.adminPinEnabled=!!result.adminPinEnabled;adminUnlocked=true;await afterSave();toast(next?'관리자 PIN을 설정했어.':'관리자 PIN 잠금을 해제했어.');});
+function openPinGate(){openModal('관리자 확인',[{name:'pin',label:'관리자 PIN',type:'password',required:true,placeholder:'관리자 PIN을 입력해줘.'}],{},async v=>{const valid=await api('verifyAdminPin',accessCode,String(v.pin||''));if(!valid)throw new Error('PIN이 맞지 않아.');adminUnlocked=true;closeModal();showPage('admin');toast('관리자 모드로 들어왔어.');},'확인');}
+$('#delete-workspace').onclick=()=>{
+  if(!adminUnlocked){toast('먼저 관리자 확인을 완료해줘.');return;}
+  if(!state.settings.adminPinEnabled){toast('공간 삭제 전 관리자 PIN을 먼저 설정해줘.');$('#edit-pin').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const title=String(state.settings.title||state.workspace?.name||'').trim();
+  openModal('여행 공간 영구 삭제',[{name:'pin',label:'관리자 PIN 다시 입력',type:'password',required:true,placeholder:'이 공간의 관리자 PIN'},{name:'confirmName',label:'삭제 확인을 위해 여행 공간 이름 입력',required:true,placeholder:title,help:`정확히 “${title}”라고 입력해야 삭제할 수 있어.`}],{},async v=>{
+    if(String(v.confirmName||'').trim()!==title)throw new Error('여행 공간 이름이 정확히 일치하지 않아.');
+    const code=accessCode,server=API_ENDPOINT;
+    await api('deleteWorkspace',code,String(v.pin||''),String(v.confirmName||'').trim());
+    forgetSpace(code,server);switchToPortal();toast('여행 공간을 삭제했어. 다른 여행 공간의 기록은 그대로야.');
+  },'영구 삭제');
+};
 $('#edit-access-code').onclick=()=>openModal('이 여행 공간의 초대 코드 변경',[{name:'newCode',label:'새 초대 코드',placeholder:'8자 이상, 기억하기 쉬운 코드',required:true,help:'코드는 대소문자를 구분하지 않아. 변경 즉시 예전 코드는 사용할 수 없어.'},{name:'confirmCode',label:'새 코드 다시 입력',placeholder:'새 코드를 한 번 더 입력해줘.',required:true}],{},async v=>{if(v.newCode.trim().toUpperCase()!==v.confirmCode.trim().toUpperCase())throw new Error('두 코드가 서로 달라.');if(v.newCode.trim().length<8)throw new Error('초대 코드는 8자 이상으로 설정해줘.');const old=accessCode;const next=v.newCode.trim().toUpperCase();await api('changeAccessCode',old,next);forgetSpace(old);accessCode=next;rememberSpace(accessCode,state.workspace,state.settings);applySettings();toast('초대 코드를 변경했어. 참여자들에게 새 코드를 알려줘!');});
 $('#copy-workspace-code').onclick=()=>navigator.clipboard?.writeText(accessCode).then(()=>toast('초대 코드를 복사했어!'));
 $('#copy-invite-link').onclick=async()=>{const url=new URL(location.href);url.search='';url.searchParams.set('server',API_ENDPOINT);url.searchParams.set('code',accessCode);try{await navigator.clipboard.writeText(url.href);toast('관리자 저장소 주소와 초대 코드가 포함된 링크를 복사했어!');}catch(e){prompt('친구에게 보낼 초대 링크를 복사해줘.',url.href);}};
