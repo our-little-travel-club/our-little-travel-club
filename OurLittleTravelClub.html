@@ -721,11 +721,17 @@ function renderReviews(){let arr=[...state.reviews].sort((a,b)=>new Date(b.visit
 function renderMates(){
   const box=$('#mates-list');if(!box)return;
   const arr=[...state.mates].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko'));
-  box.innerHTML=arr.length?arr.map(m=>`<article class="mate-card"><div class="mate-name">${esc(m.name)}</div>${m.englishName?`<div class="mate-english">${esc(m.englishName)}</div>`:''}${m.role?`<span class="mate-role">${esc(m.role)}</span>`:''}${m.phone?`<a class="mate-phone" href="tel:${esc(m.phone.replace(/[^+0-9]/g,''))}">☎ ${esc(m.phone)}</a>`:''}<div class="mate-actions"><button class="outline small" data-edit-mate="${esc(m.id)}">수정</button><button class="danger small" data-delete-mate="${esc(m.id)}">삭제</button></div></article>`).join(''):empty('아직 여행 메이트가 등록되지 않았어.','함께 떠나는 친구들의 이름과 역할을 기록해보자.','🫶');
+  box.innerHTML=arr.length?arr.map(m=>{
+    // Google Sheets may return a legacy phone number as a Number, not a String.
+    // Always normalize it before using String methods such as replace().
+    const phone=String(m.phone==null?'':m.phone).trim();
+    const telPhone=phone.replace(/[^+0-9]/g,'');
+    return `<article class="mate-card"><div class="mate-name">${esc(m.name)}</div>${m.englishName?`<div class="mate-english">${esc(m.englishName)}</div>`:''}${m.role?`<span class="mate-role">${esc(m.role)}</span>`:''}${phone?`<a class="mate-phone" href="tel:${esc(telPhone)}">☎ ${esc(phone)}</a>`:''}<div class="mate-actions"><button class="outline small" data-edit-mate="${esc(m.id)}">수정</button><button class="danger small" data-delete-mate="${esc(m.id)}">삭제</button></div></article>`;
+  }).join(''):empty('아직 여행 메이트가 등록되지 않았어.','함께 떠나는 친구들의 이름과 역할을 기록해보자.','🫶');
 }
 function mateFields(){return [{name:'name',label:'이름',placeholder:'예: 김하늘',required:true},{name:'englishName',label:'영문 이름',placeholder:'예: Haneul Kim'},{name:'role',label:'역할',placeholder:'예: 총무, 운전, 예약 담당'},{name:'phone',label:'전화번호',type:'tel',placeholder:'예: 010-1234-5678'}];}
 function addOrEditMate(item){openModal(item?'여행 메이트 수정':'여행 메이트 추가',mateFields(),item||{},async v=>{
-  const payload={...v,id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()};
+  const payload={...v,phone:String(v.phone==null?'':v.phone).trim(),id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()};
   const saved=await api('saveMate',accessCode,payload);
   const confirmed=(saved&&typeof saved==='object')?saved:payload;
   const index=state.mates.findIndex(m=>String(m.id)===String(confirmed.id));
