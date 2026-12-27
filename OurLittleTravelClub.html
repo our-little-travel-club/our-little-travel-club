@@ -301,7 +301,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
         <div class="mate-grid" id="mates-list"></div>
       </div>
       <div class="tool-panel" id="tool-shopping">
-        <div class="toolbar"><button class="primary" id="add-shopping">＋ 구매 요청 추가</button></div>
+        <div class="toolbar"><button class="primary" id="add-shopping">＋ 장바구니 추가</button></div>
         <div class="tool-note">공동 구매와 개인 구매를 나눠 적어줘. 요청자와 구매 담당자, 수량, 진행 상태를 함께 공유하니 다른 친구가 다른 가게에서 대신 찾아 구매할 수도 있어.</div>
         <div class="tool-filter"><button class="active" data-shopping-filter="all">전체</button><button data-shopping-filter="shared">공동 구매</button><button data-shopping-filter="personal">개인 구매</button></div>
         <div class="tool-list" id="shopping-list"></div>
@@ -340,7 +340,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
       <div class="admin-section"><h3>🧭 현재 여행 공간</h3><p>이 여행 공간의 여행지와 일정 정보를 수정하거나, 다른 사람들과 사용할 새 여행 공간을 추가할 수 있어. 새 공간은 현재 기록과 완전히 분리돼.</p><div class="toolbar"><button class="soft" id="edit-trip">여행 정보 수정</button><button class="outline" id="new-trip">＋ 별도의 새 여행 공간 만들기</button></div></div>
       <div class="admin-section"><h3>✍️ 빠른 관리</h3><p>관리자 화면에서 일정·링크·게시글을 바로 추가할 수 있어.</p><div class="admin-grid"><button class="admin-tile" id="admin-add-schedule"><b>🗓️ 일정 추가</b><span>일자별 장소와 시간 기록</span></button><button class="admin-tile" id="admin-add-link"><b>🔗 링크 추가</b><span>숙소·맛집·지도 등</span></button><button class="admin-tile" id="admin-add-post"><b>💬 게시글 작성</b><span>공지 또는 자유글</span></button><button class="admin-tile" id="admin-open-album"><b>📷 앨범 관리</b><span>사진·동영상 확인</span></button></div></div>
       <div class="admin-section"><h3>☁️ 현재 공간 초대 및 공유</h3><p>아래 초대 코드를 공유하면 친구들이 같은 여행 공간에 참여해. 공간마다 스프레드시트와 사진 폴더가 따로 만들어져 다른 팀과 데이터가 섞이지 않아.</p><div class="workspace-code"><div><small>이 여행 공간의 초대 코드</small><strong id="workspace-code-value">불러오는 중…</strong></div><button class="outline small" id="copy-workspace-code">복사</button></div><div class="notice-box" style="margin-top:10px">친구에게 아래 초대 링크를 보내면 저장소 주소와 초대 코드가 함께 전달돼. 친구는 링크를 열고 바로 입장할 수 있어.</div><div class="toolbar" style="margin-top:10px"><button class="primary" id="copy-invite-link">친구 초대 링크 복사</button><button class="outline" id="refresh-now">지금 동기화</button><button class="outline" id="edit-access-code">초대 코드 변경</button><button class="outline" id="switch-from-admin">다른 여행 공간으로 이동</button></div></div>
-      <div class="admin-section"><h3>☁️ Google Drive 연결</h3><p>버튼을 누르고 관리자 Google 계정에서 한 번 허용하면 끝이야. 사진과 첨부파일은 이 계정의 Drive에 자동으로 만들어지는 여행 전용 폴더에 저장돼.</p><div class="notice-box" id="storage-state-text">Google Drive 연결 상태를 확인하고 있어…</div><div class="toolbar" style="margin-top:10px"><button class="primary" id="authorize-drive" type="button">Google 계정으로 연결</button><button class="outline" id="refresh-drive-status" type="button">연결 확인</button><button class="outline" id="show-server-setup" type="button">저장 위치 변경</button></div></div>
+      <div class="admin-section"><h3>☁️ Google Drive 연결</h3><p>버튼을 누르고 관리자 Google 계정에서 한 번 허용하면 끝이야. 사진과 첨부파일은 이 계정의 Drive에 자동으로 만들어지는 여행 전용 폴더에 저장돼.</p><div class="notice-box" id="storage-state-text">Google Drive 연결 상태를 확인하고 있어…</div><div class="toolbar" style="margin-top:10px"><button class="primary" id="authorize-drive" type="button">Google 계정으로 연결</button><button class="outline" id="refresh-drive-status" type="button">연결 확인</button><button class="outline" id="show-server-setup" type="button">저장 위치 변경</button><button class="soft" id="organize-drive" type="button">여행 파일 한곳에 정리</button></div><p class="help">앱이 만든 여행별 폴더와 공간 목록만 상위 폴더로 정리해. 개인 파일은 이동하거나 삭제하지 않아.</p></div>
       <div class="admin-section"><h3>🔐 관리자 메뉴 잠금</h3><p>원하면 관리자 화면에 PIN 번호를 설정할 수 있어. 이 잠금은 편의용이며, HTML 파일 자체를 열어보는 것을 막는 보안 기능은 아니야.</p><button class="outline" id="edit-pin">관리자 PIN 설정</button></div>
       <div class="admin-section"><h3>🧹 여행 내용 초기화</h3><p>현재 선택된 여행 공간의 일정·링크·게시글·댓글·앨범·리뷰·여행 메이트·쇼핑 리스트·예약·가계부·할 일을 모든 참여자의 화면에서 삭제해. 다른 여행 공간에는 영향을 주지 않아. 새 여행을 시작하기 전 필요한 사진은 따로 저장해줘.</p><button class="danger" id="clear-data">공유 여행 데이터 모두 삭제</button></div>
       <div class="admin-section"><h3>🚪 여행 공간 자체 삭제</h3><p>이 기능은 이 여행 공간 자체를 서비스에서 삭제하고 초대 코드를 사용할 수 없게 만들어. 일정·사진·게시글 등 모든 참여자의 여행 기록이 사라져. 다른 공간이나 다른 사람의 기기에서 이 방을 다시 볼 수 없어. 내 기기에서만 숨기려면 공간 전환 화면의 ‘나가기’를 사용해줘.</p><div class="notice-box">영구 삭제 전에 관리자 PIN을 설정해야 해. 삭제할 때 관리자 PIN과 여행 공간 이름을 다시 확인해.</div><button class="danger" id="delete-workspace" style="margin-top:10px">이 여행 공간 영구 삭제</button></div>
@@ -358,7 +358,7 @@ button:disabled{opacity:.62;cursor:wait;transform:none}
 </div></nav>
 <div class="modal-wrap" id="modal-wrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div class="modal-title" id="modal-title"></div><button class="close" id="modal-close" aria-label="닫기">×</button></div><form id="modal-form"><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="outline" id="modal-cancel">취소</button><button type="submit" class="primary" id="modal-submit">저장하기</button></div></form></div></div>
 
-<input id="media-replace-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic" hidden>
+<input id="media-replace-input" type="file" accept="image/*,video/mp4,video/quicktime,video/webm,.jpg,.jpeg,.png,.webp,.gif,.heic,.mp4,.mov,.webm" hidden>
 <div class="album-caption-wrap" id="album-caption-wrap" role="dialog" aria-modal="true" aria-labelledby="album-caption-title" aria-hidden="true">
   <section class="album-caption-panel">
     <div class="album-caption-head">
@@ -741,6 +741,19 @@ function switchToPortal(){if(syncTimer)clearInterval(syncTimer);syncTimer=null;a
 $('#switch-workspace').onclick=switchToPortal;$('#switch-from-admin').onclick=switchToPortal;$('#more-switch').onclick=switchToPortal;
 $('#show-server-setup').onclick=()=>openStorageSetup();
 $('#refresh-drive-status').onclick=()=>refreshDriveStorageStatus();
+$('#organize-drive').onclick=async()=>{
+  if(!accessCode){toast('먼저 여행 공간에 입장해줘.');return;}
+  if(!confirm('OurLittleTravelClub이 관리하는 여행별 폴더와 공간 목록 스프레드시트만 새 상위 폴더로 이동할게.\n\n폴더와 파일의 ID 및 공유 기록은 유지돼. 개인 파일이나 이 앱이 모르는 폴더는 건드리지 않아. 계속할까?'))return;
+  const button=$('#organize-drive');button.disabled=true;const original=button.textContent;button.textContent='정리 중…';
+  try{
+    const result=await api('organizeDriveStorage',accessCode);
+    await refreshDriveStorageStatus();
+    const skipped=Array.isArray(result.skipped)?result.skipped:[];
+    toast(`${result.folderName} 폴더로 정리했어. 여행 폴더 ${result.movedFolders||0}개 이동 완료${skipped.length?' · 일부 자료는 권한 확인이 필요해.':''}`);
+    if(skipped.length)alert('접근할 수 없어 이동하지 못한 항목이 있어:\n'+skipped.join('\n'));
+  }catch(err){toast(err?.message||'Drive 폴더를 정리하지 못했어. 기존 파일은 삭제되지 않았어.');}
+  finally{button.disabled=false;button.textContent=original;}
+};
 $('#authorize-drive').onclick=async()=>{
   const popup=window.open('about:blank','oltc-google-drive-consent');
   if(!popup){toast('팝업이 차단됐어. 브라우저에서 이 사이트의 팝업을 허용해줘.');return;}
@@ -832,7 +845,7 @@ async function renderGallery(){
   const token=++galleryToken,box=$('#gallery-list');galleryThumbQueue.clear();if(galleryObserver){galleryObserver.disconnect();galleryObserver=null;}
   if(!state.media.length&&!galleryLocalPendingItems.size){box.innerHTML=empty('첫 번째 사진을 기다리는 중!','여행 사진과 영상을 업로드해서 우리만의 공용 앨범을 만들어봐.','📸');return;}
   const items=[...galleryLocalPendingItems.values(),...state.media];
-  box.innerHTML=items.map(item=>{const ready=item.hasOriginal!==false;const date=new Date(item.createdAt);const dateText=Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR');const caption=String(item.caption||'').trim();return `<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기" ${ready?'':'disabled'}><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption">${caption?`<div class="media-name">${esc(caption)}</div>`:''}<div class="media-date">${esc(item.author||'여행 메이트')}${dateText?' · '+dateText:''}</div>${ready?'':`<div class="media-upload-note">${item.uploadStatus==='failed'?'원본 업로드 실패 · 파일을 다시 올려줘.':'원본 업로드 중 · 미리보기는 먼저 표시돼'}</div>`}<div class="media-action media-action-main"><button class="outline small" data-save-original="${esc(item.id)}" ${ready?'':'disabled'}>원본 저장</button><button class="outline small" data-edit-media-caption="${esc(item.id)}" ${item.id.startsWith('local_')?'disabled':''}>설명 수정</button></div><div class="media-action media-action-secondary">${String(item.mimeType||'').startsWith('image/')?`<button class="soft small" data-replace-media="${esc(item.id)}" ${ready&&!galleryReplacementBusy.has(String(item.id))?'':'disabled'}>${galleryReplacementBusy.has(String(item.id))?'사진 교체 중…':'사진 교체'}</button>`:''}<button class="danger small" data-delete-media="${esc(item.id)}">삭제</button></div></div></article>`;}).join('');
+  box.innerHTML=items.map(item=>{const ready=item.hasOriginal!==false;const date=new Date(item.createdAt);const dateText=Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR');const caption=String(item.caption||'').trim();return `<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기" ${ready?'':'disabled'}><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption">${caption?`<div class="media-name">${esc(caption)}</div>`:''}<div class="media-date">${esc(item.author||'여행 메이트')}${dateText?' · '+dateText:''}</div>${ready?'':`<div class="media-upload-note">${item.uploadStatus==='failed'?'원본 업로드 실패 · 파일을 다시 올려줘.':'원본 업로드 중 · 미리보기는 먼저 표시돼'}</div>`}<div class="media-action media-action-main"><button class="outline small" data-save-original="${esc(item.id)}" ${ready?'':'disabled'}>원본 저장</button><button class="outline small" data-edit-media-caption="${esc(item.id)}" ${item.id.startsWith('local_')?'disabled':''}>설명 수정</button></div><div class="media-action media-action-secondary"><button class="soft small" data-replace-media="${esc(item.id)}" ${ready&&!galleryReplacementBusy.has(String(item.id))?'':'disabled'}>${galleryReplacementBusy.has(String(item.id))?(String(item.mimeType||'').startsWith('video/')?'동영상 교체 중…':'사진 교체 중…'):(String(item.mimeType||'').startsWith('video/')?'동영상 교체':'사진 교체')}</button><button class="danger small" data-delete-media="${esc(item.id)}">삭제</button></div></div></article>`;}).join('');
   const cards=box.querySelectorAll('[data-media-thumb-card]');
   if('IntersectionObserver' in window){galleryObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;galleryObserver.unobserve(entry.target);const item=items.find(x=>String(x.id)===entry.target.dataset.mediaThumbCard);if(item)loadGalleryThumb(item,token,entry.target);});},{rootMargin:'220px 0px'});cards.forEach(card=>galleryObserver.observe(card));}
   else cards.forEach((card,index)=>{if(index<4){const item=items[index];loadGalleryThumb(item,token,card);}});
@@ -1218,31 +1231,35 @@ function openAlbumCaptionDialog(files){
   wrap.classList.add('show');wrap.setAttribute('aria-hidden','false');
   setTimeout(()=>fields.querySelector('textarea')?.focus({preventScroll:true}),80);
 }
-async function replaceAlbumImage(file,mediaId){
-  const item=getById(state.media,mediaId);if(!item)throw new Error('교체할 사진을 찾을 수 없어.');
-  if(!isAlbumMediaFile(file)||!getAlbumFileMime(file).startsWith('image/'))throw new Error('교체할 사진 파일을 선택해줘.');
+async function replaceAlbumMedia(file,mediaId){
+  const item=getById(state.media,mediaId);if(!item)throw new Error('교체할 미디어를 찾을 수 없어.');
+  if(!isAlbumMediaFile(file))throw new Error('교체할 사진 또는 동영상 파일을 선택해줘.');
+  const oldKind=String(item.mimeType||'').startsWith('video/')?'video':'image';
+  const newKind=getAlbumFileMime(file).startsWith('video/')?'video':'image';
+  if(oldKind!==newKind)throw new Error(oldKind==='video'?'기존 동영상은 다른 동영상 파일로 교체해줘.':'기존 사진은 다른 사진 파일로 교체해줘.');
   if(file.size>100*1024*1024)throw new Error('파일 하나당 최대 100MB까지 올릴 수 있어.');
   if(mediaUploadBusy)throw new Error('다른 미디어 업로드가 진행 중이야. 완료 후 다시 시도해줘.');
+  const label=oldKind==='video'?'동영상':'사진';
   mediaUploadBusy=true;galleryReplacementBusy.add(String(mediaId));renderGallery();
-  const status=$('#media-upload-status');if(status){status.classList.add('uploading');status.textContent='새 사진 미리보기 준비 중…';}
+  const status=$('#media-upload-status');if(status){status.classList.add('uploading');status.textContent=`새 ${label} 미리보기 준비 중…`;}
   let upload=null;
   try{
     const thumb=await makeThumbBlob(file),thumbnailBase64=thumb?await blobToBase64(thumb):'';
     upload=await api('beginMediaReplacement',accessCode,mediaId,{fileName:file.name,mimeType:getAlbumFileMime(file),size:file.size},{thumbnailBase64,thumbnailMimeType:thumb?.type||'image/webp'});
     const chunkSize=Number(upload.chunkSize)||4*1024*1024,totalChunks=Math.ceil(file.size/chunkSize);let nextIndex=0,completedBytes=0;
-    const worker=async()=>{while(true){const index=nextIndex++;if(index>=totalChunks)return;const offset=index*chunkSize,blob=file.slice(offset,Math.min(file.size,offset+chunkSize)),b64=await blobToBase64(blob);await api('uploadFileChunk',accessCode,upload.uploadId,offset,b64);completedBytes+=blob.size;const pct=Math.min(100,Math.round(completedBytes/file.size*100));if(status)status.textContent=`사진 교체 중 · ${pct}%`;setSyncStatus(`사진 교체 중 ${pct}%`);}};
+    const worker=async()=>{while(true){const index=nextIndex++;if(index>=totalChunks)return;const offset=index*chunkSize,blob=file.slice(offset,Math.min(file.size,offset+chunkSize)),b64=await blobToBase64(blob);await api('uploadFileChunk',accessCode,upload.uploadId,offset,b64);completedBytes+=blob.size;const pct=Math.min(100,Math.round(completedBytes/file.size*100));if(status)status.textContent=`${label} 교체 중 · ${pct}%`;setSyncStatus(`${label} 교체 중 ${pct}%`);}};
     await Promise.all(Array.from({length:Math.min(3,totalChunks)},()=>worker()));
     await api('completeMediaReplacement',accessCode,upload.uploadId);
     galleryDataCache.delete(String(mediaId));galleryThumbCache.delete(String(mediaId));
     const localThumb=galleryLocalPreviewCache.get(String(mediaId));if(localThumb&&String(localThumb).startsWith('blob:'))URL.revokeObjectURL(localThumb);galleryLocalPreviewCache.delete(String(mediaId));
-    await afterSave();renderGallery();toast('사진을 새 이미지로 교체했어! 설명과 등록 정보는 그대로 유지했어.');
+    await afterSave();renderGallery();toast(`새 ${label}(으)로 교체했어! 설명과 등록 정보는 그대로 유지했어.`);
   }catch(err){if(upload?.uploadId){try{await api('failMediaUpload',accessCode,upload.uploadId,String(err?.message||err));}catch(_){}}throw err;
   }finally{galleryReplacementBusy.delete(String(mediaId));mediaUploadBusy=false;if(status){status.classList.remove('uploading');status.textContent='';}renderGallery();}
 }
 
 $('#media-replace-input').addEventListener('change',async e=>{
   const file=e.currentTarget.files?.[0],mediaId=pendingReplaceMediaId;e.currentTarget.value='';pendingReplaceMediaId='';if(!file||!mediaId)return;
-  try{await replaceAlbumImage(file,mediaId);}catch(err){toast(err.message||'사진을 교체하지 못했어. 기존 사진은 유지돼.');}
+  try{await replaceAlbumMedia(file,mediaId);}catch(err){toast(err.message||'미디어를 교체하지 못했어. 기존 파일은 유지돼.');}
 });
 
 $('#media-upload').addEventListener('change',e=>{
