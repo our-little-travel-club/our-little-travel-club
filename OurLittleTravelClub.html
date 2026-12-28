@@ -678,6 +678,7 @@ body .app-shell article .post-controls .post-author{font-size:12px;color:var(--m
 body.ready:not(.viewer-open) #back-to-top.visible{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
 #back-to-top:active{transform:translateX(-50%) scale(.95)}
 body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-to-top{display:none}
+.app-shell .heart{width:auto;min-width:40px;padding:0 7px;gap:4px;white-space:nowrap}.heart-count{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}.media-heart-row{display:flex;justify-content:flex-end;margin-top:4px}.media-heart-row:empty{display:none}
 </style>
 </head>
 <body>
@@ -1028,7 +1029,7 @@ function applyWriteResult(method,args,result){
     }
   }else if(removeMap[method]){
     const key=removeMap[method],target=String(args[1]||'');state[key]=(state[key]||[]).filter(x=>String(x.id)!==target);changed=true;
-    if(method==='deleteMedia'){galleryDataCache.delete(target);}
+    if(method==='deleteMedia'){galleryDataCache.delete(target);state.hearts=(state.hearts||[]).filter(r=>r.target!=='media:'+target);}
   }else if(method==='deletePost'){
     const target=String(args[1]||'');state.posts=state.posts.filter(x=>String(x.id)!==target);changed=true;
   }else if(method==='saveTripSettings'&&result&&typeof result==='object'){
@@ -1080,7 +1081,7 @@ function actorKey(){
 }
 function heart(kind,key){
  const target=kind+':'+key,rows=(state.hearts||[]).filter(r=>r.target===target),on=rows.some(r=>r.actor===actorKey());
- return `<button type="button" class="heart" data-heart="${esc(target)}" aria-pressed="${on}" aria-label="좋아요 ${rows.length}명" title="${rows.length}명"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8A5.5 5.5 0 0 1 12 5 5.5 5.5 0 0 1 22 8C22 14 15 18 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>`;
+ return `<button type="button" class="heart" data-heart="${esc(target)}" aria-pressed="${on}" aria-label="좋아요 ${rows.length}명" title="${rows.length}명"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8A5.5 5.5 0 0 1 12 5 5.5 5.5 0 0 1 22 8C22 14 15 18 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="heart-count">${rows.length}</span></button>`;
 }
 const heartBusy=new Set();
 document.addEventListener('click',async e=>{
@@ -1539,7 +1540,7 @@ function openGalleryThumbDb(){return new Promise((resolve,reject)=>{if(!('indexe
 function galleryThumbKey(id){return snapshotKey()+'|'+String(id);}
 async function getLocalGalleryThumb(id){const key=galleryThumbKey(id);try{const db=await openGalleryThumbDb();const result=await new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_THUMB_STORE,'readonly');const req=tx.objectStore(GALLERY_THUMB_STORE).get(key);req.onsuccess=()=>resolve(req.result?.data||'');req.onerror=()=>reject(req.error);});db.close();return result;}catch(e){return '';}}
 async function saveLocalGalleryThumb(id,data){const key=galleryThumbKey(id);if(!data||data.length>110000)return;try{const db=await openGalleryThumbDb();await new Promise((resolve,reject)=>{const tx=db.transaction(GALLERY_THUMB_STORE,'readwrite');const store=tx.objectStore(GALLERY_THUMB_STORE);store.put({key,data,savedAt:Date.now()});const count=store.count();count.onsuccess=()=>{if(count.result<=260)return;const all=store.getAll();all.onsuccess=()=>{const rows=(all.result||[]).sort((a,b)=>Number(a.savedAt)-Number(b.savedAt));const excess=rows.length-260;if(excess>0)rows.slice(0,excess).forEach(x=>store.delete(x.key));};};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(e){}}
-function albumCardMarkup(item){const ready=item.hasOriginal!==false;const date=new Date(item.createdAt);const dateText=Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR');const caption=String(item.caption||'').trim();return `<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기" ${ready?'':'disabled'}><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption">${caption?`<div class="media-name">${esc(caption)}</div>`:''}<div class="media-date">${esc(item.author||'여행 메이트')}${dateText?' · '+dateText:''}</div>${ready?'':`<div class="media-upload-note">${item.uploadStatus==='failed'?'원본 업로드 실패 · 파일을 다시 올려줘.':'원본 업로드 중 · 미리보기는 먼저 표시돼'}</div>`}<div class="media-action media-action-main"><button class="outline small" data-save-original="${esc(item.id)}" ${ready?'':'disabled'} aria-label="원본 저장" title="원본 저장" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button><button class="outline small" data-edit-media-caption="${esc(item.id)}" ${item.id.startsWith('local_')?'disabled':''} aria-label="설명 수정" title="설명 수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button></div><div class="media-action media-action-secondary"><button class="soft small" data-replace-media="${esc(item.id)}" ${ready&&!galleryReplacementBusy.has(String(item.id))?'':'disabled'} aria-label="미디어 교체" title="미디어 교체" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-replace"/></svg></button><button class="danger small" data-delete-media="${esc(item.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></article>`;}
+function albumCardMarkup(item){const ready=item.hasOriginal!==false;const date=new Date(item.createdAt);const dateText=Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR');const caption=String(item.caption||'').trim();return `<article class="media-card" id="media-${esc(item.id)}" data-media-thumb-card="${esc(item.id)}"><button type="button" class="media-view" data-view-media="${esc(item.id)}" aria-label="${(item.mimeType||'').startsWith('video/')?'동영상':'사진'} 크게 보기" ${ready?'':'disabled'}><span class="media-placeholder">${(item.mimeType||'').startsWith('video/')?'▶':'📷'}</span><span class="media-type">${(item.mimeType||'').startsWith('video/')?'VIDEO':'PHOTO'}</span></button><div class="media-caption">${caption?`<div class="media-name">${esc(caption)}</div>`:''}<div class="media-date">${esc(item.author||'여행 메이트')}${dateText?' · '+dateText:''}</div>${ready?'':`<div class="media-upload-note">${item.uploadStatus==='failed'?'원본 업로드 실패 · 파일을 다시 올려줘.':'원본 업로드 중 · 미리보기는 먼저 표시돼'}</div>`}<div class="media-heart-row">${item.id.startsWith('local_')?'':heart('media',item.id)}</div><div class="media-action media-action-main"><button class="outline small" data-save-original="${esc(item.id)}" ${ready?'':'disabled'} aria-label="원본 저장" title="원본 저장" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button><button class="outline small" data-edit-media-caption="${esc(item.id)}" ${item.id.startsWith('local_')?'disabled':''} aria-label="설명 수정" title="설명 수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button></div><div class="media-action media-action-secondary"><button class="soft small" data-replace-media="${esc(item.id)}" ${ready&&!galleryReplacementBusy.has(String(item.id))?'':'disabled'} aria-label="미디어 교체" title="미디어 교체" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-replace"/></svg></button><button class="danger small" data-delete-media="${esc(item.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></article>`;}
 let galleryScope='',galleryObserver=null,galleryThumbBatchTimer=null;
 const galleryThumbQueue=new Map();
 let galleryRequests=0;
@@ -1711,7 +1712,7 @@ function renderGallery(){
   let cursor=box.firstElementChild;
   for(const item of items){
     const id=String(item.id),key=previewKey(item),busy=galleryReplacementBusy.has(id);
-    const sig=JSON.stringify([key,item.caption,item.author,item.createdAt,item.hasOriginal,item.hasThumbnail,item.uploadStatus,busy]);
+    const sig=JSON.stringify([key,item.caption,item.author,item.createdAt,item.hasOriginal,item.hasThumbnail,item.uploadStatus,busy,(state.hearts||[]).filter(r=>r.target==='media:'+id)]);
     let card=cards.get(id);
 
     if(!card||card._signature!==sig){
