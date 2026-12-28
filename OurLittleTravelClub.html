@@ -669,14 +669,14 @@ body .app-shell article .post-controls .post-author{font-size:12px;color:var(--m
 </style>
 <style>.page.active{animation:tab-reveal .15s ease-out}@keyframes tab-reveal{from{opacity:.82}to{opacity:1}}</style><style>
 #back-to-top{
- position:fixed;z-index:14;right:max(14px,env(safe-area-inset-right),calc(50% - 493px));
+ position:fixed;z-index:14;left:50%;right:auto;transform:translateX(-50%);
  bottom:calc(80px + var(--lift,0px) + env(safe-area-inset-bottom));display:grid;place-items:center;
  width:44px;height:44px;border-radius:50%;padding:0;border:1px solid var(--line);
  background:var(--card);color:var(--green);box-shadow:0 2px 10px #17383e24;
  opacity:0;visibility:hidden;pointer-events:none;transition:bottom .14s ease-out,opacity .16s,visibility 0s .16s;
 }
 body.ready:not(.viewer-open) #back-to-top.visible{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
-#back-to-top:active{transform:scale(.95)}
+#back-to-top:active{transform:translateX(-50%) scale(.95)}
 body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-to-top{display:none}
 </style>
 </head>
