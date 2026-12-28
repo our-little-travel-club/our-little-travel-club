@@ -666,6 +666,18 @@ body .app-shell article .post-controls .post-author{font-size:12px;color:var(--m
 #gallery-list.packed{position:relative;--slot:calc((100% + 10px) / var(--cols))}
 #gallery-list.packed>.media-card{position:absolute;top:var(--y);left:calc(var(--x) * var(--slot));width:calc(var(--slot) - 10px);margin:0}
 </style>
+<style>.page.active{animation:tab-reveal .15s ease-out}@keyframes tab-reveal{from{opacity:.82}to{opacity:1}}</style><style>
+#back-to-top{
+ position:fixed;z-index:14;right:max(14px,env(safe-area-inset-right),calc(50% - 493px));
+ bottom:calc(80px + var(--lift,0px) + env(safe-area-inset-bottom));display:grid;place-items:center;
+ width:44px;height:44px;border-radius:50%;padding:0;border:1px solid var(--line);
+ background:var(--card);color:var(--green);box-shadow:0 2px 10px #17383e24;
+ opacity:0;visibility:hidden;pointer-events:none;transition:bottom .14s ease-out,opacity .16s,visibility 0s .16s;
+}
+body.ready:not(.viewer-open) #back-to-top.visible{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+#back-to-top:active{transform:scale(.95)}
+body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-to-top{display:none}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </symbol><symbol id="i-log-out" viewBox="0 0 24 24"> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </symbol><symbol id="i-pencil" viewBox="0 0 24 24"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </symbol><symbol id="i-trash-2" viewBox="0 0 24 24"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </symbol><symbol id="i-map" viewBox="0 0 24 24"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </symbol><symbol id="i-download" viewBox="0 0 24 24"> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </symbol><symbol id="i-replace" viewBox="0 0 24 24"> <path d="M14 4a2 2 0 0 1 2-2" /> <path d="M16 10a2 2 0 0 1-2-2" /> <path d="M20 2a2 2 0 0 1 2 2" /> <path d="M22 8a2 2 0 0 1-2 2" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a3 3 0 0 1 3-3h1" /> <rect x="2" y="14" width="8" height="8" rx="2" /> </symbol><symbol id="i-switch-spaces" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.2"/><rect x="13" y="13" width="9" height="9" rx="2.2"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9m-2.25-2.25L20 9l2.25-2.25M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15m2.25 2.25L4 15l-2.25 2.25"/></symbol><symbol id="i-repeat-2" viewBox="0 0 24 24"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </symbol><symbol id="i-settings" viewBox="0 0 24 24"> <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </symbol><symbol id="i-send" viewBox="0 0 24 24"> <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </symbol><symbol id="i-house" viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"> <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </symbol><symbol id="i-images" viewBox="0 0 24 24"> <path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /> </symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /> </symbol><symbol id="i-users-round" viewBox="0 0 24 24"> <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </symbol><symbol id="i-flag" viewBox="0 0 24 24"> <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /> </symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"> <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </symbol><symbol id="i-tickets" viewBox="0 0 24 24"> <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" /> <path d="M6 10V8" /> <path d="M6 14v1" /> <path d="M6 19v2" /> <rect x="2" y="8" width="20" height="13" rx="2" /> </symbol><symbol id="i-list-checks" viewBox="0 0 24 24"> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /> </symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"> <path d="m9 18 6-6-6-6" /> </symbol><symbol id="i-megaphone" viewBox="0 0 24 24"> <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </symbol><symbol id="i-message-circle" viewBox="0 0 24 24"> <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </symbol><symbol id="i-star" viewBox="0 0 24 24"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </symbol><symbol id="i-link-2" viewBox="0 0 24 24"> <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </symbol><symbol id="i-calendar" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </symbol><symbol id="i-users" viewBox="0 0 24 24"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol><symbol id="i-map-pin" viewBox="0 0 24 24"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </symbol><symbol id="i-plus" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="M12 5v14" /> </symbol><symbol id="i-image-plus" viewBox="0 0 24 24"> <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </symbol><symbol id="i-list" viewBox="0 0 24 24"> <path d="M3 12h.01" /> <path d="M3 18h.01" /> <path d="M3 6h.01" /> <path d="M8 12h13" /> <path d="M8 18h13" /> <path d="M8 6h13" /> </symbol><symbol id="i-folder-heart" viewBox="0 0 24 24"> <path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5" /> <path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z" /> </symbol><symbol id="i-square-check" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" /> </symbol><symbol id="i-square-minus" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 12h8" /> </symbol><symbol id="i-square" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> </symbol><symbol id="i-undo-2" viewBox="0 0 24 24"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /> </symbol><symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol><symbol id="i-external-link" viewBox="0 0 24 24"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol><symbol id="i-link" viewBox="0 0 24 24"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </symbol><symbol id="i-palette" viewBox="0 0 24 24"> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </symbol><symbol id="i-compass" viewBox="0 0 24 24"> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /> </symbol><symbol id="i-square-pen" viewBox="0 0 24 24"> <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </symbol><symbol id="i-cloud" viewBox="0 0 24 24"> <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </symbol><symbol id="i-eraser" viewBox="0 0 24 24"> <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" /> <path d="M22 21H7" /> <path d="m5 11 9 9" /> </symbol><symbol id="i-door-open" viewBox="0 0 24 24"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" /> </symbol></svg>
@@ -793,6 +805,7 @@ body .app-shell article .post-controls .post-author{font-size:12px;color:var(--m
     </section>
   </main>
 </div>
+<button type="button" id="back-to-top" aria-label="맨 위로" title="맨 위로" tabindex="-1"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
 <nav class="bottom-nav" aria-label="주요 메뉴"><div class="bottom-inner">
   <button class="nav-item active" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>홈</button>
   <button class="nav-item" data-page="schedule"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg>일정</button>
@@ -1475,7 +1488,7 @@ function renderHomeNotebookPreview(){
   box.innerHTML=items.length?items.map(x=>`<button type="button" class="notebook-preview-card ${x.pinned?'is-pinned-notice':''}" data-open-notebook="${esc(x.kind)}" data-note-id="${esc(x.id)}"><span class="notebook-preview-icon">${noteSymbols[x.kind]}</span><span class="notebook-preview-copy"><span class="notebook-preview-title">${esc(x.title)}</span><span class="notebook-preview-meta">${esc(x.meta)}</span></span>${x.pinned?'<span class="notebook-preview-pin-label">최신 공지</span>':'<svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg>'}</button>`).join(''):empty('아직 여행 노트가 비어 있어.','공지, 여행 링크, 자유수다 또는 장소 리뷰를 첫 번째로 기록해봐.','📒');
 }
 let scheduleDisplay='planner';
-function scheduleEventMarkup(x,planner=false){return `<article class="${planner?'planner-event':'schedule-card'}">${planner?'':`<div class="day-badge"><b>DAY ${esc(x.day||1)}</b><span>${esc(x.date?fmtDate(x.date):'TRIP')}</span></div>`}<div>${planner?`<div class="planner-event-time">${esc(x.time||'시간 미정')}${x.tag?' · '+esc(x.tag):''}</div>`:`<div class="event-time">${esc(x.time||'시간 미정')}${x.tag?' · '+esc(x.tag):''}</div>`}<div class="${planner?'planner-event-title':'event-title'}">${esc(x.title||'제목 없는 일정')}</div>${x.detail?`<div class="${planner?'planner-event-detail':'event-detail'}">${esc(x.detail)}</div>`:''}<div class="${planner?'planner-event-actions':'event-actions'}"><button class="outline small" data-edit-schedule="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-schedule="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></article>`;}
+function scheduleEventMarkup(x,planner=false){return `<article class="${planner?'planner-event':'schedule-card'}" data-reading-id="${esc(x.id)}">${planner?'':`<div class="day-badge"><b>DAY ${esc(x.day||1)}</b><span>${esc(x.date?fmtDate(x.date):'TRIP')}</span></div>`}<div>${planner?`<div class="planner-event-time">${esc(x.time||'시간 미정')}${x.tag?' · '+esc(x.tag):''}</div>`:`<div class="event-time">${esc(x.time||'시간 미정')}${x.tag?' · '+esc(x.tag):''}</div>`}<div class="${planner?'planner-event-title':'event-title'}">${esc(x.title||'제목 없는 일정')}</div>${x.detail?`<div class="${planner?'planner-event-detail':'event-detail'}">${esc(x.detail)}</div>`:''}<div class="${planner?'planner-event-actions':'event-actions'}"><button class="outline small" data-edit-schedule="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-schedule="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></article>`;}
 function renderSchedule(){
  const arr=[...state.schedule].sort(sortEvents),root=$('#schedule-list'),toggle=$('#schedule-view-toggle');
  if(toggle){toggle.title=scheduleDisplay==='planner'?'목록으로 보기':'시간표로 보기';toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=scheduleDisplay==='planner'?'<svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>':'<svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg>';toggle.setAttribute('aria-pressed',scheduleDisplay==='list'?'true':'false');}
@@ -1511,7 +1524,7 @@ function switchHub(view){
   else if(hubView==='reviews')renderReviews();
   else renderBoard();
 }
-document.addEventListener('click',e=>{const button=e.target.closest('#hub-tabs [data-hub-view]');if(!button)return;e.preventDefault();switchHub(button.dataset.hubView);});
+document.addEventListener('click',e=>{const button=e.target.closest('#hub-tabs [data-hub-view]');if(!button)return;e.preventDefault();changeSection(()=>switchHub(button.dataset.hubView));});
 function renderHub(){switchHub(hubView);}
 $('#link-category-filter').addEventListener('click',e=>{const button=e.target.closest('[data-link-category]');if(!button)return;e.preventDefault();e.stopPropagation();linkCategoryFilter=button.dataset.linkCategory;renderLinks();});
 function renderLinks(){if(!['all',...categories].includes(linkCategoryFilter))linkCategoryFilter='all';const filters=['all',...categories];$('#link-category-filter').innerHTML=filters.map(c=>`<button type="button" aria-pressed="${linkCategoryFilter===c?'true':'false'}" class="${linkCategoryFilter===c?'active':''}" data-link-category="${esc(c)}">${c==='all'?'전체':esc(c)}</button>`).join('');const arr=newestFirst(state.links).filter(x=>linkCategoryFilter==='all'||x.category===linkCategoryFilter);$('#link-list').innerHTML=arr.length?arr.map(x=>`<article data-note-id="${esc(x.id)}" class="link-card"><div class="link-top"><div class="link-icon"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></div><span class="link-category">${esc(x.category||'기타')}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.note||'')}</p>${x.mapQuery?`<div class="link-address">📍 ${esc(x.mapQuery)}</div>`:''}<div class="link-bottom"><a class="open-link" href="${safeUrl(x.url)}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-external-link"/></svg>링크 열기</a><button class="map-btn" data-map-link="${esc(x.id)}" aria-label="지도 보기" title="지도 보기" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></button><div class="link-actions">${heart('links',x.id)}<button class="outline small" data-edit-link="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-link="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></article>`).join(''):empty('아직 등록된 링크가 없어.','숙소, 맛집 지도, 예약 페이지 등 필요한 주소를 직접 추가해줘.','🔗');}
@@ -1874,7 +1887,7 @@ function renderMates(){
     // Always normalize it before using String methods such as replace().
     const phone=String(m.phone==null?'':m.phone).trim();
     const telPhone=phone.replace(/[^+0-9]/g,'');
-    return `<article class="mate-card"><div class="mate-name">${esc(m.name)}</div>${m.englishName?`<div class="mate-english">${esc(m.englishName)}</div>`:''}${m.role?`<span class="mate-role">${esc(m.role)}</span>`:''}${phone?`<a class="mate-phone" href="tel:${esc(telPhone)}">☎ ${esc(phone)}</a>`:''}<div class="mate-actions"><button class="outline small" data-edit-mate="${esc(m.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-mate="${esc(m.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`;
+    return `<article class="mate-card" data-reading-id="${esc(m.id)}"><div class="mate-name">${esc(m.name)}</div>${m.englishName?`<div class="mate-english">${esc(m.englishName)}</div>`:''}${m.role?`<span class="mate-role">${esc(m.role)}</span>`:''}${phone?`<a class="mate-phone" href="tel:${esc(telPhone)}">☎ ${esc(phone)}</a>`:''}<div class="mate-actions"><button class="outline small" data-edit-mate="${esc(m.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-mate="${esc(m.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`;
   }).join(''):empty('아직 여행 메이트가 등록되지 않았어.','함께 떠나는 친구들의 이름과 역할을 기록해보자.','🫶');
 }
 function mateFields(){return [{name:'name',label:'이름',placeholder:'예: 김하늘',required:true},{name:'englishName',label:'영문 이름',placeholder:'예: Haneul Kim'},{name:'role',label:'역할',placeholder:'예: 총무, 운전, 예약 담당'},{name:'phone',label:'전화번호',type:'tel',placeholder:'예: 010-1234-5678'}];}
@@ -1889,13 +1902,13 @@ function addOrEditMate(item){openModal(item?'여행 메이트 수정':'여행 �
   await afterSave(true);
   toast('여행 메이트 정보를 저장했어!');
 });}
-function renderPacking(){let arr=newestFirst(state.packing);if(packingFilter!=='all')arr=arr.filter(x=>x.scope===packingFilter);$('#packing-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card"><div class="check-row ${x.checked?'checked':''}"><input type="checkbox" data-toggle-packing="${esc(x.id)}" ${x.checked?'checked':''} aria-label="${esc(x.item)} 준비 완료"><div style="min-width:0;flex:1"><div class="tool-card-head"><div class="tool-card-title">${esc(x.item)}</div><span class="tool-badge ${x.checked?'done':'warn'}">${x.checked?'챙김 완료':'준비 중'}</span></div><div class="tool-card-meta">${x.scope==='shared'?'공동 준비물':`개인 · ${esc(x.owner||'이름 미정')}`} · ${esc(x.category||'기타')}</div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="outline small" data-edit-packing="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-packing="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></div></article>`).join(''):empty('준비물 목록이 비어 있어.','공동으로 챙길 것과 각자 준비할 것을 추가해보자!','🧳');}
+function renderPacking(){let arr=newestFirst(state.packing);if(packingFilter!=='all')arr=arr.filter(x=>x.scope===packingFilter);$('#packing-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card" data-reading-id="${esc(x.id)}"><div class="check-row ${x.checked?'checked':''}"><input type="checkbox" data-toggle-packing="${esc(x.id)}" ${x.checked?'checked':''} aria-label="${esc(x.item)} 준비 완료"><div style="min-width:0;flex:1"><div class="tool-card-head"><div class="tool-card-title">${esc(x.item)}</div><span class="tool-badge ${x.checked?'done':'warn'}">${x.checked?'챙김 완료':'준비 중'}</span></div><div class="tool-card-meta">${x.scope==='shared'?'공동 준비물':`개인 · ${esc(x.owner||'이름 미정')}`} · ${esc(x.category||'기타')}</div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="outline small" data-edit-packing="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-packing="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></div></article>`).join(''):empty('준비물 목록이 비어 있어.','공동으로 챙길 것과 각자 준비할 것을 추가해보자!','🧳');}
 const reservationCategoryLabel={stay:'숙소',restaurant:'식당',transport:'교통',ticket:'여행 티켓',activity:'체험·액티비티',other:'기타'};
 const reservationStatusLabel={needed:'예약 확인 필요',reserved:'예약 완료',paid:'결제 완료',cancelled:'취소'};
-function renderReservations(){const arr=newestFirst(state.reservations);$('#reservations-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.name)}</div><div class="tool-card-meta">${esc(reservationCategoryLabel[x.category]||'기타')}${x.date?' · '+esc(x.date):''}${x.owner?' · 담당 '+esc(x.owner):''}</div></div><span class="tool-badge ${x.status==='needed'?'warn':x.status==='cancelled'?'hold':'done'}">${esc(reservationStatusLabel[x.status]||'확인 필요')}</span></div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions">${x.url?`<a class="open-link" href="${safeUrl(x.url)}" target="_blank" rel="noopener">예약 링크 ↗</a>`:''}<button class="outline small" data-edit-reservation="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-reservation="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`).join(''):empty('등록된 예약이 없어.','숙소, 식당, 교통편, 여행 티켓을 하나씩 기록해보자!','📌');}
-function renderExpenses(){const shared=state.expenses.filter(x=>x.scope!=='personal');const personal=state.expenses.filter(x=>x.scope==='personal');const sharedTotal=shared.reduce((a,x)=>a+(Number(x.amount)||0),0);const personalTotal=personal.reduce((a,x)=>a+(Number(x.amount)||0),0);const byOwner={};personal.forEach(x=>{const n=x.owner||'이름 미정';byOwner[n]=(byOwner[n]||0)+(Number(x.amount)||0);});const ownerText=Object.entries(byOwner).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`${esc(n)} ${money(v)}`).join('<br>')||'아직 개인 지출이 없어.';$('#expenses-summary').innerHTML=`<div class="ledger-stat"><small>공용 지출 합계</small><b>${money(sharedTotal)}</b></div><div class="ledger-stat"><small>개인 지출 합계</small><b>${money(personalTotal)}</b></div><div class="ledger-stat" style="grid-column:1/-1"><small>개인별 지출</small><b style="font-size:11px;line-height:1.7">${ownerText}</b></div>`;let arr=newestFirst(state.expenses);if(expenseFilter!=='all')arr=arr.filter(x=>x.scope===expenseFilter);$('#expenses-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.description)}</div><div class="tool-card-meta">${x.scope==='personal'?`개인 · ${esc(x.owner||'이름 미정')}`:'공용'} · ${esc(x.category||'기타')}${x.date?' · '+esc(x.date):''}${x.payer?' · 결제 '+esc(x.payer):''}</div></div><strong style="font-size:14px;white-space:nowrap">${money(x.amount)}</strong></div><div class="tool-actions"><button class="outline small" data-edit-expense="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-expense="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`).join(''):empty('아직 지출 기록이 없어.','공용 비용이나 각자 사용한 금액을 기록해보자!','💰');}
+function renderReservations(){const arr=newestFirst(state.reservations);$('#reservations-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card" data-reading-id="${esc(x.id)}"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.name)}</div><div class="tool-card-meta">${esc(reservationCategoryLabel[x.category]||'기타')}${x.date?' · '+esc(x.date):''}${x.owner?' · 담당 '+esc(x.owner):''}</div></div><span class="tool-badge ${x.status==='needed'?'warn':x.status==='cancelled'?'hold':'done'}">${esc(reservationStatusLabel[x.status]||'확인 필요')}</span></div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions">${x.url?`<a class="open-link" href="${safeUrl(x.url)}" target="_blank" rel="noopener">예약 링크 ↗</a>`:''}<button class="outline small" data-edit-reservation="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-reservation="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`).join(''):empty('등록된 예약이 없어.','숙소, 식당, 교통편, 여행 티켓을 하나씩 기록해보자!','📌');}
+function renderExpenses(){const shared=state.expenses.filter(x=>x.scope!=='personal');const personal=state.expenses.filter(x=>x.scope==='personal');const sharedTotal=shared.reduce((a,x)=>a+(Number(x.amount)||0),0);const personalTotal=personal.reduce((a,x)=>a+(Number(x.amount)||0),0);const byOwner={};personal.forEach(x=>{const n=x.owner||'이름 미정';byOwner[n]=(byOwner[n]||0)+(Number(x.amount)||0);});const ownerText=Object.entries(byOwner).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`${esc(n)} ${money(v)}`).join('<br>')||'아직 개인 지출이 없어.';$('#expenses-summary').innerHTML=`<div class="ledger-stat"><small>공용 지출 합계</small><b>${money(sharedTotal)}</b></div><div class="ledger-stat"><small>개인 지출 합계</small><b>${money(personalTotal)}</b></div><div class="ledger-stat" style="grid-column:1/-1"><small>개인별 지출</small><b style="font-size:11px;line-height:1.7">${ownerText}</b></div>`;let arr=newestFirst(state.expenses);if(expenseFilter!=='all')arr=arr.filter(x=>x.scope===expenseFilter);$('#expenses-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card" data-reading-id="${esc(x.id)}"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.description)}</div><div class="tool-card-meta">${x.scope==='personal'?`개인 · ${esc(x.owner||'이름 미정')}`:'공용'} · ${esc(x.category||'기타')}${x.date?' · '+esc(x.date):''}${x.payer?' · 결제 '+esc(x.payer):''}</div></div><strong style="font-size:14px;white-space:nowrap">${money(x.amount)}</strong></div><div class="tool-actions"><button class="outline small" data-edit-expense="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-expense="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`).join(''):empty('아직 지출 기록이 없어.','공용 비용이나 각자 사용한 금액을 기록해보자!','💰');}
 const taskStatusLabel={pending:'미완',done:'완료',hold:'보류'};
-function renderTasks(){let arr=newestFirst(state.tasks);if(taskFilter!=='all')arr=arr.filter(x=>x.status===taskFilter);$('#tasks-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.title)}</div><div class="tool-card-meta">${x.assignee?'담당 '+esc(x.assignee):'담당자 미정'}${x.dueDate?' · 기한 '+esc(x.dueDate):''}</div></div><button class="tool-badge ${x.status==='done'?'done':x.status==='hold'?'hold':'warn'}" data-cycle-task="${esc(x.id)}" title="눌러서 상태 변경">${x.status==='done'?'<svg class="ico" aria-hidden="true"><use href="#i-square-check"/></svg>':x.status==='hold'?'<svg class="ico" aria-hidden="true"><use href="#i-square-minus"/></svg>':'<svg class="ico" aria-hidden="true"><use href="#i-square"/></svg>'}<span class="sr">${esc(taskStatusLabel[x.status]||'미완')}</span></button></div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="outline small" data-edit-task="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-task="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`).join(''):empty('할 일이 아직 없어.','여행 전 준비할 일을 추가하고 상태를 체크해봐!','✅');}
+function renderTasks(){let arr=newestFirst(state.tasks);if(taskFilter!=='all')arr=arr.filter(x=>x.status===taskFilter);$('#tasks-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card" data-reading-id="${esc(x.id)}"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.title)}</div><div class="tool-card-meta">${x.assignee?'담당 '+esc(x.assignee):'담당자 미정'}${x.dueDate?' · 기한 '+esc(x.dueDate):''}</div></div><button class="tool-badge ${x.status==='done'?'done':x.status==='hold'?'hold':'warn'}" data-cycle-task="${esc(x.id)}" title="눌러서 상태 변경">${x.status==='done'?'<svg class="ico" aria-hidden="true"><use href="#i-square-check"/></svg>':x.status==='hold'?'<svg class="ico" aria-hidden="true"><use href="#i-square-minus"/></svg>':'<svg class="ico" aria-hidden="true"><use href="#i-square"/></svg>'}<span class="sr">${esc(taskStatusLabel[x.status]||'미완')}</span></button></div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="outline small" data-edit-task="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-task="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`).join(''):empty('할 일이 아직 없어.','여행 전 준비할 일을 추가하고 상태를 체크해봐!','✅');}
 
 function reviewFields(){return [{name:'category',label:'장소 종류',type:'select',value:'restaurant',options:[{value:'restaurant',label:'식당·카페'},{value:'sightseeing',label:'구경·관광'}]},{name:'placeName',label:'장소 이름',placeholder:'예: 카페 이름 또는 관광지',required:true},{name:'rating',label:'별점',type:'select',value:'5',options:[1,2,3,4,5].map(n=>({value:String(n),label:'★'.repeat(n)+' ('+n+'점)'}))},{name:'visitDate',label:'방문 날짜',type:'date'},{name:'price',label:'가격대 (선택)',placeholder:'예: 1인 약 15,000원'},{name:'url',label:'지도·장소 링크 (선택)',type:'text',placeholder:'https://...'},{name:'author',label:'작성자',placeholder:'이름 또는 별명'},{name:'body',label:'리뷰',type:'textarea',placeholder:'맛, 분위기, 좋았던 점과 아쉬웠던 점을 적어줘.',required:true}];}
 function renderShopping(){
@@ -1906,7 +1919,7 @@ function renderShopping(){
     const bought=x.status==='purchased';
     const scope=x.scope==='shared'?'공동 구매':'개인 구매';
     const people=[x.requestedBy?`요청 ${esc(x.requestedBy)}`:'',x.buyer?`구매 담당 ${esc(x.buyer)}`:''].filter(Boolean).join(' · ');
-    return `<article class="tool-card shopping-card"><div class="tool-card-head"><div class="tool-card-title">${esc(x.item)}</div><span class="tool-badge ${bought?'done':(x.status==='unavailable'?'hold':'warn')}">${statusLabel[x.status]||'구매 요청'}</span></div><div class="tool-card-meta">${scope}${x.quantity?' · 수량 '+esc(x.quantity):''}${people?' · '+people:''}</div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="soft small" data-toggle-shopping="${esc(x.id)}">${bought?'<svg class="ico" aria-hidden="true"><use href="#i-undo-2"/></svg> 되돌리기':'<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 구매 완료'}</button><button class="outline small" data-edit-shopping="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-shopping="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`;
+    return `<article class="tool-card shopping-card" data-reading-id="${esc(x.id)}"><div class="tool-card-head"><div class="tool-card-title">${esc(x.item)}</div><span class="tool-badge ${bought?'done':(x.status==='unavailable'?'hold':'warn')}">${statusLabel[x.status]||'구매 요청'}</span></div><div class="tool-card-meta">${scope}${x.quantity?' · 수량 '+esc(x.quantity):''}${people?' · '+people:''}</div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="soft small" data-toggle-shopping="${esc(x.id)}">${bought?'<svg class="ico" aria-hidden="true"><use href="#i-undo-2"/></svg> 되돌리기':'<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 구매 완료'}</button><button class="outline small" data-edit-shopping="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-shopping="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`;
   }).join(''):empty('쇼핑 리스트가 비어 있어.','필요한 물건을 올려두면 친구들이 다른 가게에서도 함께 찾아줄 수 있어!','🛍️');
 }
 function shoppingFields(){return [
@@ -1936,21 +1949,149 @@ function addOrEditExpense(item){openModal(item?'지출 수정':'지출 기록',e
 function addOrEditTask(item){openModal(item?'할 일 수정':'할 일 추가',taskFields(),item||{status:'pending'},async v=>{await api('saveTask',accessCode,{...v,id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()});await afterSave();toast('할 일을 공유했어!');});}
 
 function renderPage(name){if(name==='home')renderHome();if(name==='schedule')renderSchedule();if(name==='links')renderHub();if(name==='album')renderGallery();if(name==='board')renderHub();if(name==='tools')renderTools();if(name==='admin'){applySettings();refreshDriveStorageStatus();}}
+// In-memory reading positions, separated by trip and active list.
+const tabPositions=new Map();
+let endTabRestore=null;
+function tabPositionKey(){
+  let section='',filter='';
+  if(currentPage==='links'){
+    section=hubView;
+    filter=hubView==='links'?linkCategoryFilter:hubView==='reviews'?reviewFilter:'';
+  }else if(currentPage==='tools'){
+    section=toolTab;
+    filter=({shopping:shoppingFilter,expenses:expenseFilter,tasks:taskFilter})[section]||'';
+  }else if(currentPage==='schedule')section=scheduleDisplay;
+  return JSON.stringify([gallerySpace(),currentPage,section,filter]);
+}
+function rememberTab(){
+  endTabRestore?.();
+  const root=document.getElementById('page-'+currentPage);
+  if(!root?.classList.contains('active'))return;
+  const key=tabPositionKey(),y=Math.max(0,window.scrollY);
+  const saved={y,left:root.querySelector('.home-weekly-scroll')?.scrollLeft||0};
+  if(y>0){
+    const edge=$('.topbar').getBoundingClientRect().bottom;
+    const selector='article[data-note-id],article[data-media-thumb-card],article[data-reading-id],#home-schedule,#home-notebook,#home-tools';
+    for(const el of root.querySelectorAll(selector)){
+      const r=el.getBoundingClientRect();
+      if(!r.height||r.bottom<=edge||r.top>=innerHeight)continue;
+      const attr=['data-note-id','data-media-thumb-card','data-reading-id','id'].find(a=>el.hasAttribute(a));
+      if(attr&&el.getAttribute(attr)){
+        saved.selector='['+attr+'="'+CSS.escape(el.getAttribute(attr))+'"]';
+        saved.offset=r.top-edge;
+      }
+      break;
+    }
+  }
+  tabPositions.set(key,saved);
+}
+function restoreTab(){
+  endTabRestore?.();
+  const key=tabPositionKey(),saved=tabPositions.get(key);
+  const root=document.getElementById('page-'+currentPage);
+  const week=root.querySelector('.home-weekly-scroll');
+  if(week&&saved?.left)week.scrollTo({left:saved.left,behavior:'instant'});
+  if(!saved?.y){window.scrollTo({top:0,behavior:'instant'});return;}
+  const events=['pointerdown','touchstart','wheel','keydown'];
+  let observer,timer;
+  function release(){
+    observer?.disconnect();
+    clearTimeout(timer);
+    events.forEach(type=>window.removeEventListener(type,release,true));
+    endTabRestore=null;
+  }
+  function align(){
+    if(key!==tabPositionKey()||!root.classList.contains('active'))return release();
+    const target=saved.selector&&root.querySelector(saved.selector);
+    let y=saved.y;
+    if(target?.getClientRects().length)y=window.scrollY+target.getBoundingClientRect().top-$('.topbar').getBoundingClientRect().bottom-saved.offset;
+    window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+  }
+  align();
+  if(!window.ResizeObserver)return;
+  endTabRestore=release;
+  events.forEach(type=>window.addEventListener(type,release,{capture:true,passive:true}));
+  observer=new ResizeObserver(align);
+  observer.observe(root);observer.observe($('.topbar'));
+  timer=setTimeout(release,1000);
+}
+function changeSection(change){
+  stopNoteJump?.();
+  rememberTab();
+  change();
+  restoreTab();
+  saveLocalSnapshot();
+}
 function showPage(name,fromNote=false){
   stopNoteJump?.();
   if(name==='admin'&&state.settings.adminPinEnabled&&!adminUnlocked){openPinGate();return;}
+  rememberTab();
   if(name==='board'||name==='chat'){hubView='chat';name='links';}
   const allowed=new Set(['home','schedule','tools','links','album','more','admin']);if(!allowed.has(name))name='home';
   currentPage=name;try{sessionStorage.setItem('oltc_last_page_v2',name);}catch(e){}
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
   const navName=name==='admin'?'more':name;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===navName));
-  if(!fromNote)window.scrollTo({top:0,behavior:'smooth'});
-  renderPage(name);if(name==='album')schedulePreview();saveLocalSnapshot();
+  renderPage(name);
+  if(name==='album'){packAlbum();schedulePreview();}
+  if(!fromNote)restoreTab();
+  saveLocalSnapshot();
 }
 document.querySelector('.bottom-nav').addEventListener('click',e=>{const button=e.target.closest('.nav-item[data-page]');if(!button)return;e.preventDefault();showPage(button.dataset.page);});
 $('#top-admin').addEventListener('click',()=>showPage('admin'));
 // A preview and its destination share a record ID. Titles and sort order may repeat.
 let stopNoteJump=null;
+const topButton=$('#back-to-top');
+let topFrame=0;
+function refreshTopButton(){
+  if(topFrame)return;
+  topFrame=requestAnimationFrame(()=>{
+    topFrame=0;
+    const distance=document.documentElement.scrollHeight-innerHeight;
+    const threshold=Math.max(160,Math.min(innerHeight*.8,distance*.7));
+    const show=window.scrollY>=threshold;
+    clearTimeout(dockTimer);
+    if(show)dockTimer=setTimeout(settleTopButton,140);
+    if(show!==topButton.classList.contains('visible')){
+      topButton.classList.toggle('visible',show);
+      topButton.tabIndex=show?0:-1;
+    }
+  });
+}
+window.addEventListener('scroll',refreshTopButton,{passive:true});
+window.addEventListener('resize',refreshTopButton);
+if(window.ResizeObserver)new ResizeObserver(refreshTopButton).observe(document.body);
+refreshTopButton();
+topButton.addEventListener('click',()=>{
+  endTabRestore?.();
+  stopNoteJump?.();
+  tabPositions.delete(tabPositionKey());
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+// After scrolling settles, leave the card's edit/delete controls accessible.
+let dockTimer;
+function settleTopButton(){
+  if(!topButton.classList.contains('visible')||!topButton.offsetWidth)return;
+  const rect=topButton.getBoundingClientRect();
+  const base=rect.top+(Number(topButton.dataset.lift)||0);
+  let lift=0;
+  for(let pass=0;pass<2;pass++){
+    const y=base-lift;
+    let next=lift;
+    for(const dx of [8,22,36])for(const dy of [7,22,37]){
+      const hit=document.elementsFromPoint(rect.left+dx,y+dy).find(el=>el.matches('.page.active button,.page.active a,.page.active input,.page.active [role="button"]')&&!el.matches('.media-view'));
+      if(!hit)continue;
+      const r=hit.getBoundingClientRect();
+      if(r.height<=86)next=Math.max(next,Math.ceil(base+rect.height+5-r.top));
+    }
+    if(next===lift||next>108)break;
+    lift=next;
+  }
+  if(Number(topButton.dataset.lift||0)!==lift){
+    topButton.dataset.lift=lift;
+    topButton.style.setProperty('--lift',lift+'px');
+  }
+}
+
 function openNoteFromHome(item){
   const kind=item.dataset.openNotebook, key=item.dataset.noteId;
   const list=kind==='links'?state.links:kind==='reviews'?state.reviews:state.posts;
@@ -1974,10 +2115,10 @@ function openNoteFromHome(item){
     if(active)filters.scrollLeft=Math.max(0,active.offsetLeft-filters.offsetLeft-12);
   }
   const view=hubView,code=accessCode,header=$('.topbar');
-  let card,watch,frame,timer,start;
+  let card,watch,frame,timer,start,updates;
   const events=['pointerdown','touchstart','wheel','keydown'];
   function releaseScroll(){
-    watch?.disconnect();
+    updates?.disconnect();watch?.disconnect();
 
     cancelAnimationFrame(frame);
     events.forEach(type=>window.removeEventListener(type,releaseScroll,true));
@@ -2014,6 +2155,9 @@ function openNoteFromHome(item){
     watch=new ResizeObserver(align);
     watch.observe(root);watch.observe(header);
   }
+  // A sync can replace the visible card without changing the list height.
+  updates=new MutationObserver(align);
+  updates.observe(root,{childList:true});
   timer=setTimeout(stop,2200);
   frame=requestAnimationFrame(align);
 }
@@ -2024,9 +2168,9 @@ $('#home-notebook').addEventListener('click',e=>{
 
 document.addEventListener('click',e=>{
   const hero=e.target.closest('[data-hero-action]');
-  if(hero){const action=hero.dataset.heroAction;if(action==='schedule')showPage('schedule');else if(action==='mates'){showPage('tools');toolTabSwitch('mates');}else if(action==='map'){showPage('links');switchHub('links');linkCategoryFilter='지도';renderLinks();}return;}
+  if(hero){const action=hero.dataset.heroAction;if(action==='schedule')showPage('schedule');else if(action==='mates'){toolTab='mates';showPage('tools');}else if(action==='map'){hubView='links';linkCategoryFilter='지도';showPage('links');}return;}
   const stat=e.target.closest('[data-home-action]');
-  if(stat){if(stat.dataset.homeAction==='mates'){showPage('tools');toolTabSwitch('mates');}else{openTripInfoModal();}return;}
+  if(stat){if(stat.dataset.homeAction==='mates'){toolTab='mates';showPage('tools');}else{openTripInfoModal();}return;}
 });
 
 document.addEventListener('click',e=>{const button=e.target.closest('[data-go]');if(!button)return;e.preventDefault();showPage(button.dataset.go);});
@@ -2095,7 +2239,7 @@ function addOrEditPost(item){
   $('#post-files').addEventListener('change',e=>{const files=[...e.target.files];const oversized=files.filter(f=>f.size>100*1024*1024).length;const tooMany=files.length>50;$('#post-file-list').textContent=files.length?`${files.length}개 선택 · ${(files.reduce((n,f)=>n+f.size,0)/1024/1024).toFixed(1)}MB${tooMany?' · 파일은 최대 50개까지야.':''}${oversized?' · 100MB 초과 파일 '+oversized+'개':''}`:'선택된 파일이 없어.';});
 }
 
-$('#add-schedule').onclick=()=>addOrEditSchedule();$('#schedule-view-toggle').onclick=()=>{scheduleDisplay=scheduleDisplay==='planner'?'list':'planner';renderSchedule();};$('#admin-add-schedule').onclick=()=>addOrEditSchedule();$('#add-link').onclick=()=>addOrEditLink();$('#admin-add-link').onclick=()=>addOrEditLink();$('#admin-add-post').onclick=()=>addOrEditPost();$('#admin-open-album').onclick=()=>showPage('album');
+$('#add-schedule').onclick=()=>addOrEditSchedule();$('#schedule-view-toggle').onclick=()=>changeSection(()=>{scheduleDisplay=scheduleDisplay==='planner'?'list':'planner';renderSchedule();});$('#admin-add-schedule').onclick=()=>addOrEditSchedule();$('#add-link').onclick=()=>addOrEditLink();$('#admin-add-link').onclick=()=>addOrEditLink();$('#admin-add-post').onclick=()=>addOrEditPost();$('#admin-open-album').onclick=()=>showPage('album');
 document.addEventListener('click',e=>{const btn=e.target.closest('#add-post');if(!btn||btn.hidden)return;e.preventDefault();addOrEditPost();});
 $('#schedule-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-schedule]')?.dataset.editSchedule,del=e.target.closest('[data-delete-schedule]')?.dataset.deleteSchedule;if(ed)addOrEditSchedule(getById(state.schedule,ed));if(del&&confirm('이 일정을 모든 친구의 여행 화면에서 삭제할까?')){try{await api('deleteSchedule',accessCode,del);await afterSave();toast('일정을 삭제했어.');}catch(err){toast(err.message);}}});
 function googleMapsUrl(query){const u=new URL('https://www.google.com/maps/search/');u.searchParams.set('api','1');u.searchParams.set('query',query);u.searchParams.set('utm_source','our_little_travel_club');u.searchParams.set('utm_campaign','place_details_search');return u.href;}
@@ -2126,12 +2270,12 @@ $('#add-task').onclick=()=>addOrEditTask();
 $('#tasks-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-task]')?.dataset.editTask,del=e.target.closest('[data-delete-task]')?.dataset.deleteTask,cycle=e.target.closest('[data-cycle-task]')?.dataset.cycleTask;if(ed)addOrEditTask(getById(state.tasks,ed));if(del&&confirm('이 할 일을 삭제할까?')){try{await api('deleteTask',accessCode,del);await afterSave();toast('할 일을 삭제했어.');}catch(err){toast(err.message);}}if(cycle){const item=getById(state.tasks,cycle);if(!item)return;const previous=item.status,next={pending:'done',done:'hold',hold:'pending'}[previous]||'pending';item.status=next;item.updatedAt=new Date().toISOString();renderTasks();setSyncStatus('상태 저장 중…');try{await api('saveTask',accessCode,{...item,status:next});await afterSave();toast(`상태를 ${taskStatusLabel[next]}으로 바꿨어.`);}catch(err){const current=getById(state.tasks,cycle);if(current)current.status=previous;renderTasks();setSyncStatus('저장 실패 · 다시 시도해줘',true);toast(err.message||'상태 저장에 실패했어.');}}});
 $('#add-mate').onclick=()=>addOrEditMate();
 $('#mates-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-edit-mate]')?.dataset.editMate,del=e.target.closest('[data-delete-mate]')?.dataset.deleteMate;if(ed)addOrEditMate(getById(state.mates,ed));if(del&&confirm('이 여행 메이트 정보를 삭제할까?')){try{await api('deleteMate',accessCode,del);await afterSave();toast('여행 메이트를 삭제했어.');}catch(err){toast(err.message);}}});
-document.querySelectorAll('[data-tool-tab]').forEach(b=>b.addEventListener('click',()=>toolTabSwitch(b.dataset.toolTab)));
+document.querySelectorAll('[data-tool-tab]').forEach(b=>b.addEventListener('click',()=>changeSection(()=>toolTabSwitch(b.dataset.toolTab))));
 document.querySelectorAll('[data-review-filter]').forEach(b=>b.addEventListener('click',()=>{reviewFilter=b.dataset.reviewFilter;document.querySelectorAll('[data-review-filter]').forEach(x=>x.classList.toggle('active',x===b));renderReviews();}));
 document.querySelectorAll('[data-shopping-filter]').forEach(b=>b.addEventListener('click',()=>{shoppingFilter=b.dataset.shoppingFilter;document.querySelectorAll('[data-shopping-filter]').forEach(x=>x.classList.toggle('active',x===b));renderShopping();}));
 document.querySelectorAll('[data-expense-filter]').forEach(b=>b.addEventListener('click',()=>{expenseFilter=b.dataset.expenseFilter;document.querySelectorAll('[data-expense-filter]').forEach(x=>x.classList.toggle('active',x===b));renderExpenses();}));
 document.querySelectorAll('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{taskFilter=b.dataset.taskFilter;document.querySelectorAll('[data-task-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTasks();}));
-$('#home-tools').addEventListener('click',e=>{const button=e.target.closest('[data-open-tools]');if(button){showPage('tools');toolTabSwitch(button.dataset.openTools||'shopping');}});
+$('#home-tools').addEventListener('click',e=>{const button=e.target.closest('[data-open-tools]');if(button){toolTab=button.dataset.openTools||'shopping';showPage('tools');}});
 document.querySelectorAll('[data-panel-go]').forEach(panel=>{const go=()=>showPage(panel.dataset.panelGo);panel.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea'))return;go();});panel.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===panel){e.preventDefault();go();}});});
 function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]||'');r.onerror=()=>reject(r.error||new Error('파일을 읽지 못했어.'));r.readAsDataURL(blob);});}
 function base64ToBytes(raw){const bin=atob(raw||'');const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
