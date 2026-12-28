@@ -931,6 +931,7 @@ async function remoteApi(method,args){
   }catch(error){setSyncStatus('저장 실패 · 다시 시도해줘',true);throw error;}
 }
 function api(method,...args){
+  if(["createWorkspace","connectWorkspaceDriveFolder","organizeDriveStorage"].includes(method))return Promise.reject(new Error('저장소 분리 안전 점검 중이야. 기존 여행 공간은 이용할 수 있지만 새 공간 생성과 저장소 변경은 잠시 중단했어.'));
   const runner=getAppsScriptRunner();let request;
   if(runner){
     request=new Promise((resolve,reject)=>{
@@ -1351,6 +1352,7 @@ async function enterWithCode(rawCode){
 function workspaceFields(){return [{name:'title',label:'여행 공간 이름',placeholder:'예: 우리 가족의 제주 여행',required:true},{name:'destination',label:'여행지',placeholder:'예: 오사카, 일본 / 제주도 / 파리',required:true},{name:'subtitle',label:'메인 소개 문구',type:'textarea',placeholder:'함께할 사람들에게 보여줄 한 줄 소개'},{name:'startDate',label:'출발일',type:'date'},{name:'endDate',label:'귀국일',type:'date'},{name:'people',label:'여행 인원',type:'number',step:'1',value:'5',required:true}];}
 let workspaceCreateOpen=false,pendingWorkspaceRequestKey='';
 function createWorkspaceFlow(){
+  toast('저장소 분리 안전 점검 중이야. 기존 여행 공간은 이용할 수 있지만 새 공간 생성과 저장소 변경은 잠시 중단했어.'); return;
   if(workspaceCreateOpen)return;workspaceCreateOpen=true;pendingWorkspaceRequestKey=id();
   openModal('새 독립 여행 공간 만들기',workspaceFields(),{title:'우리들의 새 여행',destination:'',subtitle:'설레는 마음만 챙겨서 떠나자. 우리끼리 모으는 여행의 기록과 작고 확실한 행복들.',startDate:'',endDate:'',people:5},async v=>{
     const created=await api('createWorkspace',{...v,people:Number(v.people)||5,requestKey:pendingWorkspaceRequestKey});
@@ -1359,7 +1361,7 @@ function createWorkspaceFlow(){
   });
 }
 $('#gate-form').addEventListener('submit',async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;btn.classList.add('is-loading');btn.setAttribute('aria-busy','true');btn.textContent='확인 중';try{await enterWithCode($('#gate-code').value);}catch(err){$('#gate-note').textContent=err.message;$('#gate-note').style.color='#b45c48';}finally{btn.disabled=false;btn.classList.remove('is-loading');btn.removeAttribute('aria-busy');btn.textContent='입장';}});
-$('#create-space').addEventListener('click',()=>{if(!hasServer){openStorageSetup();return;}createWorkspaceFlow();});
+$('#create-space').addEventListener('click',()=>{createWorkspaceFlow();});
 $('#saved-spaces').addEventListener('click',async e=>{
   const leave=e.target.closest('[data-leave-space]');
   if(leave){
