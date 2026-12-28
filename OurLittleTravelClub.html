@@ -330,7 +330,8 @@ body .bottom-nav{border-color:var(--line);background:color-mix(in srgb,var(--car
 #gate-note{font-size:12px;text-align:left;margin:10px 0 0;line-height:1.6;min-height:0}
 #saved-spaces-wrap{border-top:1px solid var(--line);padding-top:24px;margin-top:25px}
 #saved-spaces .saved-space{background:#f4f7f8;padding:14px;border-radius:14px;border:0}.saved-space-copy b{font-size:14px}.saved-space-copy span{font-size:12px}
-#saved-spaces button[data-enter-space]{background:#d9f1ec;color:#007069;order:2}
+#saved-spaces button[data-enter-space]{background:#d9f1ec;color:#007069;order:0;width:auto;min-width:64px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:800}
+#saved-spaces button[data-leave-space]{order:1}
 #saved-spaces button[data-leave-space]{width:36px;color:#78868e}
 .saved-space-actions{gap:4px}
 #page-home{min-height:100dvh;padding-bottom:60px}
@@ -1299,7 +1300,7 @@ function forgetSpace(code,serverValue){
 function renderSavedSpaces(){
   const wrap=$('#saved-spaces-wrap'),box=$('#saved-spaces');const list=getSavedSpaces();if(!wrap||!box)return;
   wrap.hidden=!list.length;
-  box.innerHTML=list.map(x=>`<div class="saved-space"><div class="saved-space-copy"><b>${esc(x.title||'여행 공간')}</b><span>${esc(x.destination||'여행지 미정')}</span></div><div class="saved-space-actions"><button class="outline small" data-enter-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}" aria-label="입장" title="입장" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button><button class="soft small" type="button" data-leave-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}" aria-label="${esc(x.title||'여행 공간')} 이 기기에서 나가기" title="이 기기에서 나가기" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg></button></div></div>`).join('');
+  box.innerHTML=list.map(x=>`<div class="saved-space"><div class="saved-space-copy"><b>${esc(x.title||'여행 공간')}</b><span>${esc(x.destination||'여행지 미정')}</span></div><div class="saved-space-actions"><button class="outline small" data-enter-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}" aria-label="입장" title="입장"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>입장</span></button><button class="soft small" type="button" data-leave-space="${esc(x.code)}" data-server="${esc(x.server||API_ENDPOINT)}" aria-label="${esc(x.title||'여행 공간')} 이 기기에서 나가기" title="이 기기에서 나가기" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg></button></div></div>`).join('');
 }
 let reloadInFlight=null,lastForegroundSyncAt=0;
 function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(!accessCode||document.visibilityState!=='visible'||$('#modal-wrap').classList.contains('show'))return;const interval=(currentPage==='tools'&&toolTab==='shopping')?15000:45000;if(Date.now()-lastForegroundSyncAt<interval)return;lastForegroundSyncAt=Date.now();reloadData(true).catch(()=>{});},5000);}
