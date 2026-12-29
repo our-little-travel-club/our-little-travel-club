@@ -1,8 +1,8 @@
 // Only handle the two public app entry points. No invite URLs or API data in storage.
 const root = new URL(self.registration.scope);
-const main = new URL('OurLittleTravelJournal.html',root);
-const legacy = new URL('OurLittleTravelClub.html',root);
-const key = 'travel-journal-shell-v1:' + root.pathname;
+const main = new URL('index.html',root);
+
+const key = 'travel-journal-shell-v32:' + root.pathname;
 self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 async function getShell() {
@@ -22,5 +22,5 @@ async function getShell() {
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||e.request.mode!=='navigate')return;
   const u=new URL(e.request.url);
-  if(u.origin===main.origin && [main.pathname,legacy.pathname].includes(u.pathname))e.respondWith(getShell());
+  if(u.origin===main.origin && [main.pathname,root.pathname].includes(u.pathname))e.respondWith(getShell());
 });
