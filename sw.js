@@ -1,8 +1,8 @@
 // Cache only the public shell for this Pages directory. Never store invite URLs.
 const root=new URL(self.registration.scope);
 const main=new URL('index.html',root);
-const build=new URL('journal-046.html',root);
-const key='travel-journal-shell-v45:'+root.pathname;
+const build=new URL('journal-047.html',root);
+const key='travel-journal-shell-v47:'+root.pathname;
 async function fresh(url){
  const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
  if(!response.ok||response.redirected)throw Error('not published');
@@ -13,7 +13,7 @@ async function fresh(url){
  return response;
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- try{await fresh(build.href)}catch{await fresh(main.href+'?build=c046')}
+ try{await fresh(build.href)}catch{await fresh(main.href+'?build=c047')}
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -24,7 +24,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  }
 })()));
 async function shell(){
- try{return await fresh(main.href+'?build=c046')}catch{}
+ try{return await fresh(main.href+'?build=c047')}catch{}
  try{const saved=await (await caches.open(key)).match(main.href);if(saved)return saved}catch{}
  try{return await fresh(build.href)}catch{}
  return new Response('여행일기를 불러올 수 없어요. 인터넷 연결과 배포 상태를 확인해 주세요.',{status:503,headers:{'Content-Type':'text/plain;charset=UTF-8'}});
