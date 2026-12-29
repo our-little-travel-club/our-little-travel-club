@@ -2,7 +2,7 @@
 const root = new URL(self.registration.scope);
 const main = new URL('index.html',root);
 
-const key = 'travel-journal-shell-v32:' + root.pathname;
+const key = 'travel-journal-shell-v33:' + root.pathname;
 self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 async function getShell() {
