@@ -1,41 +1,24 @@
 {
-  "id": "./OurLittleTravelClub.html",
-  "name": "OUR LITTLE TRAVEL CLUB",
-  "short_name": "Ourtrip",
-  "description": "친구와 가족이 함께 준비하고 기록하는 작은 여행 아지트",
-  "lang": "ko-KR",
-  "start_url": "./OurLittleTravelClub.html",
+  "name": "여행일기",
+  "short_name": "여행일기",
+  "description": "우리끼리 여행일기 · Our Little Travel Journal",
+  "lang": "ko",
+  "start_url": "./OurLittleTravelJournal.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
-  "orientation": "portrait",
-  "background_color": "#f5f3eb",
-  "theme_color": "#285846",
-  "categories": [
-    "travel",
-    "lifestyle"
-  ],
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "./icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
-  ]
+  ],
+  "id": "/our-little-travel-club/OurLittleTravelClub.html"
 }
