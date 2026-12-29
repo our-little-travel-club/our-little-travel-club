@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_028">
+<meta name="journal-shell" content="261227c_029">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -773,6 +773,20 @@ body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-t
 #kr-picker,#kr-map{width:100%;height:clamp(420px,61vh,710px)}
 #kr-map iframe{display:block;width:100%;height:100%;border:none}
 #kr-panel [hidden],#kr-panel[hidden]{display:none!important}
+</style><style>#page-map .page-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding-bottom:13px}
+#page-map .map-tools{display:flex;gap:5px;align-items:center;margin-left:auto}
+#page-map .map-tools :is(button,a){display:inline-flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;min-width:46px;width:auto;height:48px;min-height:44px;padding:2px 5px;background:var(--card);border:1px solid var(--line);border-radius:13px;font-size:11px;font-weight:700;color:var(--green);white-space:nowrap;line-height:1.2;box-shadow:none}
+#page-map .map-tools svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#page-map .map-tools :is(button,a):hover,#page-map .map-tools button[aria-pressed=true]{background:var(--mint)}
+#page-map :is(#atlas-results button,#atlas-results span,#atlas-choices button,#atlas-status,#atlas-query,.leaflet-popup-content a){font-family:system-ui,"Noto Sans CJK KR","Noto Sans CJK JP","Malgun Gothic","Yu Gothic",sans-serif!important;letter-spacing:normal!important;word-spacing:normal;font-variant:normal}
+#page-map #atlas-results button{display:block;text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:normal;height:auto;line-height:1.55;font-weight:500}
+#page-map #atlas-results span{display:block}
+#page-map #atlas-results span[lang=ja]{font-size:13px;margin-top:3px;color:var(--muted);font-weight:400}
+#page-map #atlas-choices{scrollbar-width:none}
+#atlas-choices::-webkit-scrollbar{display:none}
+#jp-hint{display:block;font-size:12px;color:var(--muted);padding:0 14px 10px}
+#jp-hint:empty,#page-map #jp-hint[hidden],#page-map:has(#kr-panel:not([hidden])) :is(#jp-hint,#jp-bar){display:none}
+@media(max-width:365px){#page-map .map-tools{gap:3px}#page-map .map-tools :is(button,a){min-width:42px;padding-inline:3px;font-size:10px}#page-map h1{font-size:21px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </symbol><symbol id="i-log-out" viewBox="0 0 24 24"> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </symbol><symbol id="i-pencil" viewBox="0 0 24 24"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </symbol><symbol id="i-trash-2" viewBox="0 0 24 24"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </symbol><symbol id="i-map" viewBox="0 0 24 24"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </symbol><symbol id="i-download" viewBox="0 0 24 24"> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </symbol><symbol id="i-replace" viewBox="0 0 24 24"> <path d="M14 4a2 2 0 0 1 2-2" /> <path d="M16 10a2 2 0 0 1-2-2" /> <path d="M20 2a2 2 0 0 1 2 2" /> <path d="M22 8a2 2 0 0 1-2 2" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a3 3 0 0 1 3-3h1" /> <rect x="2" y="14" width="8" height="8" rx="2" /> </symbol><symbol id="i-switch-spaces" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.2"/><rect x="13" y="13" width="9" height="9" rx="2.2"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9m-2.25-2.25L20 9l2.25-2.25M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15m2.25 2.25L4 15l-2.25 2.25"/></symbol><symbol id="i-repeat-2" viewBox="0 0 24 24"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </symbol><symbol id="i-settings" viewBox="0 0 24 24"> <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </symbol><symbol id="i-send" viewBox="0 0 24 24"> <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </symbol><symbol id="i-house" viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"> <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </symbol><symbol id="i-images" viewBox="0 0 24 24"> <path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /> </symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /> </symbol><symbol id="i-users-round" viewBox="0 0 24 24"> <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </symbol><symbol id="i-flag" viewBox="0 0 24 24"> <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /> </symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"> <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </symbol><symbol id="i-tickets" viewBox="0 0 24 24"> <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" /> <path d="M6 10V8" /> <path d="M6 14v1" /> <path d="M6 19v2" /> <rect x="2" y="8" width="20" height="13" rx="2" /> </symbol><symbol id="i-list-checks" viewBox="0 0 24 24"> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /> </symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"> <path d="m9 18 6-6-6-6" /> </symbol><symbol id="i-megaphone" viewBox="0 0 24 24"> <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </symbol><symbol id="i-message-circle" viewBox="0 0 24 24"> <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </symbol><symbol id="i-star" viewBox="0 0 24 24"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </symbol><symbol id="i-link-2" viewBox="0 0 24 24"> <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </symbol><symbol id="i-calendar" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </symbol><symbol id="i-users" viewBox="0 0 24 24"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol><symbol id="i-map-pin" viewBox="0 0 24 24"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </symbol><symbol id="i-plus" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="M12 5v14" /> </symbol><symbol id="i-image-plus" viewBox="0 0 24 24"> <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </symbol><symbol id="i-list" viewBox="0 0 24 24"> <path d="M3 12h.01" /> <path d="M3 18h.01" /> <path d="M3 6h.01" /> <path d="M8 12h13" /> <path d="M8 18h13" /> <path d="M8 6h13" /> </symbol><symbol id="i-folder-heart" viewBox="0 0 24 24"> <path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5" /> <path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z" /> </symbol><symbol id="i-square-check" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" /> </symbol><symbol id="i-square-minus" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 12h8" /> </symbol><symbol id="i-square" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> </symbol><symbol id="i-undo-2" viewBox="0 0 24 24"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /> </symbol><symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol><symbol id="i-external-link" viewBox="0 0 24 24"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol><symbol id="i-link" viewBox="0 0 24 24"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </symbol><symbol id="i-palette" viewBox="0 0 24 24"> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </symbol><symbol id="i-compass" viewBox="0 0 24 24"> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /> </symbol><symbol id="i-square-pen" viewBox="0 0 24 24"> <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </symbol><symbol id="i-cloud" viewBox="0 0 24 24"> <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </symbol><symbol id="i-eraser" viewBox="0 0 24 24"> <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" /> <path d="M22 21H7" /> <path d="m5 11 9 9" /> </symbol><symbol id="i-door-open" viewBox="0 0 24 24"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" /> </symbol></svg>
@@ -826,28 +840,25 @@ body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-t
     </section>
 
     <section class="page" id="page-map">
-      <div class="page-head"><div class="kicker">TRAVEL MAP</div><h1>지도</h1></div>
-      <div class="toolbar page-actions"><a id="map-google" target="_blank" rel="noopener noreferrer">Google 지도 <svg class="ico" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
+      <div class="page-head"><div class="kicker">TRAVEL MAP</div><h1>지도</h1><div class="map-tools"><button id="kr-find" type="button" title="국내 주소 찾기" aria-label="국내 주소 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map-pin"/></svg><span id="kr-find-label">국내 주소</span></button><span hidden id="jp-bar"><button id="jp-toggle" type="button" title="현지어로 보기" aria-label="현지어로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3m3 0c-1 6-4 9-9 12m3-9q1 4 6 7m0 7 5-13 5 13m-8-5h6"/></svg><span id="jp-toggle-label">현지어</span></button></span><button id="my-gps" type="button" title="내 위치 표시" aria-label="내 위치 표시"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><span id="my-gps-label">내 위치</span></button><a id="map-google" target="_blank" rel="noopener noreferrer" aria-label="Google 지도 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external-link"/></svg>Google 지도</a></div></div>
       <div class="trip-atlas">
         <form id="atlas-search" role="search">
           <input type="search" id="atlas-query" aria-label="도시, 장소 또는 주소" maxlength="250" autocomplete="off" placeholder="도시, 장소 또는 주소 검색">
           <button class="primary" type="submit">검색</button>
         </form>
-        <div class="kr-options"><button id="kr-find" type="button">국내 주소 찾기</button><span>도로명·지번은 자동 인식</span></div>
         <div id="atlas-results" hidden></div>
         <div id="atlas-choices" class="tool-filter" aria-label="여행지와 저장한 장소"></div>
-        <div class="kr-options" hidden id="jp-bar" style="flex-wrap:wrap"><button id="jp-toggle" type="button">현지어로 보기</button><span id="jp-hint" role="status"></span></div>
         <div id="kr-panel" hidden>
           <div class="kr-row"><strong id="kr-caption" role="status"></strong><button id="kr-close" type="button">지도 복귀</button></div>
           <div id="kr-links" hidden><a id="kr-kakao" target="_blank" rel="noopener noreferrer">카카오맵 ↗</a><a id="kr-naver" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a></div>
           <div id="kr-picker" hidden></div>
           <div id="kr-map" hidden></div>
         </div>
-        <div id="atlas-frame">
+        <div id="gps-info" role="status" hidden style="font-size:12px;padding:6px 12px 10px;color:var(--green)"></div><div id="atlas-frame">
           <div id="atlas-canvas" role="region" aria-label="여행 지도"></div>
           <button type="button" id="atlas-home" title="여행지 중심으로" aria-label="여행지 중심으로"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></button>
         </div>
-        <div id="atlas-status" role="status" aria-live="polite"></div>
+        <span id="jp-hint" role="status" hidden></span><div id="atlas-status" role="status" aria-live="polite"></div>
       </div>
       <p class="help atlas-privacy">국내 주소는 카카오에서 검색하며 선택한 주소는 Google 지도에 전송해 미리 봅니다. 일반 장소 검색은 검색어와 지도 중심 좌표를 Photon에 전송합니다. 동·호수 등 개인 정보는 제외해 주세요. 지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a></p>
     </section>
@@ -2411,6 +2422,7 @@ function changeSection(change){
   saveLocalSnapshot();
 }
 function showPage(name,fromNote=false){
+ if(name!=='map'&&atlas?.gps)gpsStop(atlas);
   stopNoteJump?.();
   if(name==='admin'&&state.settings.adminPinEnabled&&!adminUnlocked){openPinGate();return;}
   rememberTab();
@@ -2663,6 +2675,10 @@ const jpWords=[
  ['日本','일본','Japan'],['東京','도쿄','Tokyo'],['東京都','도쿄도'],['大阪','오사카','Osaka'],['大阪府','오사카부'],['大阪市','오사카시'],['京都','교토','Kyoto'],['京都市','교토시'],['京都府','교토부'],['名古屋','나고야','Nagoya'],['福岡','후쿠오카','Fukuoka'],['博多','하카타','Hakata'],['札幌','삿포로','Sapporo'],['北海道','홋카이도','Hokkaido'],['沖縄','오키나와','Okinawa'],['広島','히로시마','Hiroshima'],['岡山','오카야마','Okayama'],['奈良','나라','Nara'],['神戸','고베','Kobe'],['横浜','요코하마','Yokohama'],['難波','난바','Namba'],['梅田','우메다','Umeda'],['新大阪','신오사카','Shin Osaka'],['新宿','신주쿠','Shinjuku'],['渋谷','시부야','Shibuya'],['浅草','아사쿠사','Asakusa'],['上野','우에노','Ueno'],['成田空港','나리타 공항'],['羽田空港','하네다 공항'],['関西国際空港','간사이 국제공항'],
  ['コンビニ','편의점'],['ローソン','로손','Lawson'],['ファミリーマート','패밀리마트','FamilyMart'],['セブン-イレブン','세븐일레븐','7-Eleven'],['セブンイレブン','세븐일레븐'],['イオン','이온','AEON'],['ドン・キホーテ','돈키호테'],['マツモトキヨシ','마쓰모토키요시'],['スターバックス','스타벅스'],['マクドナルド','맥도날드'],['ダイソー','다이소'],['ユニクロ','유니클로'],['バス停','버스 정류장'],['バスターミナル','버스터미널'],['観光案内所','관광안내소'],['トイレ','화장실'],['公衆トイレ','공중화장실'],['コインロッカー','물품 보관함'],['タクシー乗り場','택시 승강장'],['駐車場','주차장'],['北口','북쪽 출구'],['南口','남쪽 출구'],['東口','동쪽 출구'],['西口','서쪽 출구'],['中央口','중앙 출구'],['改札口','개찰구']
 ];
+jpWords.push(
+ ['両三柳','료미쓰야'],['西福原','니시후쿠바라','Nishifukubara'],['東福原','히가시후쿠바라'],['明治町','메이지초','Meijicho'],['道笑町','도쇼마치','Doshomachi'],['日野町','히노마치'],['万能町','만노초'],['弥生町','야요이초'],['末広町','스에히로초'],['東町','히가시초'],['茶町','차마치'],['塩町','시오마치'],['大工町','다이쿠마치'],['加茂町','가모초'],['米子駅前交番','요나고역 앞 파출소'],['米子郵便局','요나고 우체국'],['米子駅前通り','요나고역 앞 거리'],['米子駅前通','요나고역 앞 거리'],['ホテルアルファーワン米子','호텔 알파원 요나고'],['ホテルアルファーワン','호텔 알파원'],['九州魂','규슈다마시'],['米子店','요나고점'],['エディオン','에디온'],['中国四国農政局鳥取県拠点米子統計・情報センター','주고쿠·시코쿠 농정국 요나고 통계정보센터'],
+ ['交番','파출소'],['公園','공원'],['案内所','안내소'],['入口','입구'],['出口','출구'],['バス','버스'],['郵便局','우체국'],['市役所','시청'],['市立図書館','시립도서관'],['公共駐車場','공영 주차장'],['駐輪場','자전거 주차장'],['喫煙所','흡연 구역'],['手荷物預かり所','짐 보관소'],['お手洗い','화장실'],['みどりの窓口','JR 매표소'],['レンタカー','렌터카'],['温泉','온천'],['寿司','스시'],['ラーメン','라멘'],['カフェ','카페'],['居酒屋','이자카야'],['ドラッグストア','드럭스토어'],['スーパー','슈퍼마켓'],['ホテル','호텔'],['セブン－イレブン','세븐일레븐'],['ファミマ','패밀리마트'],['スシロー','스시로'],['くら寿司','구라스시'],['すき家','스키야'],['吉野家','요시노야'],['松屋','마쓰야'],['無印良品','무인양품'],['イオンモール','이온몰'],['東横イン','도요코인'],['アパホテル','아파호텔'],['ドーミーイン','도미인'],['モスバーガー','모스버거'],['ガスト','가스토'],['スターバックスコーヒー','스타벅스'],['コメダ珈琲店','고메다 커피']
+);
 const jpKo=new Map(),jpQuery=new Map();
 const jpKey=x=>String(x||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
 function jpEntry(text,ko){
@@ -2708,6 +2724,40 @@ function kanaKo(raw){
  }
  return out;
 }
+const jpLearned=new Map();
+function romaKo(raw){
+ if(!raw||!/^[a-zāīūēō '’-]+$/i.test(raw))return '';
+ let s=raw.toLowerCase().replace(/[āīūēō]/g,c=>'aiueo'['āīūēō'.indexOf(c)]).replace(/[- ’']/g,'');
+ const rows={'':'あいうえお',k:'かきくけこ',g:'がぎぐげご',s:'さしすせそ',z:'ざじずぜぞ',t:'たちつてと',d:'だぢづでど',n:'なにぬねの',h:'はひふへほ',b:'ばびぶべぼ',p:'ぱぴぷぺぽ',m:'まみむめも',r:'らりるれろ',y:'や ゆ よ',w:'わ   を'};
+ const other={shi:'し',chi:'ち',tsu:'つ',fu:'ふ',ji:'じ',sha:'しゃ',shu:'しゅ',sho:'しょ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',ja:'じゃ',ju:'じゅ',jo:'じょ'};
+ let kana='';
+ while(s){
+  if(/^n(?![aeiouy])/.test(s)){kana+='ん';s=s.slice(1);continue}
+  if(/^([ksptc])\1/.test(s)){kana+='っ';s=s.slice(1);continue}
+  const m=s.match(/^(sh|ch|ts|[kgsztdnhbpmr]y|[kgsztdnhbpmrywjf])?([aiueo])/);
+  if(!m)return '';
+  const [,c='',v]=m;
+  const syll=other[m[0]]||(c.length===2&&c[1]==='y'?rows[c[0]][1]+({a:'ゃ',u:'ゅ',o:'ょ'}[v]||''):rows[c]?.['aiueo'.indexOf(v)]);
+  if(!syll?.trim())return '';
+  kana+=syll;s=s.slice(m[0].length);
+ }
+ return kanaKo(kana);
+}
+function jpMore(x,p){
+ const key=jpKey(x),hit=t=>jpKo.get(jpKey(t))||jpLearned.get(jpKey(t))||kanaKo(t);
+ if(jpLearned.has(key))return jpLearned.get(key);
+ for(const term of ['駅前店','支店','店','交番','消防署','警察署','小学校','中学校','高等学校','大学','図書館','銀行','神社','通り','大橋','橋','商店街','薬局','診療所','ホテル','バス停','入口','出口','線','丁目']){
+  if(!x.endsWith(term)||x===term)continue;
+  const pre=x.slice(0,-term.length),name=hit(pre)||(/^\d+$/.test(pre)?pre:'');
+  if(name)return name+({'駅前店':'역 앞점','支店':' 지점','店':'점','交番':' 파출소','消防署':' 소방서','警察署':' 경찰서','小学校':' 초등학교','中学校':' 중학교','高等学校':' 고등학교','大学':' 대학교','図書館':' 도서관','銀行':' 은행','神社':' 신사','通り':' 거리','大橋':' 대교','橋':' 다리','商店街':' 상점가','薬局':' 약국','診療所':' 의원','ホテル':' 호텔','バス停':' 버스 정류장','入口':' 입구','出口':' 출구','線':'선','町':'초','丁目':'초메'}[term]);
+ }
+ for(const term of ['ホテル','カフェ','ラーメン','ローソン','ファミリーマート','セブンイレブン','イオン','東横イン']){
+  if(x.startsWith(term)&&hit(x.slice(term.length)))return hit(term)+' '+hit(x.slice(term.length));
+ }
+ const words=x.split(/[ ・　]+/);
+ if(words.length>1&&words.every(hit))return words.map(hit).join(' ');
+ return kanaKo(x)||romaKo(p['name:ja-Latn']||p['name:latin']||p['name:ja_rm']||p['name:en']);
+}
 function knownJP(raw,props={}){
  const x=String(raw||'').trim();
  if(!x)return '';
@@ -2725,7 +2775,7 @@ function knownJP(raw,props={}){
  for(const key of ['name:ja_kana','name:ja-Hira','name:ja_kana-Hira','kana','name:ja_kana-Kana']){
   const reading=kanaKo(props[key]);if(reading)return reading;
  }
- return '';
+ return jpMore(x,props);
 }
 function mapCaption(raw,p={}){
  const ko=knownJP(raw,p);
@@ -2765,29 +2815,28 @@ async function jpLoad(){
 }
 function jpStyle(base){
  const style=JSON.parse(JSON.stringify(base)),names=new Map(jpWords.map(([ja,ko])=>[ja,ko])),ids=[];
- for(const [ko,ja] of jpQuery)if(!names.has(ja))names.set(ja,jpKo.get(jpKey(ja)));
- function labels(){
-  return ['match',['to-string',['get','name']],...Array.from(names).flat(),
-   ['case',['!=',['coalesce',['get','name:ko'],''],''],['get','name:ko'],['!=',['coalesce',['get','name_ko'],''],''],['get','name_ko'],['coalesce',['get','name'],['get','name:ja'],'']]];
- }
- const field=labels();
+ for(const ja of jpQuery.values())if(!names.has(ja))names.set(ja,jpKo.get(jpKey(ja)));
+ const field=()=>['to-string',['coalesce',['get',['to-string',['get','name']],['literal',Object.fromEntries(names)]],
+  ['case',['!=',['coalesce',['get','name:ko'],''],''],['get','name:ko'],['!=',['coalesce',['get','name_ko'],''],''],['get','name_ko'],['coalesce',['get','name'],['get','name:ja'],'']]]];
+ const expr=field();
  for(const layer of style.layers){
   if(layer.type!=='symbol'||!JSON.stringify(layer.layout?.['text-field']||'').includes('name'))continue;
-  ids.push(layer.id);layer.layout['text-field']=field;
+  ids.push(layer.id);layer.layout['text-field']=expr;
  }
  if(!ids.length)throw Error();
  return {style,learn(gl){
-  if(names.size>=500)return;
-  const before=names.size;
-  for(const f of gl.queryRenderedFeatures({layers:ids})){
-   const p=f.properties,n=p?.name;
-   if(!n||names.has(n)||typeof n!=='string'||n.length>80)continue;
+  const seen=new Set(),changes=new Map();
+  for(const {properties:p} of gl.queryRenderedFeatures({layers:ids})){
+   const n=p?.name;
+   if(!n||seen.has(n)||typeof n!=='string'||n.length>100)continue;
+   seen.add(n);
+   if(names.has(n))continue;
    const ko=knownJP(n,p);
-   
-   if(ko&&ko!==n)names.set(n,ko);
-   if(names.size>=500)break;
+   if(ko&&ko!==n){changes.set(n,ko);jpLearned.set(jpKey(n),ko)}
   }
-  if(names.size!==before){const expr=labels();for(const id of ids)gl.setLayoutProperty(id,'text-field',expr)}
+  if(!changes.size)return;
+  for(const [n,k] of changes)names.set(n,k);
+  const next=field();for(const id of ids)gl.setLayoutProperty(id,'text-field',next);
  }};
 }
 function jpDrop(a){
@@ -2801,7 +2850,9 @@ function jpRefresh(a){
  if(a!==atlas||!a.map?.getZoom)return;
  const map=a.map,active=japanView(map.getCenter()),bar=$('#jp-bar'),toggle=$('#jp-toggle'),hint=$('#jp-hint');
  bar.hidden=!active;
- toggle.textContent=localLabels?'한국어로 보기':'현지어로 보기';
+ hint.hidden=!active;
+ $('#jp-toggle-label').textContent=localLabels?'한국어':'현지어';
+ toggle.title=localLabels?'한국어로 보기':'현지어로 보기';toggle.setAttribute('aria-label',toggle.title);
  toggle.onclick=()=>{localLabels=!localLabels;a.jpFailed=false;jpRefresh(a)};
  a.stops?.clearLayers();
  if(!active||localLabels){jpDrop(a);hint.textContent='일본어 원문 지도';return}
@@ -2826,7 +2877,9 @@ function jpRefresh(a){
   layer.addTo(map);
   const gl=layer.getMaplibreMap?.()||layer._glMap;
   gl.on('webglcontextlost',fail);
-  gl.on('error',e=>{if(current()&&(!e.tile||/glyph|font/i.test(e.error?.message||'')))fail()});
+  gl.on('error',e=>{if(current()&&!job.ready&&!e.tile&&/style.*invalid/i.test(e.error?.message||''))fail()});
+  let queued=false;
+  gl.on('moveend',()=>{if(current()&&!queued){queued=true;requestAnimationFrame(()=>{queued=false;if(current())try{learn(gl)}catch{}})}});
   gl.on('idle',()=>{
    if(!current())return;
    if(!job.ready){
@@ -2963,9 +3016,63 @@ function localCenter(text){
  if(/요나고|米子|yonago/i.test(text))return [35.4333,133.3333];
  return atlasCoord(text);
 }
-function resetTravelMap(){hideKrPanel();
+function gpsText(msg){$('#gps-info').textContent=msg;$('#gps-info').hidden=!msg}
+function gpsErase(g){
+ clearTimeout(g.expire);g.dot?.remove();g.ring?.remove();g.dot=g.ring=null;
+}
+function gpsStop(a,msg=''){
+ const g=a?.gps;
+ if(g){
+  a.gps=null;gpsErase(g);
+  if(g.id!=null)navigator.geolocation.clearWatch(g.id);
+  a.map?.off?.('dragstart',g.release);
+ }
+ const b=$('#my-gps');b.setAttribute('aria-pressed','false');b.title='내 위치 표시';b.setAttribute('aria-label',b.title);
+ $('#my-gps-label').textContent='내 위치';gpsText(msg);
+}
+function gpsOn(a){
+ if(!a?.map||!window.L?.circle)return gpsText('지도를 불러온 후 다시 시도해 주세요.');
+ if(!navigator.geolocation||!window.isSecureContext)return gpsText('위치 기능을 사용할 수 없어요. HTTPS와 기기 설정을 확인해 주세요.');
+ if(!window.confirm('참고용으로만 사용해 주세요. 기기 추정 오차가 10m 이하일 때만 표시해도 실제 위치는 10m 이상 벗어날 수 있어요. 안전에 중요한 판단에는 사용하지 마세요.\n\n여행 멤버에게 공유하지 않아요. 지도 제공업체는 조회 지역을 알 수 있어요. 위치 표시를 시작할까요?'))return;
+ clearAtlasSearch(a);a.map.invalidateSize({pan:false});a.map.closePopup?.();
+ a.usedGps=true;const g=a.gps={follow:true,first:true};
+ g.release=()=>{g.follow=false};
+ a.map.on?.('dragstart',g.release);
+ const live=()=>a===atlas&&g===a.gps&&currentPage==='map'&&!document.hidden;
+ const b=$('#my-gps');b.setAttribute('aria-pressed','true');b.title='내 위치 표시 중지';b.setAttribute('aria-label',b.title);
+ $('#my-gps-label').textContent='중지';gpsText('추정 오차 10m 이하의 신호를 기다리는 중…');
+ function update(pos){
+  if(!live())return;
+  gpsErase(g);
+  const {latitude:y,longitude:x,accuracy:r}=pos.coords;
+  const age=Date.now()-pos.timestamp;
+  if(![y,x,r,age].every(Number.isFinite)||Math.abs(y)>85||Math.abs(x)>180||r<=0||r>10||age<0||age>=6000){
+   gpsText('위치 숨김 · 최근 신호의 추정 오차가 10m 이하일 때만 표시해요.');return;
+  }
+  const pt=[y,x],L=window.L;
+  if(g.follow)a.map.setView(pt,g.first?18:a.map.getZoom(),{animate:false});
+  g.first=false;
+  g.ring=L.circle(pt,{radius:r,color:'#276de1',weight:1,fillOpacity:.14,interactive:false}).addTo(a.map);
+  g.dot=L.circleMarker(pt,{radius:7,weight:3,color:'white',fillColor:'#1767e2',fillOpacity:1,interactive:false}).addTo(a.map);
+  gpsText('내 위치 · 추정 반경 '+Math.ceil(r*10)/10+'m · 실제 오차는 더 클 수 있어요.');
+  g.expire=setTimeout(()=>{if(live()){gpsErase(g);gpsText('새 위치 신호를 기다리는 중 · 이전 위치는 숨겼어요.')}},6000-age);
+ }
+ function error(e){
+  if(!live())return;
+  gpsErase(g);
+  if(e.code===1)gpsStop(a,'위치 권한이 꺼져 있어요. 브라우저의 사이트 설정에서 위치를 허용해 주세요.');
+  else gpsText('위치 신호가 불안정해요. 신호가 회복되면 다시 표시해요.');
+ }
+ try{g.id=navigator.geolocation.watchPosition(update,error,{enableHighAccuracy:true,maximumAge:0,timeout:12000})}
+ catch{gpsStop(a,'위치를 확인하지 못했어요. 기기 설정을 확인해 주세요.')}
+}
+$('#my-gps').onclick=()=>{if(atlas?.gps)gpsStop(atlas);else gpsOn(atlas)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&atlas?.gps)gpsStop(atlas)});
+window.addEventListener('pagehide',()=>{if(atlas?.gps)gpsStop(atlas)});
+
+function resetTravelMap(){gpsStop(atlas);hideKrPanel();
  const a=atlas;atlas=null;
- $('#jp-bar').hidden=true;$('#jp-toggle').onclick=null;
+ $('#jp-hint').hidden=true;$('#jp-bar').hidden=true;$('#jp-toggle').onclick=null;
  if(a?.jp)clearTimeout(a.jp.timer);
  if(a){a.abort?.abort();a.map?.remove();$('#atlas-canvas').replaceChildren();$('#atlas-results').replaceChildren();$('#atlas-results').hidden=true;$('#atlas-query').value='';$('#atlas-choices').replaceChildren()}
 }
@@ -3007,7 +3114,7 @@ function atlasChoices(a){
   }
  }
 }
-function clearAtlasSearch(a){hideKrPanel();
+function clearAtlasSearch(a){if(a.gps)gpsStop(a);hideKrPanel();
  a.abort?.abort();a.abort=null;$('#atlas-results').replaceChildren();$('#atlas-results').hidden=true;
 }
 function selectAtlasPlace(a,p){
@@ -3016,6 +3123,11 @@ function selectAtlasPlace(a,p){
  if(koreanAddress(p.q))searchKorea(a,p.q,p);else if(p.point)atlasFocus(a,p,p===a.home?13:16);
  else if(p.q)searchAtlas(a,p.q,p);
  else $('#atlas-query').focus();
+}
+function krRetry(a,q){
+ if(!/[가-힣]/.test(q)||jpQuery.has(jpKey(q))||/일본|요나고|도쿄|오사카|교토|돗토리/.test(q))return false;
+ const center=a.map?.getCenter();
+ return /(교회|성당|주민센터|행정복지센터|구청|보건소|초등학교)$/.test(q)||/^(대한민국|서울|경기|수원|인천|부산|제주|대구|울산|대전|광주|세종|강원|충청|경상|전라)/.test(q)||!!(center&&center.lat>=33&&center.lat<=38.7&&center.lng>=124.5&&center.lng<=129.7);
 }
 async function searchAtlas(a,q,source){
  if(!q||!a)return;
@@ -3033,7 +3145,7 @@ async function searchAtlas(a,q,source){
  const url=new URL('https://photon.komoot.io/api/');
  url.searchParams.set('q',jpLookup(q));url.searchParams.set('limit','5');
  const center=a.map?.getCenter();
- if(center&&source!==a.home&&a.zoom>=8){url.searchParams.set('lat',center.lat.toFixed(3));url.searchParams.set('lon',center.lng.toFixed(3))}
+ if(center&&!a.usedGps&&source!==a.home&&a.zoom>=8){url.searchParams.set('lat',center.lat.toFixed(3));url.searchParams.set('lon',center.lng.toFixed(3))}
  $('#map-google').href=googleMapsUrl(q);atlasText('장소를 찾고 있습니다…');
  const timer=setTimeout(()=>ctrl.abort(),9000);
  try{
@@ -3046,7 +3158,10 @@ async function searchAtlas(a,q,source){
    const [lng,lat]=f.geometry?.coordinates||[];
    if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>85||Math.abs(lng)>180)continue;
    const x=f.properties||{},label=resultName(x,q);
-   const b=document.createElement('button');b.type='button';b.textContent=label;
+   const b=document.createElement('button');b.type='button';const parts=label.match(/^(.+?)  \((.+)\)$/);
+   const main=document.createElement('span');main.textContent=parts?parts[1]:label;b.appendChild(main);
+   if(parts){const original=document.createElement('span');original.lang='ja';original.textContent=parts[2];b.appendChild(original)}
+   else if(/[一-龯ぁ-ゖァ-ヶ]/.test(label))main.lang='ja';
    b.onclick=()=>{
     clearAtlasSearch(a);
     const point=[lat,lng],place=source||{title:label,point};
@@ -3058,8 +3173,9 @@ async function searchAtlas(a,q,source){
    box.appendChild(b);
   }
   box.hidden=!box.childElementCount;
+  if(box.hidden&&krRetry(a,q))return searchKorea(a,q,source);
   atlasText(box.hidden?'검색 결과가 없습니다. 현지어 주소나 Google 지도를 이용해 주세요.':'목록에서 장소를 선택해 주세요.');
- }catch{if(a===atlas&&a.abort===ctrl)atlasText('검색에 연결하지 못했습니다. Google 지도에서 확인할 수 있습니다.')}
+ }catch{if(a===atlas&&a.abort===ctrl&&krRetry(a,q))return searchKorea(a,q,source);if(a===atlas&&a.abort===ctrl)atlasText('검색에 연결하지 못했습니다. Google 지도에서 확인할 수 있습니다.')}
  finally{clearTimeout(timer)}
 }
 async function mountAtlas(a){
