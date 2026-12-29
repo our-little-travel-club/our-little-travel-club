@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_027">
+<meta name="journal-shell" content="261227c_028">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -765,6 +765,7 @@ body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-t
 .kr-options span{font-size:12px;color:var(--muted)}
 .kr-options button,.kr-row button,#kr-links a{border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;background:var(--card);color:var(--green);text-decoration:none;white-space:nowrap}
 .kr-options button{background:var(--mint);font-weight:600}
+#jp-bar[hidden]{display:none!important}
 #kr-panel{border-top:1px solid var(--line);padding-bottom:8px}
 #kr-panel:not([hidden])+#atlas-frame{display:none}
 #kr-caption{font-size:14px;line-height:1.55;flex:1;min-width:130px;overflow-wrap:anywhere}
@@ -835,6 +836,7 @@ body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-t
         <div class="kr-options"><button id="kr-find" type="button">국내 주소 찾기</button><span>도로명·지번은 자동 인식</span></div>
         <div id="atlas-results" hidden></div>
         <div id="atlas-choices" class="tool-filter" aria-label="여행지와 저장한 장소"></div>
+        <div class="kr-options" hidden id="jp-bar" style="flex-wrap:wrap"><button id="jp-toggle" type="button">현지어로 보기</button><span id="jp-hint" role="status"></span></div>
         <div id="kr-panel" hidden>
           <div class="kr-row"><strong id="kr-caption" role="status"></strong><button id="kr-close" type="button">지도 복귀</button></div>
           <div id="kr-links" hidden><a id="kr-kakao" target="_blank" rel="noopener noreferrer">카카오맵 ↗</a><a id="kr-naver" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a></div>
@@ -2648,7 +2650,196 @@ function krParts(text){
  if(!match)return null;
  return {name:match[1],num:(match[2]?'산':'')+match[3],underground:match[0].includes('지하'),end:match.index+match[0].length,road:/(로|길)$/.test(match[1])};
 }
+// Conventional Korean place names and transport terms. Never read kanji as Korean hanja.
+const jpWords=[
+ ['米子駅','요나고역','Yonago Station'],['米子','요나고','Yonago'],['米子市','요나고시','Yonago City','Yonago-shi'],
+ ['米子空港','요나고 공항','Yonago Airport'],['米子鬼太郎空港','요나고 기타로 공항','Yonago Kitaro Airport'],['米子空港駅','요나고공항역','Yonago Airport Station'],
+ ['米子駅前','요나고역 앞'],['米子駅バスターミナル','요나고역 버스터미널'],['東山公園駅','히가시야마코엔역'],['博労町駅','바쿠로마치역'],['富士見町駅','후지미초역'],['後藤駅','고토역'],['三本松口駅','산본마쓰구치역'],['河崎口駅','가와사키구치역'],['弓ヶ浜駅','유미가하마역'],['和田浜駅','와다하마역'],['大篠津町駅','오시노즈초역'],['中浜駅','나카하마역'],['余子駅','아마리코역'],['上道駅','아가리미치역'],['馬場崎町駅','바바사키초역'],
+ ['皆生','가이케','Kaike'],['皆生温泉','가이케 온천','Kaike Onsen'],['皆生温泉海遊ビーチ','가이케 온천 해수욕장'],['皆生海浜公園','가이케 해변공원'],
+ ['米子城跡','요나고성 터','Yonago Castle Ruins'],['米子城','요나고성'],['湊山公園','미나토야마 공원','Minatoyama Park'],['米子市美術館','요나고시 미술관'],['米子市役所','요나고 시청'],['米子髙島屋','요나고 다카시마야'],['米子高島屋','요나고 다카시마야'],['イオン米子駅前店','이온 요나고역 앞점'],['ホテル真田','호텔 사나다','Hotel Sanada'],['ホテルサナダ','호텔 사나다'],
+ ['境港','사카이미나토','Sakaiminato'],['境港市','사카이미나토시'],['境港駅','사카이미나토역','Sakaiminato Station'],['境線','사카이선'],['水木しげるロード','미즈키 시게루 로드','Mizuki Shigeru Road'],['水木しげる記念館','미즈키 시게루 기념관'],
+ ['鳥取','돗토리','Tottori'],['鳥取県','돗토리현','Tottori Prefecture'],['鳥取市','돗토리시'],['鳥取駅','돗토리역'],['鳥取砂丘','돗토리 사구'],['大山寺','다이센지'],['大山口駅','다이센구치역'],['とっとり花回廊','돗토리 하나카이로'],['倉吉','구라요시','Kurayoshi'],['倉吉駅','구라요시역'],['三朝温泉','미사사 온천'],['山陰本線','산인 본선'],['伯備線','하쿠비선'],
+ ['島根県','시마네현','Shimane Prefecture'],['松江','마쓰에','Matsue'],['松江市','마쓰에시'],['松江駅','마쓰에역'],['松江城','마쓰에성'],['宍道湖','신지호'],['中海','나카우미호'],['安来','야스기','Yasugi'],['安来駅','야스기역'],['足立美術館','아다치 미술관','Adachi Museum of Art'],['玉造温泉','다마쓰쿠리 온천'],['出雲','이즈모','Izumo'],['出雲大社','이즈모타이샤'],['出雲市駅','이즈모시역'],
+ ['日本','일본','Japan'],['東京','도쿄','Tokyo'],['東京都','도쿄도'],['大阪','오사카','Osaka'],['大阪府','오사카부'],['大阪市','오사카시'],['京都','교토','Kyoto'],['京都市','교토시'],['京都府','교토부'],['名古屋','나고야','Nagoya'],['福岡','후쿠오카','Fukuoka'],['博多','하카타','Hakata'],['札幌','삿포로','Sapporo'],['北海道','홋카이도','Hokkaido'],['沖縄','오키나와','Okinawa'],['広島','히로시마','Hiroshima'],['岡山','오카야마','Okayama'],['奈良','나라','Nara'],['神戸','고베','Kobe'],['横浜','요코하마','Yokohama'],['難波','난바','Namba'],['梅田','우메다','Umeda'],['新大阪','신오사카','Shin Osaka'],['新宿','신주쿠','Shinjuku'],['渋谷','시부야','Shibuya'],['浅草','아사쿠사','Asakusa'],['上野','우에노','Ueno'],['成田空港','나리타 공항'],['羽田空港','하네다 공항'],['関西国際空港','간사이 국제공항'],
+ ['コンビニ','편의점'],['ローソン','로손','Lawson'],['ファミリーマート','패밀리마트','FamilyMart'],['セブン-イレブン','세븐일레븐','7-Eleven'],['セブンイレブン','세븐일레븐'],['イオン','이온','AEON'],['ドン・キホーテ','돈키호테'],['マツモトキヨシ','마쓰모토키요시'],['スターバックス','스타벅스'],['マクドナルド','맥도날드'],['ダイソー','다이소'],['ユニクロ','유니클로'],['バス停','버스 정류장'],['バスターミナル','버스터미널'],['観光案内所','관광안내소'],['トイレ','화장실'],['公衆トイレ','공중화장실'],['コインロッカー','물품 보관함'],['タクシー乗り場','택시 승강장'],['駐車場','주차장'],['北口','북쪽 출구'],['南口','남쪽 출구'],['東口','동쪽 출구'],['西口','서쪽 출구'],['中央口','중앙 출구'],['改札口','개찰구']
+];
+const jpKo=new Map(),jpQuery=new Map();
+const jpKey=x=>String(x||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+function jpEntry(text,ko){
+ jpKo.set(jpKey(text),ko);
+ if(!jpQuery.has(jpKey(ko)))jpQuery.set(jpKey(ko),text);
+}
+for(const [ja,ko,...alt] of jpWords){
+ jpEntry(ja,ko);
+ for(const label of alt)jpKo.set(jpKey(label),ko);
+ if(alt.length&&'米子 境港 鳥取 倉吉 松江 安来 東京 大阪 京都 名古屋 博多 札幌 広島 岡山 奈良 神戸 横浜 難波 梅田 新大阪 新宿 渋谷 浅草 上野'.split(' ').includes(ja)){
+  jpEntry(ja+'駅',ko+'역');jpKo.set(jpKey(alt[0]+' Station'),ko+'역');
+ }
+}
+const jpStops=[
+ ['米子駅',35.423438,133.336722],['境港駅',35.545147,133.222661],['米子鬼太郎空港',35.49333,133.23917]
+];
+function jpStop(q){
+ const name=jpKo.get(jpKey(q))||jpKo.get(jpKey(jpLookup(q)));if(!name)return;
+ return jpStops.find(([ja])=>jpKo.get(jpKey(ja))===name||(ja==='米子鬼太郎空港'&&name==='요나고 공항'));
+}
+function kanaKo(raw){
+ let kana=String(raw||'').normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[・\s]/g,'');
+ if(!kana||!/^[ぁ-ゖー]+$/.test(kana))return '';
+ const table={'あいうえお':'아이우에오','かきくけこ':'카키쿠케코','がぎぐげご':'가기구게고','さしすせそ':'사시스세소','ざじずぜぞ':'자지즈제조','たちつてと':'타치쓰테토','だぢづでど':'다지즈데도','なにぬねの':'나니누네노','はひふへほ':'하히후헤호','ばびぶべぼ':'바비부베보','ぱぴぷぺぽ':'파피푸페포','まみむめも':'마미무메모','やゆよ':'야유요','らりるれろ':'라리루레로','わを':'와오'};
+ const pair={'き':'캬큐쿄','ぎ':'갸규교','し':'샤슈쇼','じ':'자주조','ち':'차추초','に':'냐뉴뇨','ひ':'햐휴효','び':'뱌뷰뵤','ぴ':'퍄퓨표','み':'먀뮤묘','り':'랴류료'};
+ let out='';
+ for(let i=0;i<kana.length;i++){
+  const c=kana[i],n=kana[i+1];
+  if(c==='ー')continue;
+  if(c==='ん'||c==='っ'){
+   if(!out||(out.charCodeAt(out.length-1)-44032)%28)return '';
+   out=out.slice(0,-1)+String.fromCharCode(out.charCodeAt(out.length-1)+(c==='ん'?4:19));continue;
+  }
+  if(pair[c]&&n&&'ゃゅょ'.includes(n)){
+   out+=pair[c]['ゃゅょ'.indexOf(n)];i++;
+   if((n==='ょ'||n==='ゅ')&&kana[i+1]==='う')i++;
+   continue;
+  }
+  const row=Object.keys(table).find(x=>x.includes(c));if(!row)return '';
+  const syll=table[row][row.indexOf(c)];
+  out+=syll;
+  if(n==='う'&&'おこごそぞとどのほぼぽもよろ'.includes(c))i++;
+ }
+ return out;
+}
+function knownJP(raw,props={}){
+ const x=String(raw||'').trim();
+ if(!x)return '';
+ const fixed=jpKo.get(jpKey(x));if(fixed)return fixed;
+ for(const key of ['name:ko','name_ko','ko'])if(/[가-힣]/.test(props[key]||''))return props[key];
+ if(!/[ぁ-ゖァ-ヶ一-龯]/.test(x))return '';
+ const exit=x.match(/^(\d+)番(出口|のりば|乗り場|ホーム)$/);
+ if(exit)return exit[1]+'번 '+(exit[2]==='出口'?'출구':exit[2]==='ホーム'?'승강장':'타는 곳');
+ for(const [suffix,kr] of [['バスターミナル',' 버스터미널'],['観光案内所',' 관광안내소'],['駐車場',' 주차장'],['駅前','역 앞'],['空港',' 공항'],['温泉',' 온천'],['公園',' 공원'],['美術館',' 미술관'],['博物館',' 박물관'],['郵便局',' 우체국'],['市役所',' 시청'],['病院',' 병원'],['駅','역']]){
+  if(x.endsWith(suffix)&&x.length>suffix.length){
+   const prefix=x.slice(0,-suffix.length),k=jpKo.get(jpKey(prefix))||kanaKo(prefix);
+   if(k)return k+kr;
+  }
+ }
+ for(const key of ['name:ja_kana','name:ja-Hira','name:ja_kana-Hira','kana','name:ja_kana-Kana']){
+  const reading=kanaKo(props[key]);if(reading)return reading;
+ }
+ return '';
+}
+function mapCaption(raw,p={}){
+ const ko=knownJP(raw,p);
+ return ko&&ko!==raw?ko+' · '+raw:raw;
+}
+function jpLookup(q){
+ return jpQuery.get(jpKey(q))||q;
+}
+function resultName(x,q){
+ const fields=[...new Set([x.name,x.street,x.housenumber,x.city,x.state,x.country].filter(Boolean))];
+ const original=fields.join(' · ')||q;
+ if(x.countrycode&&x.countrycode.toUpperCase()!=='JP')return original;
+ if((x.countrycode||'').toUpperCase()!=='JP'&&!/[ぁ-ゖァ-ヶ]/.test(original)&&!fields.some(f=>jpKo.has(jpKey(f))))return original;
+ const localized=fields.map(f=>knownJP(f,f===x.name?x:{})||f);
+ const translated=localized.join(' · ');
+ return translated===original?original:translated+'  ('+fields.filter((v,i)=>v!==localized[i]).join(' · ')+')';
+}
+let jpAssets,localLabels=false;
+function japanView({lat,lng:x}){
+ return (lat>=30&&lat<46&&x>=130&&x<146&&(lat<34||x>=131.3)&&(lat<37||x>=136))||
+ (lat>=24&&lat<30&&x>=122.8&&x<131);
+}
+function jpScript(src){
+ return new Promise((resolve,reject)=>{
+  const s=document.createElement('script');s.src=src;s.referrerPolicy='origin';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
+ });
+}
+async function jpLoad(){
+ if(!window.maplibregl){
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';css.referrerPolicy='origin';document.head.appendChild(css);
+  await jpScript('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js');
+ }
+ if(!window.L.maplibreGL)await jpScript('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js');
+ const r=await fetch('https://tiles.openfreemap.org/styles/liberty',{credentials:'omit',referrerPolicy:'origin'});
+ if(!r.ok)throw Error();
+ return r.json();
+}
+function jpStyle(base){
+ const style=JSON.parse(JSON.stringify(base)),names=new Map(jpWords.map(([ja,ko])=>[ja,ko])),ids=[];
+ for(const [ko,ja] of jpQuery)if(!names.has(ja))names.set(ja,jpKo.get(jpKey(ja)));
+ function labels(){
+  return ['match',['to-string',['get','name']],...Array.from(names).flat(),
+   ['case',['!=',['coalesce',['get','name:ko'],''],''],['get','name:ko'],['!=',['coalesce',['get','name_ko'],''],''],['get','name_ko'],['coalesce',['get','name'],['get','name:ja'],'']]];
+ }
+ const field=labels();
+ for(const layer of style.layers){
+  if(layer.type!=='symbol'||!JSON.stringify(layer.layout?.['text-field']||'').includes('name'))continue;
+  ids.push(layer.id);layer.layout['text-field']=field;
+ }
+ if(!ids.length)throw Error();
+ return {style,learn(gl){
+  if(names.size>=500)return;
+  const before=names.size;
+  for(const f of gl.queryRenderedFeatures({layers:ids})){
+   const p=f.properties,n=p?.name;
+   if(!n||names.has(n)||typeof n!=='string'||n.length>80)continue;
+   const ko=knownJP(n,p);
+   
+   if(ko&&ko!==n)names.set(n,ko);
+   if(names.size>=500)break;
+  }
+  if(names.size!==before){const expr=labels();for(const id of ids)gl.setLayoutProperty(id,'text-field',expr)}
+ }};
+}
+function jpDrop(a){
+ const job=a.jp;a.jp=null;
+ if(!job)return;
+ clearTimeout(job.timer);
+ if(a.map&&a.raster&&!a.map.hasLayer(a.raster))a.raster.addTo(a.map);
+ try{job.layer?.remove()}catch{}
+}
+function jpRefresh(a){
+ if(a!==atlas||!a.map?.getZoom)return;
+ const map=a.map,active=japanView(map.getCenter()),bar=$('#jp-bar'),toggle=$('#jp-toggle'),hint=$('#jp-hint');
+ bar.hidden=!active;
+ toggle.textContent=localLabels?'한국어로 보기':'현지어로 보기';
+ toggle.onclick=()=>{localLabels=!localLabels;a.jpFailed=false;jpRefresh(a)};
+ a.stops?.clearLayers();
+ if(!active||localLabels){jpDrop(a);hint.textContent='일본어 원문 지도';return}
+ if(a.jp?.ready){hint.textContent='한국어 우선 · 미지원 지명은 원문';return}
+ if(map.getZoom()>=11){
+  a.stops??=window.L.layerGroup().addTo(map);
+  for(const [name,y,x] of jpStops)if(map.getBounds().contains([y,x])){
+   window.L.tooltip({permanent:true,direction:'top',offset:[0,-8],opacity:1,interactive:false}).setLatLng([y,x]).setContent(knownJP(name)).addTo(a.stops);
+  }
+ }
+ hint.textContent=a.jpFailed?'기본 지도 · 주요 역과 공항만 한글 표시':'한국어 지도 불러오는 중…';
+ if(a.jp||a.jpFailed)return;
+ const job=a.jp={};
+ const current=()=>a===atlas&&a.jp===job;
+ const fail=()=>{if(current()){a.jpFailed=true;jpDrop(a);jpRefresh(a)}};
+ job.timer=setTimeout(fail,15000);
+ if(!jpAssets)jpAssets=jpLoad().catch(e=>{jpAssets=null;throw e});
+ jpAssets.then(base=>{
+  if(!current())return;
+  const {style,learn}=jpStyle(base);
+  const layer=job.layer=window.L.maplibreGL({style,interactive:false,localIdeographFontFamily:'sans-serif',attribution:'<a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
+  layer.addTo(map);
+  const gl=layer.getMaplibreMap?.()||layer._glMap;
+  gl.on('webglcontextlost',fail);
+  gl.on('error',e=>{if(current()&&(!e.tile||/glyph|font/i.test(e.error?.message||'')))fail()});
+  gl.on('idle',()=>{
+   if(!current())return;
+   if(!job.ready){
+    if(!gl.queryRenderedFeatures().length)return;
+    clearTimeout(job.timer);job.ready=true;map.removeLayer(a.raster);jpRefresh(a);
+   }
+   try{learn(gl)}catch{}
+  });
+ }).catch(fail);
+}
+
 function koreanAddress(q){
+ if(jpQuery.has(jpKey(q)))return false;
  return !!krParts(q)||/(?:^|\s)[가-힣0-9·.]+(?:대로|로|번길|길)$/.test(krNormalize(q))||/^(?:대한민국\s+)?(?:서울|인천|부산|대구|광주|울산|대전|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)(?:특별자치도|특별자치시|특별시|광역시|도|시)?\s+.+(?:구|군|시|읍|동|리|면)$/.test(q);
 }
 function krSearchTerm(text){
@@ -2768,16 +2959,19 @@ function atlasCoord(value){
  return Math.abs(point[0])<=85&&Math.abs(point[1])<=180?point:null;
 }
 function localCenter(text){
+ const stop=jpStop(text);if(stop)return stop.slice(1);
  if(/요나고|米子|yonago/i.test(text))return [35.4333,133.3333];
  return atlasCoord(text);
 }
 function resetTravelMap(){hideKrPanel();
  const a=atlas;atlas=null;
+ $('#jp-bar').hidden=true;$('#jp-toggle').onclick=null;
+ if(a?.jp)clearTimeout(a.jp.timer);
  if(a){a.abort?.abort();a.map?.remove();$('#atlas-canvas').replaceChildren();$('#atlas-results').replaceChildren();$('#atlas-results').hidden=true;$('#atlas-query').value='';$('#atlas-choices').replaceChildren()}
 }
 function atlasText(t){$('#atlas-status').textContent=t}
 function atlasPopup(place){
- const tag=document.createElement('a');tag.textContent=place.title+' ↗';tag.href=googleMapsUrl(place.point.join(','));tag.target='_blank';tag.rel='noopener noreferrer';return tag;
+ const tag=document.createElement('a');tag.textContent=mapCaption(place.title)+' ↗';tag.href=googleMapsUrl(place.point.join(','));tag.target='_blank';tag.rel='noopener noreferrer';return tag;
 }
 function atlasFrame(a,point,z){
  const [lat,lon]=point,w=0.025*2**(13-z),h=w*.76;
@@ -2798,18 +2992,18 @@ function atlasFocus(a,place,z=16){
    a.selection=window.L.circleMarker(place.point,{radius:9,weight:3,color:'white',fillColor:'#db623d',fillOpacity:1}).addTo(a.map).bindPopup(atlasPopup(place)).openPopup();
   }
  }else if(a.fallback)atlasFrame(a,place.point,z);
- atlasText(place.title);
+ atlasText(mapCaption(place.title));
 }
 function atlasChoices(a){
  const box=$('#atlas-choices');box.replaceChildren();
  a.pins?.clearLayers();
  for(const p of [a.home,...a.places]){
-  const b=document.createElement('button');b.type='button';b.textContent=p.title;b.title=p.q;
+  const b=document.createElement('button');b.type='button';b.textContent=mapCaption(p.title);b.title=p.q;
   if(p.key===(a.selected||'home'))b.className='active';
   b.onclick=()=>{selectAtlasPlace(a,p);box.querySelectorAll('button').forEach(el=>el.classList.toggle('active',el===b))};
   box.appendChild(b);
   if(a.pins&&p.point&&p!==a.home){
-   window.L.circleMarker(p.point,{radius:7,weight:2,color:'#fff',fillColor:'#007b74',fillOpacity:1}).addTo(a.pins).bindPopup(atlasPopup(p)).on('click',()=>{$('#map-google').href=googleMapsUrl(p.point.join(','));atlasText(p.title)});
+   window.L.circleMarker(p.point,{radius:7,weight:2,color:'#fff',fillColor:'#007b74',fillOpacity:1}).addTo(a.pins).bindPopup(atlasPopup(p)).on('click',()=>{$('#map-google').href=googleMapsUrl(p.point.join(','));atlasText(mapCaption(p.title))});
   }
  }
 }
@@ -2828,10 +3022,16 @@ async function searchAtlas(a,q,source){
  clearAtlasSearch(a);
  const exact=atlasCoord(q);
  if(exact){atlasFocus(a,{title:q,point:exact});return}
+ const stop=jpStop(q);
+ if(stop){
+  const point=stop.slice(1);
+  if(source){source.point=point;a.resolved.set(source.key,point);atlasChoices(a)}
+  atlasFocus(a,source||{title:stop[0],point},16);return;
+ }
  if(koreanAddress(q))return searchKorea(a,q,source);
  const ctrl=new AbortController();a.abort=ctrl;
  const url=new URL('https://photon.komoot.io/api/');
- url.searchParams.set('q',q);url.searchParams.set('limit','5');
+ url.searchParams.set('q',jpLookup(q));url.searchParams.set('limit','5');
  const center=a.map?.getCenter();
  if(center&&source!==a.home&&a.zoom>=8){url.searchParams.set('lat',center.lat.toFixed(3));url.searchParams.set('lon',center.lng.toFixed(3))}
  $('#map-google').href=googleMapsUrl(q);atlasText('장소를 찾고 있습니다…');
@@ -2845,7 +3045,7 @@ async function searchAtlas(a,q,source){
   for(const f of data.features||[]){
    const [lng,lat]=f.geometry?.coordinates||[];
    if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>85||Math.abs(lng)>180)continue;
-   const x=f.properties||{},label=[...new Set([x.name,x.street,x.housenumber,x.city,x.state,x.country].filter(Boolean))].join(' · ')||q;
+   const x=f.properties||{},label=resultName(x,q);
    const b=document.createElement('button');b.type='button';b.textContent=label;
    b.onclick=()=>{
     clearAtlasSearch(a);
@@ -2873,7 +3073,8 @@ async function mountAtlas(a){
    if(atlas===a&&fail&&!success)atlasText('지도를 불러오지 못했습니다. Google 지도에서 열어 주세요.');
    success=0;fail=0;
   });
-  tiles.addTo(a.map);
+  tiles.addTo(a.map);a.raster=tiles;
+  a.map.on?.('moveend',()=>jpRefresh(a));
   a.pins=L.layerGroup().addTo(a.map);
   atlasChoices(a);
  }catch{
