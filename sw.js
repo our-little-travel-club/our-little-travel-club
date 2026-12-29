@@ -1,26 +1,36 @@
-// Only handle the two public app entry points. No invite URLs or API data in storage.
-const root = new URL(self.registration.scope);
-const main = new URL('index.html',root);
-
-const key = 'travel-journal-shell-v34:' + root.pathname;
-self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-async function getShell() {
-  try {
-    const response = await fetch(main.href, {cache:'no-store', credentials:'omit',referrerPolicy:'no-referrer'});
-    if(response.ok && !response.redirected && (await response.clone().text()).includes('name="journal-shell"')){
-      try { await (await caches.open(key)).put(main.href,response.clone()); } catch {}
-      return response;
-    }
-  } catch {}
-  try {
-    const cached=await (await caches.open(key)).match(main.href);
-    if(cached) return cached;
-  } catch {}
-  return new Response('여행일기를 불러오지 못했습니다. 인터넷 연결과 GitHub Pages 배포 완료 여부를 확인한 뒤 새로고침해 주세요.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8','Cache-Control':'no-store'}});
+// Cache only the public shell for this Pages directory. Never store invite URLs.
+const root=new URL(self.registration.scope);
+const main=new URL('index.html',root);
+const build=new URL('journal-035.html',root);
+const key='travel-journal-shell-v35:'+root.pathname;
+async function fresh(url){
+ const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!response.ok||response.redirected)throw Error('not published');
+ const html=await response.clone().text();
+ const version=html.match(/name="journal-shell" content="261227([a-z])_(\d{3})"/);
+ if(!version||version[1]<'c'||(version[1]==='c'&&Number(version[2])<35))throw Error('old shell');
+ try{await (await caches.open(key)).put(main.href,response.clone())}catch{}
+ return response;
+}
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ try{await fresh(build.href)}catch{await fresh(main.href+'?build=c035')}
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await self.clients.claim();
+ for(const k of await caches.keys()){
+  const m=/^travel-journal-shell-v(\d+):(.*)$/.exec(k);
+  if(m&&m[2]===root.pathname&&Number(m[1])<35)await caches.delete(k);
+ }
+})()));
+async function shell(){
+ try{return await fresh(main.href+'?build=c035')}catch{}
+ try{const saved=await (await caches.open(key)).match(main.href);if(saved)return saved}catch{}
+ try{return await fresh(build.href)}catch{}
+ return new Response('여행일기를 불러올 수 없어요. 인터넷 연결과 배포 상태를 확인해 주세요.',{status:503,headers:{'Content-Type':'text/plain;charset=UTF-8'}});
 }
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||e.request.mode!=='navigate')return;
-  const u=new URL(e.request.url);
-  if(u.origin===main.origin && [main.pathname,root.pathname].includes(u.pathname))e.respondWith(getShell());
+ if(e.request.method!=='GET'||e.request.mode!=='navigate')return;
+ const u=new URL(e.request.url);
+ if(u.origin===main.origin&&[main.pathname,root.pathname,new URL('OurLittleTravelClub.html',root).pathname,new URL('OurLittleTravelJournal.html',root).pathname].includes(u.pathname))e.respondWith(shell());
 });
