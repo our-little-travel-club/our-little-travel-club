@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_036">
+<meta name="journal-shell" content="261227c_037">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행일기">
 <meta name="description" content="여행을 함께 준비하고 기록하는 OUR LITTLE TRAVEL JOURNAL">
-<link rel="manifest" href="./manifest.json?v=261227c036">
+<link rel="manifest" href="./manifest.json?v=261227c037">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=033">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=033">
 <!-- Kakao Small Sans: served from Kakao official kakao/kakao-font repository; OFL-1.1. -->
@@ -819,8 +819,6 @@ body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-t
 .pending-strip img{width:96px;aspect-ratio:1;object-fit:contain;flex:none;background:#8881}
 .pending-strip img:only-child{width:100%;height:auto;aspect-ratio:auto;max-height:36vh}
 </style><style>
-.build35{font:600 11px/1.5 system-ui;color:var(--green,#285846);letter-spacing:0;margin:6px 0}
-#page-map h1 .build35{display:block;margin:0}
 #page-map .page-head h1{white-space:nowrap}
 #shopping-list .shop-images button,#expenses-list .shop-images button,#board-list .post-attachment-thumb{aspect-ratio:1}
 #shopping-list .shop-images button.solo,#expenses-list .shop-images button.solo,#board-list .post-attachment-thumb.solo,#gallery-list .media-view:has(img),#reviews-list .review-photo-slot:has(img){
@@ -841,7 +839,7 @@ body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-t
     
     <div class="gate-panel"><h2>초대 코드로 입장</h2><form id="gate-form"><input id="gate-code" type="text" autocomplete="off" autocapitalize="characters" placeholder="초대 코드 입력" aria-label="여행 공간 초대 코드" required><button class="primary gate-submit" type="submit">입장</button></form></div>
     <div class="gate-panel create-panel"><h2>새 여행 공간</h2><button class="soft gate-submit" id="create-space" type="button" disabled><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>새 여행 공간 만들기</button></div>
-    <div class="build35">여행일기 · c_036</div><div class="gate-note" id="gate-note"></div>
+    <div class="gate-note" id="gate-note"></div>
     <div class="saved-spaces-wrap" id="saved-spaces-wrap" hidden><h2>최근 방문한 여행 공간</h2><div id="saved-spaces" class="saved-spaces"></div></div></div>
 
   </div>
@@ -967,7 +965,7 @@ body:has(#modal-wrap.show,#album-caption-wrap.show,#media-lightbox.show) #back-t
 
     <section class="page" id="page-more">
       <div class="page-head"><div class="kicker">MORE TO EXPLORE</div><h1>더 보기</h1></div>
-      <div class="build35">실행 버전 · c_036</div><div class="more-grid">
+      <div class="more-grid">
         <button class="more-card" data-go="admin"><b><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>관리자 설정</b><span>여행 정보 및 디자인 설정</span></button>
       </div>
       <div class="admin-section" style="margin-top:12px"><h3><svg class="ico" aria-hidden="true"><use href="#i-switch-spaces"/></svg>여행 공간 전환</h3><button class="outline" id="more-switch">다른 여행 공간으로 이동</button></div>
@@ -1617,7 +1615,7 @@ $('#saved-spaces').addEventListener('click',async e=>{
 });
 function endSpace(){
  if(quickSave){quickSave.finish();closeModal()}
- epoch++;reloadInFlight=null;clearTimeout(snapshotWriteTimer);clearInterval(syncTimer);
+ epoch++;resetAlbumJobs();reloadInFlight=null;clearTimeout(snapshotWriteTimer);clearInterval(syncTimer);
  heartBusy.clear();
  for(const id of ['#board-list','#shopping-list','#expenses-list']){
   const root=$(id);root._source=null;root.replaceChildren();
@@ -1863,50 +1861,93 @@ async function displayGalleryThumb(card,key,data,upgraded=false){
   packAlbum();
   schedulePreview();
 }
+// A card and a prefetch share one job per version. Keep the first row independent.
+const albumJobs=new Map();
+let firstRow=true;
+function resetAlbumJobs(){
+ clearTimeout(galleryThumbBatchTimer);galleryThumbBatchTimer=null;
+ for(const task of albumJobs.values())task.finish('');
+ albumJobs.clear();galleryThumbQueue.clear();galleryRequests=0;firstRow=true;
+ galleryObserver?.disconnect();albumSizes?.disconnect();
+ $('#gallery-list').replaceChildren();galleryScope='';
+}
 function queueBatch(){
-  if(!galleryThumbBatchTimer&&galleryRequests<2&&galleryThumbQueue.size)
-    galleryThumbBatchTimer=setTimeout(flushGalleryThumbBatch,35);
+ if(!galleryThumbBatchTimer&&galleryRequests<2&&galleryThumbQueue.size)
+   galleryThumbBatchTimer=setTimeout(flushGalleryThumbBatch,12);
 }
 async function flushGalleryThumbBatch(){
-  galleryThumbBatchTimer=null;
-  const entries=[...galleryThumbQueue.values()].slice(0,6);
-  entries.forEach(e=>galleryThumbQueue.delete(e.id));
-  const batch=entries.filter(e=>liveCard(e.card,e.key));
-  if(!batch.length){queueBatch();return;}
-  galleryRequests++;
-  queueBatch();
-  try{
-    const rows=await api('getMediaThumbBatchData',accessCode,batch.map(e=>e.id));
-    const byId=new Map((rows||[]).map(r=>[String(r.id),r.data]));
-    for(const {card,key,id} of batch){
-      const data=byId.get(id);
-      if(!liveCard(card,key)||card._ticket)continue;
-      if(!data){card._legacy=true;continue}
-      galleryThumbCache.set(key,data);
-      if(galleryThumbCache.size>120)galleryThumbCache.delete(galleryThumbCache.keys().next().value);
-      displayGalleryThumb(card,key,data);
-      saveLocalGalleryThumb(key,data);
-    }
-  }catch(e){console.warn('Album preview request failed',e);}
-  finally{
-    batch.forEach(({card,key})=>{if(liveCard(card,key))card._loading=false;});
-    galleryRequests--;queueBatch();schedulePreview();
+ galleryThumbBatchTimer=null;
+ const turn=epoch,scope=gallerySpace();
+ const batch=[...galleryThumbQueue.values()].sort((a,b)=>Number(b.visible)-Number(a.visible)||a.rank-b.rank).slice(0,firstRow?2:4);
+ if(!batch.length)return;
+ firstRow=false;
+ for(const job of batch)galleryThumbQueue.delete(job.key);
+ galleryRequests++;queueBatch();
+ try{
+  const rows=await api('getMediaThumbBatchData',accessCode,batch.map(j=>j.id));
+  if(turn!==epoch||scope!==gallerySpace())return;
+  const results=new Map(rows.map(r=>[String(r.id),r.data]));
+  for(const {id,key,finish} of batch){
+   const data=results.get(id);
+   if(data&&!galleryThumbCache.has(key)){
+    galleryThumbCache.set(key,data);
+    if(galleryThumbCache.size>120)galleryThumbCache.delete(galleryThumbCache.keys().next().value);
+    saveLocalGalleryThumb(key,data);
+   }
+   finish(galleryThumbCache.get(key)||'');
   }
+ }catch{ for(const job of batch)job.finish(null) }
+ finally{
+  for(const job of batch)job.finish('');
+  if(turn===epoch){galleryRequests--;queueBatch();schedulePreview()}
+ }
+}
+function albumPreview(item,visible){
+ const key=previewKey(item),id=String(item.id),turn=epoch,scope=gallerySpace();
+ const cached=galleryLocalPreviewCache.get(id)||galleryThumbCache.get(key);
+ if(cached)return Promise.resolve(cached);
+ const existing=albumJobs.get(key);
+ if(existing){if(visible)existing.visible=true;return existing.promise}
+ let resolve;
+ const promise=new Promise(r=>resolve=r);
+ const job={id,key,visible,rank:state.media.indexOf(item),promise,finish(value){
+  if(albumJobs.get(key)===job)albumJobs.delete(key);
+  resolve(value);
+ }};
+ albumJobs.set(key,job);
+ getLocalGalleryThumb(key).then(data=>{
+  if(turn!==epoch||scope!==gallerySpace()||albumJobs.get(key)!==job)return job.finish('');
+  const src=galleryThumbCache.get(key)||data;
+  if(src){
+   galleryThumbCache.set(key,src);
+   if(galleryThumbCache.size>120)galleryThumbCache.delete(galleryThumbCache.keys().next().value);
+   return job.finish(src);
+  }
+  if(!item.hasThumbnail)return job.finish('');
+  galleryThumbQueue.set(key,job);queueBatch();
+ }).catch(()=>job.finish(null));
+ return promise;
+}
+function warmAlbum(){
+ if(!accessCode||!state.workspace?.id||currentPage==='album'||document.hidden||!navigator.onLine||
+    navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return;
+ for(const item of state.media.filter(m=>m.hasThumbnail&&(albumFilter==='all'||albumKind(m)===albumFilter)).slice(0,6))albumPreview(item,false);
 }
 async function loadGalleryThumb(card){
-  const item=card._media,id=String(item.id),key=card._previewKey;
-  if(!liveCard(card,key)||card._loading||card._ticket)return;
-  card._loading=true;
-  const preview=galleryLocalPreviewCache.get(id)||galleryThumbCache.get(key)||await getLocalGalleryThumb(key);
-  if(!liveCard(card,key))return;
-  if(preview){
-    card._loading=false;
-    if(!card._ticket)displayGalleryThumb(card,key,preview.replace(/^hd(?:36)?:/,''),preview.startsWith('hd36:'));
-  }else if(item.hasThumbnail){
-    galleryThumbQueue.set(id,{id,card,key});queueBatch();
-  }else{
-    card._loading=false;card._legacy=true;schedulePreview();
-  }
+ const item=card._media,key=card._previewKey;
+ if(!liveCard(card,key)||card._loading||card._ticket)return;
+ card._loading=true;
+ const preview=await albumPreview(item,true);
+ if(!liveCard(card,key))return;
+ card._loading=false;
+ if(card._ticket)return;
+ if(preview){
+  displayGalleryThumb(card,key,preview.replace(/^hd(?:36)?:/,''),preview.startsWith('hd36:'));
+ }else if(preview===null&&!card._retried){
+  card._retried=true;setTimeout(()=>{if(liveCard(card,key))loadGalleryThumb(card)},500);
+ }else{
+  card._legacy=true;schedulePreview();
+ }
 }
 function watchGalleryCard(card){
   if(!window.IntersectionObserver){loadGalleryThumb(card);return;}
@@ -1951,7 +1992,7 @@ function renderGallery(){
   });
   const box=$('#gallery-list'),scope=gallerySpace();
   if(galleryScope!==scope){
-    albumSizes?.disconnect();galleryObserver?.disconnect();galleryThumbQueue.clear();
+    albumSizes?.disconnect();galleryObserver?.disconnect();
     if(galleryScope){
       galleryThumbCache.clear();galleryDataCache.clear();
       for(const url of galleryLocalPreviewCache.values())if(url.startsWith('blob:'))URL.revokeObjectURL(url);
@@ -1963,7 +2004,7 @@ function renderGallery(){
   if(!items.length){
     albumSizes?.disconnect();
     if(box.classList.contains('packed')){box.classList.remove('packed');box.style.removeProperty('height');}
-    galleryObserver?.disconnect();galleryThumbQueue.clear();
+    galleryObserver?.disconnect();
     box.innerHTML=empty(albumFilter==='video'?'동영상을 추가해 주세요.':albumFilter==='photo'?'사진을 추가해 주세요.':'사진이나 동영상을 추가해 주세요.','','📸');
     return;
   }
@@ -1973,11 +2014,12 @@ function renderGallery(){
   const removedCard=cards.size!==items.length;
   for(const [id,old] of cards)if(!keep.has(id)){
     albumSizes?.unobserve(old);galleryObserver?.unobserve(old);
-    galleryThumbQueue.delete(id);galleryThumbCache.delete(old._previewKey);
+    if(!state.media.some(m=>String(m.id)===id))galleryThumbCache.delete(old._previewKey);
     galleryDataCache.delete(id);old.remove();cards.delete(id);
   }
   let dirty=false;
   let cursor=box.firstElementChild;
+  let rank=0;
   for(const item of items){
     const id=String(item.id),key=previewKey(item),busy=galleryReplacementBusy.has(id);
     const sig=JSON.stringify([key,item.caption,item.author,item.createdAt,item.hasOriginal,item.hasThumbnail,item.uploadStatus,busy,(state.hearts||[]).filter(r=>r.target==='media:'+id)]);
@@ -1992,7 +2034,7 @@ function renderGallery(){
       else{
         if(card._previewKey!==key){
           galleryDataCache.delete(id);galleryThumbCache.delete(card._previewKey);
-          galleryLocalPreviewCache.delete(id);card._ticket=null;card._loading=false;card._legacy=false;
+          galleryLocalPreviewCache.delete(id);card._ticket=null;card._loading=false;card._retried=false;card._legacy=false;
         }
         card.querySelector('.media-caption').replaceWith(next.querySelector('.media-caption'));
         card.querySelector('.media-view').disabled=item.hasOriginal===false;
@@ -2002,7 +2044,8 @@ function renderGallery(){
     }
     if(card!==cursor){box.insertBefore(card,cursor);dirty=true;}
     cursor=card.nextElementSibling;
-    if(!card._ticket&&!card._loading)watchGalleryCard(card);
+    if(!card._ticket&&!card._loading){if(rank<6)loadGalleryThumb(card);else watchGalleryCard(card)}
+    rank++;
   }
   if(albumSizes&&(dirty||cursor||!box.classList.contains('packed')||removedCard)){
     box.classList.add('packed');packAlbum();
@@ -2114,6 +2157,7 @@ function warmShopping(){
  }
 }
 function warmNotice(){
+ warmAlbum();
  setTimeout(warmShopping,300);
  if(navigator.connection?.saveData)return;
  const p=newestFirst(state.posts||[]).find(p=>p.type==='notice'&&parseJsonArray(p.attachments).length);
@@ -4061,7 +4105,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c036', appRoot);
+    const workerUrl = new URL('sw.js?v=c037', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
