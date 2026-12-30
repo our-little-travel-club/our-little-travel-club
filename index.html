@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_089">
+<meta name="journal-shell" content="261227c_090">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -1347,12 +1347,14 @@ body #gallery-list .media-caption :is(button.heart,button[data-save-original]):f
 .tj-day header strong{font-size:16px}
 .tj-day header small{margin-left:auto;font-size:13px}
 .tj-day p{text-align:center;padding:18px}
-.tj-scroll{overflow-x:auto;padding:14px 0 6px;background:linear-gradient(to right,#f1f7f4 52px,#fff 52px)}
-.tj-axis{position:relative}
-.tj-hour{height:var(--hour);position:relative;margin-left:52px;border-top:1px solid #ccd8d2;box-sizing:border-box}
-.tj-hour:after{content:"";position:absolute;top:calc(50% - .5px);left:0;right:0;border-top:1px dotted #b8c7c0}
-.tj-hour span{position:absolute;right:100%;width:52px;text-align:center;top:-1px;transform:translateY(-50%);font-size:12px;font-variant-numeric:tabular-nums;color:#456057}
-.tj-track{position:absolute;inset:0 4px 0 54px}
+/* A full-height clock column, independent of the scrolling event lanes. */
+.tj-scroll{overflow-x:auto;background:#fff;--clock-width:68px;--clock-gap:6px}
+.tj-axis{position:relative;min-width:calc(var(--clock-width) + var(--clock-gap) + var(--lane-space) + 4px)}
+.tj-hour{height:var(--hour);position:relative;border-top:1px solid #e0e9eb;box-sizing:border-box}
+.tj-hour:after{content:"";position:absolute;top:calc(50% - .5px);left:var(--clock-width);right:0;border-top:1px dotted #b8c7c0}
+.tj-hour span{display:block;position:sticky;left:0;z-index:1;width:var(--clock-width);box-sizing:border-box;height:var(--hour);padding:11px 0 0;text-align:center;border-right:1px solid #cfdddf;border-bottom:1px solid #e0e9eb;font-size:13px;font-weight:400;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}
+.tj-track{position:absolute;inset:0 4px 0 calc(var(--clock-width) + var(--clock-gap))}
+@media(max-width:370px){.tj-scroll{--clock-width:60px;--clock-gap:4px}}
 #schedule-list button.tj-event{position:absolute;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;min-width:0;min-height:0;box-sizing:border-box;overflow:hidden;gap:2px;padding:4px 8px;border:0;border-radius:7px;color:#203b32;background:color-mix(in srgb,var(--tone) 88%,#839e95);box-shadow:inset 0 0 0 1px #2344331a;transform:none;cursor:pointer;white-space:normal}
 #schedule-list .tj-event>*{flex:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:18px;font-size:13px}
 #schedule-list .tj-event b{font-size:14px;line-height:19px}
@@ -2865,7 +2867,7 @@ function renderMinutePlanner(root,parts){
    captions+='<div class="tj-caption" style="top:'+((t-first*60)*unit)+'px">'+card(p,true)+'</div>';
   }
   return '<section class="tj-day"><header><strong>DAY '+day+'</strong><span>'+esc(stamp)+'</span><small>'+items.length+'건</small></header>'+
-    (events.length?'<div class="tj-scroll"><div class="tj-axis" style="--hour:'+unit*60+'px;min-width:'+(54+(lanes>1?lanes*110:0))+'px">'+lines+'<div class="tj-track">'+events.map(p=>card(p)).join('')+captions+'</div></div></div>':items.length?'':'<p>등록된 일정이 없습니다.</p>')+
+    (events.length?'<div class="tj-scroll"><div class="tj-axis" style="--hour:'+unit*60+'px;--lane-space:'+(lanes>2?lanes*112:0)+'px">'+lines+'<div class="tj-track">'+events.map(p=>card(p)).join('')+captions+'</div></div></div>':items.length?'':'<p>등록된 일정이 없습니다.</p>')+
     (extras.length?'<footer>'+extras.map(p=>card(p,true)).join('')+'</footer>':'')+'</section>';
  }).join('');
  if(noteFit89)for(const note of root.querySelectorAll('.tj-stack .tj-note'))noteFit89.observe(note.previousElementSibling);
@@ -6334,7 +6336,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c089', appRoot);
+    const workerUrl = new URL('sw.js?v=c090', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
