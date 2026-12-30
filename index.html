@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_060">
+<meta name="journal-shell" content="261227c_061">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행일기">
 <meta name="description" content="여행을 함께 준비하고 기록하는 OUR LITTLE TRAVEL JOURNAL">
-<link rel="manifest" href="./manifest.json?v=261227c060">
+<link rel="manifest" href="./manifest.json?v=261227c061">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=038">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=038">
 <!-- Kakao Small Sans: served from Kakao official kakao/kakao-font repository; OFL-1.1. -->
@@ -603,19 +603,19 @@ body .app-shell article .post-controls .post-author{font-size:12px;color:var(--m
 #gallery-list{--cols:2;gap:10px}
 #page-links .hub-panel[hidden], #page-tools .tool-panel:not(.active){display:none}
 :is(#page-links,#page-tools,#tool-schedule) article{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
-:is(#board-list,#link-list,#reviews-list,#page-tools .tool-list)>article{
+:is(#board-list,#link-list,#reviews-list,:is(#page-tools,#tool-tasks) .tool-list)>article{
  display:flex;flex-direction:column;min-width:0
 }
-:is(#page-tools .tool-list,#link-list,#reviews-list)>article{height:100%}
-:is(#link-list,#reviews-list,#page-tools .tool-list)>article>:is(.link-bottom,.tool-actions){margin-top:auto}
-#page-tools .tool-list>article{gap:8px}
-#page-tools .tool-list .tool-card-head{min-width:0;flex-wrap:wrap;gap:6px 10px}
-#page-tools .tool-list .tool-card-head>:first-child{min-width:0;flex:1 1 124px}
-#page-tools .tool-list .tool-card-body{margin:0 0 6px}
-#page-tools .tool-list .tool-card-head strong{white-space:normal!important;max-width:100%}
-#page-tools .tool-list .tool-badge{max-width:100%;white-space:normal}
-#page-tools .tool-list .tool-card-meta{line-height:1.65}
-#page-tools .tool-list .tool-actions>a{margin-right:auto}
+:is(:is(#page-tools,#tool-tasks) .tool-list,#link-list,#reviews-list)>article{height:100%}
+:is(#link-list,#reviews-list,:is(#page-tools,#tool-tasks) .tool-list)>article>:is(.link-bottom,.tool-actions){margin-top:auto}
+:is(#page-tools,#tool-tasks) .tool-list>article{gap:8px}
+:is(#page-tools,#tool-tasks) .tool-list .tool-card-head{min-width:0;flex-wrap:wrap;gap:6px 10px}
+:is(#page-tools,#tool-tasks) .tool-list .tool-card-head>:first-child{min-width:0;flex:1 1 124px}
+:is(#page-tools,#tool-tasks) .tool-list .tool-card-body{margin:0 0 6px}
+:is(#page-tools,#tool-tasks) .tool-list .tool-card-head strong{white-space:normal!important;max-width:100%}
+:is(#page-tools,#tool-tasks) .tool-list .tool-badge{max-width:100%;white-space:normal}
+:is(#page-tools,#tool-tasks) .tool-list .tool-card-meta{line-height:1.65}
+:is(#page-tools,#tool-tasks) .tool-list .tool-actions>a{margin-right:auto}
 #board-list .post-attachment-thumb{max-width:100%}
 #board-list .post-attachment-file{white-space:normal;overflow-wrap:anywhere}
 #board-list .post-author{min-width:0;overflow-wrap:anywhere}
@@ -992,6 +992,41 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 .cash-inputs .field,.cash-inputs label,.cash-inputs select,.cash-inputs input{min-width:0;max-width:100%}
 @media(max-width:405px){#modal-fields .cash-inputs{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:360px){#expenses-summary{grid-template-columns:1fr}}
+.wander{padding:clamp(12px,3vw,22px);background:var(--card);border:1px solid var(--line);border-radius:18px;font-size:14px;line-height:1.55;margin:0 auto 15px;overflow-wrap:anywhere;max-width:760px;color:var(--ink)}
+.wander [hidden],.wander[hidden],#add-task[hidden],.wander :is(#wayMatches,#wayLinks,#waySummary,#wayMsg,#sayStatus):empty{display:none!important}
+.wander :is(section,#sayPanel,#talkBook,details){margin-top:14px}
+.wander :is(select,textarea,input){font:inherit;font-size:16px;padding:10px 9px;width:100%;min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.wander textarea{margin-top:12px;resize:vertical}
+.wander .pair61{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px}
+.wander .line61{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.wander .line61 :is(input,select){flex:1;width:0;min-width:90px}
+.wander button,.wander a{display:inline-flex;align-items:center;justify-content:center;background:transparent;font:inherit;font-size:13px;line-height:1.35;border-radius:12px;color:var(--green);border:1px solid var(--line);padding:9px 11px;min-height:39px;text-decoration:none}
+.wander button:hover,.wander button:is([aria-expanded=true],[aria-pressed=true]){color:var(--green);background:var(--mint);border-color:var(--green)}
+.wander button.hot61{background:var(--green);color:white;font-weight:700}
+.wander small{display:block;font-size:12px;color:var(--muted);margin:9px 0;line-height:1.55}
+.wander small a{min-height:0;border:0;padding:0;text-decoration:underline}
+#sayOut,#waySummary{background:var(--mint);color:var(--green);border-radius:15px;padding:15px;white-space:pre-wrap}
+#sayOut{font:600 clamp(22px,4vw,32px)/1.5 system-ui,sans-serif}
+#sayOut.across61{transform:rotate(180deg)}
+#sayWeb{margin-top:10px}
+#sayRun,#wayModes button,.map61>.line61 button{flex:1}
+#wayModes button{padding:8px 3px;white-space:nowrap}
+#waySummary strong,#fxOut{display:block;font-size:18px;color:var(--green)}
+#wayMsg,#sayStatus{color:var(--green);margin:10px 0}
+#wayCalc summary{cursor:pointer;color:var(--green)}
+.wander.map61{margin:0;padding:0 12px 5px;max-width:none;border:0}
+#atlas-canvas.storybook{background:#f5e7c7}
+#atlas-canvas.storybook .leaflet-tile-pane{filter:contrast(.78) brightness(1.12) sepia(.22) saturate(1.65)}
+#atlas-canvas.storybook:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:420;box-shadow:inset 0 0 32px #bc81396b,inset 0 0 0 4px #ffe6a882}
+.trailArt svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 1px #69432c55)}
+#tool-tasks .tool-list{display:grid;gap:12px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));align-items:start}
+.home-weekly-event small{white-space:normal;overflow-wrap:anywhere}
+.trailLegend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;margin:10px 0;color:var(--muted)}
+.trailLegend span:before{content:"";display:inline-block;border-top:3px solid #db8957;width:23px;margin-right:5px;vertical-align:middle}
+.trailLegend span+span:before{border-top:3px dashed #73669e}
+#atlas-canvas.storybook .leaflet-tile-pane{filter:url(#storybookInk)}
+#atlas-canvas.storybook:before{content:"✦ N";position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff7de;color:#805b39;font:700 12px/1.4 Georgia,serif;letter-spacing:2px;border:2px solid #bb9360;border-radius:18px;padding:4px 12px;z-index:430;pointer-events:none}
+#trailStats{font-size:13px}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </symbol><symbol id="i-log-out" viewBox="0 0 24 24"> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </symbol><symbol id="i-pencil" viewBox="0 0 24 24"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </symbol><symbol id="i-trash-2" viewBox="0 0 24 24"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </symbol><symbol id="i-map" viewBox="0 0 24 24"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </symbol><symbol id="i-download" viewBox="0 0 24 24"> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </symbol><symbol id="i-replace" viewBox="0 0 24 24"> <path d="M14 4a2 2 0 0 1 2-2" /> <path d="M16 10a2 2 0 0 1-2-2" /> <path d="M20 2a2 2 0 0 1 2 2" /> <path d="M22 8a2 2 0 0 1-2 2" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a3 3 0 0 1 3-3h1" /> <rect x="2" y="14" width="8" height="8" rx="2" /> </symbol><symbol id="i-switch-spaces" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.2"/><rect x="13" y="13" width="9" height="9" rx="2.2"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9m-2.25-2.25L20 9l2.25-2.25M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15m2.25 2.25L4 15l-2.25 2.25"/></symbol><symbol id="i-repeat-2" viewBox="0 0 24 24"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </symbol><symbol id="i-settings" viewBox="0 0 24 24"> <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </symbol><symbol id="i-send" viewBox="0 0 24 24"> <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </symbol><symbol id="i-house" viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"> <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </symbol><symbol id="i-images" viewBox="0 0 24 24"> <path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /> </symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /> </symbol><symbol id="i-users-round" viewBox="0 0 24 24"> <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </symbol><symbol id="i-flag" viewBox="0 0 24 24"> <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /> </symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"> <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </symbol><symbol id="i-tickets" viewBox="0 0 24 24"> <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" /> <path d="M6 10V8" /> <path d="M6 14v1" /> <path d="M6 19v2" /> <rect x="2" y="8" width="20" height="13" rx="2" /> </symbol><symbol id="i-list-checks" viewBox="0 0 24 24"> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /> </symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"> <path d="m9 18 6-6-6-6" /> </symbol><symbol id="i-megaphone" viewBox="0 0 24 24"> <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </symbol><symbol id="i-message-circle" viewBox="0 0 24 24"> <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </symbol><symbol id="i-star" viewBox="0 0 24 24"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </symbol><symbol id="i-link-2" viewBox="0 0 24 24"> <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </symbol><symbol id="i-calendar" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </symbol><symbol id="i-users" viewBox="0 0 24 24"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol><symbol id="i-map-pin" viewBox="0 0 24 24"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </symbol><symbol id="i-plus" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="M12 5v14" /> </symbol><symbol id="i-image-plus" viewBox="0 0 24 24"> <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </symbol><symbol id="i-list" viewBox="0 0 24 24"> <path d="M3 12h.01" /> <path d="M3 18h.01" /> <path d="M3 6h.01" /> <path d="M8 12h13" /> <path d="M8 18h13" /> <path d="M8 6h13" /> </symbol><symbol id="i-folder-heart" viewBox="0 0 24 24"> <path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5" /> <path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z" /> </symbol><symbol id="i-square-check" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" /> </symbol><symbol id="i-square-minus" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 12h8" /> </symbol><symbol id="i-square" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> </symbol><symbol id="i-undo-2" viewBox="0 0 24 24"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /> </symbol><symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol><symbol id="i-external-link" viewBox="0 0 24 24"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol><symbol id="i-link" viewBox="0 0 24 24"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </symbol><symbol id="i-palette" viewBox="0 0 24 24"> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </symbol><symbol id="i-compass" viewBox="0 0 24 24"> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /> </symbol><symbol id="i-square-pen" viewBox="0 0 24 24"> <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </symbol><symbol id="i-cloud" viewBox="0 0 24 24"> <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </symbol><symbol id="i-eraser" viewBox="0 0 24 24"> <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" /> <path d="M22 21H7" /> <path d="m5 11 9 9" /> </symbol><symbol id="i-door-open" viewBox="0 0 24 24"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" /> </symbol></svg>
@@ -1034,12 +1069,17 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
       <div class="page-head"><div class="kicker">TRAVEL JOURNAL</div><h1>여행 노트</h1></div>
       <div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="여행 노트 분류">
         <button class="hub-tab active" type="button" role="tab" aria-selected="true" data-hub-view="notice">공지</button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-view="tasks">할 일</button>
         <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-view="links">여행 링크</button>
         <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-view="reviews">장소 리뷰</button>
         <button class="hub-tab" type="button" role="tab" aria-selected="false" data-hub-view="chat">메모</button>
       </div>
-      <div class="toolbar page-actions hub-toolbar"><button class="primary" id="add-link" hidden aria-label="링크 추가" title="링크 추가"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="primary" id="add-post" aria-label="글쓰기" title="글쓰기"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="primary" id="add-review" hidden aria-label="리뷰 남기기" title="리뷰 남기기"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-      <div class="hub-panel" id="notes-board-panel"><div class="board-list" id="board-list"></div></div>
+      <div class="toolbar page-actions hub-toolbar"><button class="primary" id="add-task" hidden aria-label="할 일 추가" title="할 일 추가"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="primary" id="add-link" hidden aria-label="링크 추가" title="링크 추가"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="primary" id="add-post" aria-label="글쓰기" title="글쓰기"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="primary" id="add-review" hidden aria-label="리뷰 남기기" title="리뷰 남기기"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+      <div class="hub-panel" hidden id="tool-tasks">
+        
+        <div class="tool-filter"><button class="active" data-task-filter="all">전체</button><button data-task-filter="pending">미완</button><button data-task-filter="done">완료</button><button data-task-filter="hold">보류</button></div>
+        <div class="tool-list" id="tasks-list"></div>
+      </div><div class="hub-panel" id="notes-board-panel"><div class="board-list" id="board-list"></div></div>
       <div class="hub-panel" id="notes-links-panel" hidden><div class="tool-filter hub-category-filter" id="link-category-filter"></div><div class="link-grid" id="link-list"></div></div>
       <div class="hub-panel" id="notes-reviews-panel" hidden><div class="tool-filter"><button class="active" data-review-filter="all">전체</button><button data-review-filter="restaurant">식당·카페</button><button data-review-filter="sightseeing">구경·관광</button></div><div class="tool-list" id="reviews-list"></div></div>
     </section>
@@ -1053,7 +1093,32 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
         </form>
         <div id="atlas-results" hidden></div>
         <div id="atlas-choices" class="tool-filter" aria-label="여행지와 저장한 장소"></div>
-        <div id="kr-panel" hidden>
+        <div class="wander map61">
+<div class="line61"><button id="wayOpen" aria-expanded="false">↝ 길찾기</button><button id="trailOpen" aria-expanded="false">🐾 발자국 지도</button></div>
+<section id="wayPanel" hidden>
+<div class="line61"><input type="text" id="way0" placeholder="출발지" maxlength="200" aria-label="출발지"><button id="wayGPS">현 위치</button><button data-set-point="0">지도</button></div>
+<div class="line61"><input type="text" id="way1" placeholder="도착지" maxlength="200" aria-label="도착지"><button id="wayFlip" aria-label="출발지와 도착지 바꾸기">⇅</button><button data-set-point="1">지도</button></div>
+<div class="line61" id="wayModes"><button data-mode="transit" aria-pressed="true">대중교통</button><button data-mode="driving" aria-pressed="false">차량</button><button data-mode="walking" aria-pressed="false">도보</button><button data-mode="bicycling" aria-pressed="false">자전거</button></div>
+<div class="line61"><select id="wayZone" aria-label="도착지 시간대"></select><button class="hot61" id="wayRun">경로 찾기</button></div>
+<small>‘지도’를 누른 뒤 지도 위를 탭하거나 위에서 장소를 검색해 선택하세요. 조회 시 지명은 Photon, 도로 경로의 양 끝 좌표는 FOSSGIS에 전송되어 서버에 기록될 수 있습니다.</small>
+<div role="status" id="wayMsg"></div><div class="line61" id="wayMatches"></div>
+<div id="waySummary"></div><div class="line61" id="wayLinks"></div>
+<details id="wayCalc" hidden><summary>현지 요금 직접 계산</summary>
+<div class="pair61"><input id="wayBase" type="number" min="0" placeholder="기본료" aria-label="기본료"><span>+</span><input id="wayKm" type="number" min="0" placeholder="km당 요금" aria-label="km당 요금"></div>
+<div class="line61"><select id="wayMoney" aria-label="요금 통화"></select><strong id="wayCost"></strong></div><small>기본료 + 전체 거리 × km당 요금 · 대기료와 할증 제외</small></details>
+<small>경로 © OpenStreetMap contributors · OSRM / FOSSGIS · <a target="_blank" rel="noreferrer" href="https://www.openstreetmap.org/fixthemap">지도 오류 신고</a></small>
+</section>
+<section id="trailPanel" hidden>
+<div class="line61"><button id="trailRun" class="hot61">기록 시작</button><button id="trailFit">전체 경로</button><button id="trailErase">기록 삭제</button></div>
+<div class="trailLegend"><span>기록된 경로</span><span>GPS 끊김 · 거리 제외</span></div><strong id="trailStats" role="status"></strong>
+<small>이 기기의 이 여행 공간에만 저장됩니다. 지도 탭을 떠나거나 화면이 꺼지면 기록이 멈춥니다. 위치 오차가 큰 지점은 제외합니다.</small>
+</section></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="storybookInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feGaussianBlur stdDeviation=".45"/>
+<feComponentTransfer><feFuncR type="discrete" tableValues=".28 .38 .46 .52 .57 .65 .78 .86 .92 .97 1"/><feFuncG type="discrete" tableValues=".29 .38 .48 .53 .63 .71 .78 .83 .88 .91 .97"/><feFuncB type="discrete" tableValues=".23 .3 .36 .49 .52 .6 .67 .73 .78 .86 .91"/></feComponentTransfer>
+</filter></defs></svg>
+<div id="kr-panel" hidden>
           <div class="kr-row"><strong id="kr-caption" role="status"></strong><button id="kr-close" type="button">지도 복귀</button></div>
           <div id="kr-links" hidden><a id="kr-kakao" target="_blank" rel="noopener noreferrer">카카오맵 ↗</a><a id="kr-naver" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a></div>
           <div id="kr-picker" hidden></div>
@@ -1089,7 +1154,7 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
         <button class="tool-tab" data-tool-tab="shopping">쇼핑 리스트</button>
         <button class="tool-tab" data-tool-tab="reservations">예약 현황</button>
         <button class="tool-tab" data-tool-tab="expenses">가계부</button>
-        <button class="tool-tab" data-tool-tab="tasks">할 일</button>
+        <button class="tool-tab" data-tool-tab="translate">번역기</button>
       </div>
       <div class="tool-panel" id="tool-schedule">
       <div class="toolbar page-actions"><button class="primary" id="add-schedule" aria-label="일정 추가" title="일정 추가"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="outline" id="schedule-view-toggle" type="button" aria-pressed="false">목록으로 보기</button></div>
@@ -1116,15 +1181,23 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
         <div class="toolbar page-actions"><button class="primary" id="add-expense" aria-label="지출 기록" title="지출 기록"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
         <div class="tool-note">개인 지출도 모든 참여자에게 공개됩니다.</div>
         <div class="ledger-summary" id="expenses-summary"></div>
-        <div class="tool-filter"><button class="active" data-expense-filter="all">전체</button><button data-expense-filter="shared">공용</button><button data-expense-filter="personal">개인</button><button data-expense-filter="receipts">영수증</button></div>
+        <div class="tool-filter"><button class="active" data-expense-filter="all">전체</button><button data-expense-filter="shared">공용</button><button data-expense-filter="personal">개인</button><button data-expense-filter="receipts">영수증</button><button id="fx-toggle" aria-expanded="false">실시간 환율</button></div><section class="wander" id="fxPanel" hidden>
+<div class="pair61"><select id="fxFrom" aria-label="기준 통화"></select><button id="fxSwap" aria-label="통화 맞바꾸기">⇄</button><select id="fxTo" aria-label="환산 통화"></select></div>
+<div class="line61"><input type="number" id="fxValue" value="100" min="0" step="any" aria-label="환산할 금액"><button class="hot61" id="fxFetch">새로 조회</button></div>
+<strong id="fxOut" role="status"></strong><small id="fxSource"></small></section>
+
         <button type="button" class="outline" hidden id="add-receipt">＋ 영수증 사진만 추가</button><div class="tool-list" id="expenses-list"></div>
       </div>
-      <div class="tool-panel" id="tool-tasks">
-        <div class="toolbar page-actions"><button class="primary" id="add-task" aria-label="할 일 추가" title="할 일 추가"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-        
-        <div class="tool-filter"><button class="active" data-task-filter="all">전체</button><button data-task-filter="pending">미완</button><button data-task-filter="done">완료</button><button data-task-filter="hold">보류</button></div>
-        <div class="tool-list" id="tasks-list"></div>
-      </div>
+      <div class="tool-panel" id="tool-translate"><section class="wander talk">
+<div class="pair61"><select aria-label="말할 언어" id="sayFrom"></select><button id="saySwap" aria-label="언어 맞바꾸기">⇄</button><select aria-label="들을 언어" id="sayTo"></select></div>
+<textarea id="sayIn" rows="3" placeholder="번역할 문장을 입력해 주세요." aria-label="번역할 문장" maxlength="480"></textarea>
+<div class="line61"><button id="sayMic">🎙 말하기</button><button id="sayRun" class="hot61">번역</button><button id="sayClear">지우기</button></div>
+<small>온라인 번역 시 문장이 MyMemory에 전송됩니다. 음성은 브라우저의 음성 서비스에서 처리될 수 있습니다. 개인정보는 입력하지 마세요.</small>
+<div id="sayStatus" role="status"></div><div id="sayPanel" hidden><div dir="auto" id="sayOut"></div><div class="line61"><button id="sayPlay">▶ 듣기</button><button id="sayFace">마주 보기</button><button id="sayReply">답변 받기 ⇄</button></div></div>
+<a id="sayWeb" target="_blank" rel="noreferrer">Google 번역으로 열기 ↗</a>
+<div id="talkBook"><strong>바로 쓰는 한일 회화</strong><div class="line61" id="sayBook"></div></div>
+</section></div>
+
     </section>
 
     <section class="page" id="page-more">
@@ -1424,7 +1497,7 @@ function restoreSnapshotToScreen(record,code){
   ['schedule','links','posts','media','reviews','packing','shopping','reservations','expenses','tasks','hearts','mates'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
   state.schedule=state.schedule.map(normalizeScheduleRecord);
   const page=record.view?.page||currentPage;currentPage=['home','map','tools','links','album','more'].includes(page)?page:'home';
-  if(record.view){hubView=record.view.hubView||hubView;toolTab=record.view.toolTab||toolTab;if(toolTab==='packing')toolTab='shopping';linkCategoryFilter=record.view.linkCategoryFilter||linkCategoryFilter;shoppingFilter=record.view.shoppingFilter||shoppingFilter;}
+  if(record.view){hubView=record.view.hubView||hubView;toolTab=record.view.toolTab||toolTab;if(toolTab==='packing')toolTab='shopping';if(toolTab==='tasks'){toolTab='mates';hubView='tasks';}linkCategoryFilter=record.view.linkCategoryFilter||linkCategoryFilter;shoppingFilter=record.view.shoppingFilter||shoppingFilter;}
   if(page==='schedule'){currentPage='tools';toolTab='schedule'}
   albumFilter=['photo','video'].includes(record.view?.albumFilter)?record.view.albumFilter:'all';
   if(linkCategoryFilter!=='all')linkCategoryFilter=linkCategory(linkCategoryFilter);
@@ -1443,7 +1516,7 @@ function applyWriteResult(method,args,result){
     const arr=[...(state.media||[])],index=arr.findIndex(x=>String(x.id)===String(result.id));
     if(index>=0){arr[index]={...arr[index],...result};state.media=arr;changed=true;}
   }else if(saveMap[method]&&result?.id){
-    const key=saveMap[method],item=result,arr=[...(state[key]||[])],index=arr.findIndex(x=>String(x.id)===String(item.id));
+    const key=saveMap[method],item=method==='saveSchedule'?normalizeScheduleRecord(result):result,arr=[...(state[key]||[])],index=arr.findIndex(x=>String(x.id)===String(item.id));
     if(index>=0)arr[index]={...arr[index],...item};else arr.unshift(item);state[key]=arr;changed=true;
     if(method==='completeMediaReplacement'){
       galleryDataCache.delete(String(item.id));galleryThumbCache.delete(previewKey(item));
@@ -1490,7 +1563,8 @@ function normalizeScheduleTime(value){
   if(!Number.isNaN(d.getTime()))return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   return raw;
 }
-function normalizeScheduleRecord(item){return {...item,date:normalizeScheduleDate(item?.date),time:normalizeScheduleTime(item?.time)};}
+function tripRange(x){return (x.time||'시간 미정')+(x.endTime?' – '+(x.endTime<x.time?'다음 날 ':'')+x.endTime:'')}
+function normalizeScheduleRecord(item){return {...item,date:normalizeScheduleDate(item?.date),time:normalizeScheduleTime(String(item?.time||'').split('~')[0]),endTime:normalizeScheduleTime(String(item?.time||'').split('~')[1]??item?.endTime)};}
 function fmtDate(v){if(!v)return '';const p=String(v).split('-');return p.length===3?`${p[1]}.${p[2]}`:v;}
 function dateRange(){const a=state.settings.startDate,b=state.settings.endDate;if(!a&&!b)return '여행 날짜 미정';if(a&&b)return `${fmtDate(a)} — ${fmtDate(b)}`;return fmtDate(a||b);}
 function tripDays(){const a=state.settings.startDate,b=state.settings.endDate;if(!a||!b)return 3;const n=Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)+1;return Math.max(1,n||3);}
@@ -1859,7 +1933,7 @@ function endSpace(){
  for(const id of ['#board-list','#shopping-list','#expenses-list']){
   const root=$(id);root._source=null;root.replaceChildren();
  }
- closeMediaLightbox();resetTravelMap();postThumbObserver?.disconnect();postThumbCache.clear();postThumbPending.clear();
+ closeMediaLightbox();clearTalk();resetTravelMap();postThumbObserver?.disconnect();postThumbCache.clear();postThumbPending.clear();
  galleryDataCache.clear();originals.clear();originalJobs.clear();betterQueue.clear();upgradedPosts.clear();autoBudget=32*1024*1024;galleryThumbCache.clear();
  for(const url of galleryLocalPreviewCache.values())if(String(url).startsWith('blob:'))URL.revokeObjectURL(url);
  galleryLocalPendingItems.clear();galleryLocalPreviewCache.clear();
@@ -1955,7 +2029,7 @@ function renderHomeSchedulePreview(){
     const isUnscheduled=time==='미정';
     const cells=days.map(day=>{
       const items=timedEvents.filter(x=>(Number(x.day)||1)===day&&(isUnscheduled?!x._homeTime:x._homeTime===time));
-      const cards=items.map(x=>`<div class="home-weekly-event" style="--event-pastel:${schedulePastel(x)}" title="${esc(x.title||'제목 없는 일정')}"><b>${esc(x.title||'제목 없는 일정')}</b>${x.tag?`<small>${esc(x.tag)}</small>`:''}</div>`).join('');
+      const cards=items.map(x=>`<div class="home-weekly-event" style="--event-pastel:${schedulePastel(x)}" title="${esc(x.title||'제목 없는 일정')}"><b>${esc(x.title||'제목 없는 일정')}</b>${x.endTime?'<small>'+esc(tripRange(x))+'</small>':''}${x.tag?`<small>${esc(x.tag)}</small>`:''}</div>`).join('');
       return `<div class="home-weekly-cell${!isUnscheduled&&items.length>1?' simultaneous':''}">${cards||'<span class="home-weekly-empty-slot" aria-hidden="true"></span>'}</div>`;
     }).join('');
     return `<div class="home-weekly-time">${esc(time)}</div>${cells}`;
@@ -2037,7 +2111,7 @@ const scheduleColorNames=['연두','하늘','분홍','라벤더','크림','민�
 function scheduleColorKey(id){return 'oltc_schedule_color:'+gallerySpace()+':'+String(id);}
 function chosenScheduleColor(id){try{return localStorage.getItem(scheduleColorKey(id))||'';}catch{return '';}}
 function schedulePastel(x){const chosen=x.scheduleColor??chosenScheduleColor(x.id);if(schedulePastels.includes(chosen))return chosen;const ordered=[...state.schedule].sort(sortEvents);const index=ordered.findIndex(v=>String(v.id)===String(x.id));return schedulePastels[Math.max(0,index)%schedulePastels.length];}
-function scheduleEventMarkup(x,planner=false){return `<article class="${planner?'planner-event':'schedule-card'}" ${planner?`style="--event-pastel:${schedulePastel(x)}"`:''} data-reading-id="${esc(x.id)}">${planner?'':`<div class="day-badge"><b>DAY ${esc(x.day||1)}</b><span>${esc(fmtDate(x.date||dayStamp(Number(x.day)||1))||'TRIP')}</span></div>`}<div>${planner?`<div class="planner-event-time">${esc(x.time||'시간 미정')}${x.tag?' · '+esc(x.tag):''}</div>`:`<div class="event-time">${esc(x.time||'시간 미정')}${x.tag?' · '+esc(x.tag):''}</div>`}<div class="${planner?'planner-event-title':'event-title'}">${esc(x.title||'제목 없는 일정')}</div>${x.detail?`<div class="${planner?'planner-event-detail':'event-detail'}">${esc(x.detail)}</div>`:''}<div class="${planner?'planner-event-actions':'event-actions'}"><button class="outline small" data-edit-schedule="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-schedule="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></article>`;}
+function scheduleEventMarkup(x,planner=false){return `<article class="${planner?'planner-event':'schedule-card'}" ${planner?`style="--event-pastel:${schedulePastel(x)}"`:''} data-reading-id="${esc(x.id)}">${planner?'':`<div class="day-badge"><b>DAY ${esc(x.day||1)}</b><span>${esc(fmtDate(x.date||dayStamp(Number(x.day)||1))||'TRIP')}</span></div>`}<div>${planner?`<div class="planner-event-time">${esc(tripRange(x))}${x.tag?' · '+esc(x.tag):''}</div>`:`<div class="event-time">${esc(tripRange(x))}${x.tag?' · '+esc(x.tag):''}</div>`}<div class="${planner?'planner-event-title':'event-title'}">${esc(x.title||'제목 없는 일정')}</div>${x.detail?`<div class="${planner?'planner-event-detail':'event-detail'}">${esc(x.detail)}</div>`:''}<div class="${planner?'planner-event-actions':'event-actions'}"><button class="outline small" data-edit-schedule="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-schedule="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></div></article>`;}
 function scheduleRows(events,planner){
  const groups=new Map();
  for(const item of events){
@@ -2082,7 +2156,7 @@ function linkCategory(c){return ['맛집','식당·카페','식당 / 카페'].in
 const icons={숙소:'🏨','식당/카페':'🍜',교통:'🚆',관광:'⛩️',쇼핑:'🛍️',기타:'🔗'};
 let hubView='notice', linkCategoryFilter='all';
 function switchHub(view){
-  hubView=['links','notice','chat','reviews'].includes(view)?view:'notice';
+  hubView=['links','notice','chat','reviews','tasks'].includes(view)?view:'notice';
   document.querySelectorAll('#hub-tabs [data-hub-view]').forEach(b=>{const active=b.dataset.hubView===hubView;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false');});
   // Each section is mutually exclusive. Link-category filters only exist inside the Links section.
   $('#notes-board-panel').hidden=!['notice','chat'].includes(hubView);
@@ -2091,7 +2165,9 @@ function switchHub(view){
   $('#add-link').hidden=hubView!=='links';
   $('#add-post').hidden=!['notice','chat'].includes(hubView);
   $('#add-review').hidden=hubView!=='reviews';
-  if(hubView==='links')renderLinks();
+  $('#tool-tasks').hidden=$('#add-task').hidden=hubView!=='tasks';
+  if(hubView==='tasks')renderTasks();
+  else if(hubView==='links')renderLinks();
   else if(hubView==='reviews')renderReviews();
   else renderBoard();
 }
@@ -2736,13 +2812,13 @@ async function viewAlbum(item,button,direction=0){
  }catch(e){failView(ticket,e)}
 }
 
-function toolTabSwitch(tab){if(!['mates','schedule','shopping','packing','reservations','expenses','tasks'].includes(tab))tab='mates';if(tab==='packing')tab='shopping';toolTab=tab;document.querySelectorAll('[data-tool-tab]').forEach(b=>b.classList.toggle('active',b.dataset.toolTab===tab));document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id==='tool-'+tab));renderToolPanel(tab);
+function toolTabSwitch(tab){if(!['mates','schedule','shopping','packing','reservations','expenses','translate'].includes(tab))tab='mates';if(tab==='packing')tab='shopping';toolTab=tab;document.querySelectorAll('[data-tool-tab]').forEach(b=>b.classList.toggle('active',b.dataset.toolTab===tab));document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id==='tool-'+tab));renderToolPanel(tab);
  const active=document.querySelector('#page-tools .tool-tab.active'),bar=active?.parentElement;
  if(bar&&bar.clientWidth){const pos=active.getBoundingClientRect(),outer=bar.getBoundingClientRect();
  if(pos.left<outer.left||pos.right>outer.right)bar.scrollLeft+=pos.left-outer.left-(bar.clientWidth-pos.width)/2;}
 }
 function renderTools(){toolTabSwitch(toolTab);}
-function renderToolPanel(tab){if(tab!=='shopping')warmShopping();if(tab==='schedule')renderSchedule();if(tab==='mates')renderMates();if(tab==='shopping')renderShopping();if(tab==='reservations')renderReservations();if(tab==='expenses')renderExpenses();if(tab==='tasks')renderTasks();}
+function renderToolPanel(tab){if(tab!=='shopping')warmShopping();if(tab==='schedule')renderSchedule();if(tab==='mates')renderMates();if(tab==='shopping')renderShopping();if(tab==='reservations')renderReservations();if(tab==='expenses')renderExpenses();}
 function renderReviews(){
   const box=$('#reviews-list'),scope=gallerySpace();
   const arr=newestFirst(state.reviews).filter(x=>reviewFilter==='all'||x.category===reviewFilter);
@@ -3508,7 +3584,7 @@ function tabPositionKey(){
   let section='',filter='';
   if(currentPage==='links'){
     section=hubView;
-    filter=hubView==='links'?linkCategoryFilter:hubView==='reviews'?reviewFilter:'';
+    filter=hubView==='tasks'?taskFilter:hubView==='links'?linkCategoryFilter:hubView==='reviews'?reviewFilter:'';
   }else if(currentPage==='tools'){
     section=toolTab;
     filter=({schedule:scheduleDisplay+'-'+scheduleDay,shopping:shoppingFilter,expenses:expenseFilter,tasks:taskFilter})[section]||'';
@@ -3582,7 +3658,7 @@ function showPage(name,fromNote=false){
   if(name==='schedule'){name='tools';toolTab='schedule';}
   if(name==='board'||name==='chat'){hubView='chat';name='links';}
   const allowed=new Set(['home','map','tools','links','album','more','admin']);if(!allowed.has(name))name='home';
-  if(name!=='map'&&atlas?.gps)gpsStop(atlas,'',true);
+  if(name!=='map'&&trailWatch!==null)stopTrail();if(name!=='map'&&atlas?.gps)gpsStop(atlas,'',true);
   currentPage=name;try{sessionStorage.setItem('oltc_last_page_v2',name);}catch(e){}
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
   const navName=name==='admin'?'more':name;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===navName));
@@ -3899,6 +3975,7 @@ $('#modal-close').onclick=closeModal;$('#modal-cancel').onclick=closeModal;$('#m
  e.preventDefault();
  if(!modalSave||quickSave||$('#modal-submit').disabled)return;
  const obj=Object.fromEntries(new FormData(e.currentTarget).entries());
+ if(obj.endTime&&(!obj.time||obj.endTime===obj.time))return toast(obj.time?'시작과 종료 시간을 다르게 입력해 주세요.':'시작 시간을 먼저 입력해 주세요.');
  const btn=$('#modal-submit'),original=btn.textContent,send=modalSave,turn=epoch;
  btn.dataset.originalText=original;btn.disabled=true;btn.classList.add('busy');btn.textContent='저장 중…';
  let pending;
@@ -3935,11 +4012,11 @@ $('#modal-close').onclick=closeModal;$('#modal-cancel').onclick=closeModal;$('#m
  }
 });
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function scheduleFields(){return [{name:'day',label:'여행 일차',type:'dayNumber',value:'1',required:true},{name:'date',label:'날짜 (선택)',type:'date'},{name:'time',label:'시간',type:'time'},{name:'title',label:'일정 이름',placeholder:'예: 공항에서 숙소로 이동',required:true},{name:'tag',label:'종류 (선택)',placeholder:'예: 이동 / 식사 / 관광'},{name:'detail',label:'메모',type:'textarea',placeholder:'주소, 예약 정보, 준비물 등'}];}
+function scheduleFields(){return [{name:'day',label:'여행 일차',type:'dayNumber',value:'1',required:true},{name:'date',label:'날짜 (선택)',type:'date'},{name:'time',label:'시작 시간',type:'time'},{name:'endTime',label:'종료 시간 (선택 · 더 이르면 다음 날)',type:'time'},{name:'title',label:'일정 이름',placeholder:'예: 공항에서 숙소로 이동',required:true},{name:'tag',label:'종류 (선택)',placeholder:'예: 이동 / 식사 / 관광'},{name:'detail',label:'메모',type:'textarea',placeholder:'주소, 예약 정보, 준비물 등'}];}
 function linkFields(){return [{name:'title',label:'링크 이름',placeholder:'예: 숙소 공식 홈페이지',required:true},{name:'category',label:'분류',type:'select',value:'숙소',options:categories.map(x=>({value:x,label:x}))},{name:'url',label:'웹사이트 주소',type:'url',placeholder:'https://...',required:true,help:''},{name:'mapQuery',label:'장소 주소 또는 좌표',placeholder:'국가, 도시, 구/동, 도로명, 건물번호를 입력하거나 지도에서 복사해 붙여넣기',help:'지도에서 찾을 주소 또는 위도, 경도 (예: 35.423438, 133.336722)'},{name:'note',label:'간단한 메모',type:'textarea',placeholder:'주소, 영업시간, 추천 메뉴 등'}];}
 function postFields(){return [{name:'type',label:'게시글 종류',type:'select',value:'chat',options:[{value:'notice',label:'공지사항'},{value:'chat',label:'메모'}]},{name:'title',label:'제목',placeholder:'제목 입력',required:true},{name:'author',label:'작성자',placeholder:'이름 또는 별명'},{name:'body',label:'내용',type:'textarea',placeholder:'내용 입력',required:true},{name:'linksText',label:'참고 링크 (선택)',type:'textarea',placeholder:'한 줄에 하나씩 입력 (이름 | https://주소)',help:'한 줄에 링크 하나씩 입력'}];}
 function getById(list,idv){return list.find(x=>x.id===idv);}
-function addOrEditSchedule(item){if(savingNow())return;const initial=item||{day:String(scheduleDay||1)},turn=epoch;openModal(item?'일정 수정':'새 일정 추가',scheduleFields(),initial,async v=>{if(!validDay(Number(v.day)))throw Error('여행 일차를 1 이상의 정수로 입력해 주세요.');const {scheduleColor,...fields}=v;const rec={...fields,id:item?.id||id(),day:Number(v.day),createdAt:item?.createdAt||new Date().toISOString()};await api('saveSchedule',accessCode,rec);if(turn!==epoch)return;try{if(schedulePastels.includes(scheduleColor))localStorage.setItem(scheduleColorKey(rec.id),scheduleColor);else localStorage.removeItem(scheduleColorKey(rec.id));}catch{toast('이 기기에 색상을 저장하지 못했습니다.');}renderPage(currentPage);await afterSave();});
+function addOrEditSchedule(item){if(savingNow())return;const initial=item||{day:String(scheduleDay||1)},turn=epoch;openModal(item?'일정 수정':'새 일정 추가',scheduleFields(),initial,async v=>{if(!validDay(Number(v.day)))throw Error('여행 일차를 1 이상의 정수로 입력해 주세요.');const {scheduleColor,...fields}=v;const rec={...fields,id:item?.id||id(),day:Number(v.day),createdAt:item?.createdAt||new Date().toISOString()};const {endTime,...wire}=rec;if(endTime)wire.time+='~'+endTime;await api('saveSchedule',accessCode,wire);if(turn!==epoch)return;try{if(schedulePastels.includes(scheduleColor))localStorage.setItem(scheduleColorKey(rec.id),scheduleColor);else localStorage.removeItem(scheduleColorKey(rec.id));}catch{toast('이 기기에 색상을 저장하지 못했습니다.');}renderPage(currentPage);await afterSave();});
 const dayField=$('#modal-fields [name=day]'),dateField=$('#modal-fields [name=date]');
 let lastDay=Number(dayField.value);
 if(!item)dateField.value=dayStamp(lastDay);
@@ -4451,7 +4528,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&atlas?.gps
 window.addEventListener('pagehide',()=>{if(atlas?.gps)gpsStop(atlas,'',true)});
 window.addEventListener('pageshow',()=>{if(currentPage==='map'&&gpsWanted&&atlas?.map)gpsOn(atlas,true)});
 
-function resetTravelMap(){gpsStop(atlas,'',true);hideKrPanel();
+function resetTravelMap(){clearTravelExtras();gpsStop(atlas,'',true);hideKrPanel();
  const a=atlas;atlas=null;
  $('#jp-hint').hidden=true;$('#jp-bar').hidden=true;$('#jp-toggle').onclick=null;
  if(a?.jp)clearTimeout(a.jp.timer);
@@ -4470,7 +4547,7 @@ function atlasFrame(a,point,z){
 }
 function atlasFocus(a,place,z=16){
  if(a!==atlas||!place.point)return;
- a.focus=place;a.zoom=z;
+ if(wayPick>=0&&place!==a.focus)putPoint(wayPick,place.point,place.title); a.focus=place;a.zoom=z;
  $('#map-google').href=googleMapsUrl(place.point.join(','));
  if(a.map){
   a.map.invalidateSize({pan:false});a.map.setView(place.point,z,{animate:false});
@@ -4647,7 +4724,7 @@ async function mountAtlas(a){
  try{
   const L=await loadAtlasLibrary();if(atlas!==a)return;
   a.map=L.map('atlas-canvas',{zoomControl:true,touchZoom:true,dragging:true,scrollWheelZoom:true,minZoom:2,maxZoom:19});
-  a.map.attributionControl.setPrefix(false);
+  a.map.attributionControl.setPrefix(false);attachTravelExtras(a);
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'origin',attribution:'© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
   let success=0,fail=0;
   tiles.on('tileload',()=>success++).on('tileerror',()=>fail++).on('load',()=>{
@@ -4793,7 +4870,7 @@ document.querySelectorAll('[data-review-filter]').forEach(b=>b.addEventListener(
 document.querySelectorAll('[data-shopping-filter]').forEach(b=>b.addEventListener('click',()=>{shoppingFilter=b.dataset.shoppingFilter;document.querySelectorAll('[data-shopping-filter]').forEach(x=>x.classList.toggle('active',x===b));renderShopping();}));
 document.querySelectorAll('[data-expense-filter]').forEach(b=>b.addEventListener('click',()=>{expenseFilter=b.dataset.expenseFilter;document.querySelectorAll('[data-expense-filter]').forEach(x=>x.classList.toggle('active',x===b));renderExpenses();}));
 document.querySelectorAll('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{taskFilter=b.dataset.taskFilter;document.querySelectorAll('[data-task-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTasks();}));
-$('#home-tools').addEventListener('click',e=>{const button=e.target.closest('[data-open-tools]');if(button){toolTab=button.dataset.openTools||'shopping';showPage('tools');}});
+$('#home-tools').addEventListener('click',e=>{const button=e.target.closest('[data-open-tools]');if(button){if(button.dataset.openTools==='tasks'){hubView='tasks';showPage('links');return}toolTab=button.dataset.openTools||'shopping';showPage('tools');}});
 document.querySelectorAll('[data-panel-go]').forEach(panel=>{const go=()=>showPage(panel.dataset.panelGo);panel.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea'))return;go();});panel.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===panel){e.preventDefault();go();}});});
 function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]||'');r.onerror=()=>reject(r.error||new Error('파일을 읽지 못했습니다.'));r.readAsDataURL(blob);});}
 function base64ToBytes(raw){const bin=atob(raw||'');const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
@@ -5126,6 +5203,328 @@ async function init(){
   if(saved){$('#gate-code').value=saved;try{await enterWithCode(saved);localStorage.removeItem('travel_shared_access_code');}catch(e){$('#gate-note').textContent='최근 여행 공간을 열 수 없습니다. 초대 코드로 다시 입장해 주세요.';}}
 }
 
+async function journeyJSON(url){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12500);
+ try{const r=await fetch(url,{signal:ctl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'origin'});if(!r.ok)throw Error();return await r.json()}finally{clearTimeout(timer)}
+}
+function options61(id,rows,chosen){
+ const el=$('#'+id);el.replaceChildren(...rows.map(([key,label])=>new Option(label,key)));el.value=chosen;return el
+}
+const rateOptions=currencyList.map(x=>[x.code,x.code+' '+x.name]);
+const fxA=options61('fxFrom',rateOptions,'JPY'),fxB=options61('fxTo',rateOptions,'KRW');
+let fxTicket=0,fxRate=null;
+function flip61(a,b){const t=a.value;a.value=b.value;b.value=t}
+function drawFx(){
+ if(!fxRate)return;
+ const n=$('#fxValue').valueAsNumber,fmt=new Intl.NumberFormat('ko-KR',{style:'currency',currency:fxB.value,maximumFractionDigits:4});
+ $('#fxOut').textContent=Number.isFinite(n*fxRate)&&n>=0? n.toLocaleString('ko-KR',{maximumFractionDigits:8})+' '+fxA.value+' ≈ '+fmt.format(n*fxRate):'금액을 확인해 주세요.'
+}
+async function readFx(){
+ const k=++fxTicket,a=fxA.value,b=fxB.value;
+ fxRate=null;$('#fxOut').textContent='환율 조회 중…';$('#fxSource').textContent='';
+ let rate=1,source='동일 통화';
+ if(a!==b)try{
+  const {data}=await journeyJSON('https://api.coinbase.com/v2/exchange-rates?currency=USD');
+  rate=Number(data.rates[b])/Number(data.rates[a]);if(!(rate>0&&isFinite(rate)))throw Error();
+  source='Coinbase · '+new Date().toLocaleString('ko-KR')+' 조회 · USD 교차 환율'
+ }catch{
+  if(k!==fxTicket)return;
+  try{
+   const v=await journeyJSON('https://api.frankfurter.dev/v2/rate/'+a+'/'+b);
+   rate=Number(v.rate);if(!(rate>0&&isFinite(rate)))throw Error();
+   source='Frankfurter · '+v.date+' 일별 기준 환율'
+  }catch{if(k===fxTicket)$('#fxOut').textContent='환율을 조회할 수 없습니다. 통화와 연결 상태를 확인해 주세요.';return}
+ }
+ if(k!==fxTicket)return;
+ fxRate=rate;$('#fxSource').textContent=source+' · 참고용이며 결제 환율과 다를 수 있습니다.';drawFx()
+}
+$('#fx-toggle').onclick=function(){const p=$('#fxPanel');p.hidden=!p.hidden;this.classList.toggle('active',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)readFx()};
+$('#fxValue').oninput=drawFx;fxA.onchange=fxB.onchange=$('#fxFetch').onclick=readFx;
+$('#fxSwap').onclick=()=>{flip61(fxA,fxB);readFx()};
+const tongues61=[['ko','한국어','ko-KR'],['ja','일본어','ja-JP'],['en','영어','en-US'],['zh-CN','중국어','zh-CN'],['zh-TW','중국어(번체)','zh-TW'],['vi','베트남어','vi-VN'],['th','태국어','th-TH'],['fr','프랑스어','fr-FR'],['de','독일어','de-DE'],['es','스페인어','es-ES'],['it','이탈리아어','it-IT'],['id','인도네시아어','id-ID']];
+const talkA=options61('sayFrom',tongues61,'ko'),talkB=options61('sayTo',tongues61,'ja'),talkText=$('#sayIn'),talkResult=$('#sayOut'),talkHint=$('#sayStatus');
+const book61=[
+ ['이 버스는 요나고역에 가나요?','このバスは米子駅に行きますか？'],['어디에서 내리면 되나요?','どこで降りればいいですか？'],['카드로 결제할 수 있나요?','カードで支払えますか？'],['얼마인가요?','いくらですか？'],['이 메뉴에는 어떤 재료가 들어가나요?','この料理には何が入っていますか？'],['예약했어요.','予約しています。'],['천천히 말씀해 주세요.','ゆっくり話してください。'],['여기에 답을 입력해 주세요.','ここにお返事を入力してください。'],['화장실은 어디인가요?','トイレはどこですか？'],['감사합니다.','ありがとうございます。']];
+let talkVersion=0,recognizer61;
+function clearTalk(preserve=false){
+ talkVersion++;if(recognizer61){recognizer61.abort();recognizer61=null}
+ if(talkResult.textContent)window.speechSynthesis?.cancel();talkHint.textContent=talkResult.textContent='';$('#sayPanel').hidden=true;talkResult.classList.remove('across61');
+ if(!preserve)talkText.value='';
+ const a=talkA.value,b=talkB.value,i=a==='ko'?0:1;
+ $('#sayWeb').href='https://translate.google.com/?sl='+a+'&tl='+b+'&op=translate';
+ $('#talkBook').hidden=!['koja','jako'].includes(a+b);
+ $('#sayBook').replaceChildren(...book61.map(pair=>{const el=document.createElement('button');el.textContent=pair[i];el.onclick=()=>{clearTalk();talkText.value=pair[i];reveal61(pair[1-i])};return el}))
+}
+function reveal61(value){talkHint.textContent='';talkResult.textContent=value;talkResult.lang=talkB.value;$('#sayPanel').hidden=false}
+async function translate61(){
+ clearTalk(true);const q=talkText.value.trim(),a=talkA.value,b=talkB.value,k=talkVersion;
+ if(!q)return talkText.focus();
+ if(a===b)return reveal61(q);
+ if(!$('#talkBook').hidden){const i=a==='ko'?0:1,p=book61.find(pair=>pair[i]===q);if(p)return reveal61(p[1-i])}
+ if(new Blob([q]).size>500){talkHint.textContent='한 번에 약 160자 이내로 나누어 주세요.';return}
+ talkHint.textContent='번역 중…';
+ try{
+  const d=await journeyJSON('https://api.mymemory.translated.net/get?'+new URLSearchParams({q,langpair:a+'|'+b,mt:'1'}));
+  if(k!==talkVersion)return;
+  if(Number(d.responseStatus)!==200||!d.responseData?.translatedText||d.quotaFinished)throw Error();
+  reveal61(d.responseData.translatedText.replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&'))
+ }catch{if(k===talkVersion)talkHint.textContent='온라인 번역에 실패했습니다. 아래 Google 번역을 이용해 주세요.'}
+}
+$('#sayWeb').onclick=function(){this.href='https://translate.google.com/?'+new URLSearchParams({sl:talkA.value,tl:talkB.value,text:talkText.value,op:'translate'})};
+talkText.oninput=talkA.onchange=talkB.onchange=()=>clearTalk(true);
+$('#sayRun').onclick=translate61;$('#sayClear').onclick=()=>clearTalk();
+$('#saySwap').onclick=()=>{flip61(talkA,talkB);talkText.value=talkResult.textContent||talkText.value;clearTalk(true)};
+$('#sayReply').onclick=()=>{flip61(talkA,talkB);clearTalk();talkText.focus()};
+$('#sayFace').onclick=()=>talkResult.classList.toggle('across61');
+const tongue61=el=>tongues61.find(x=>x[0]===el.value)[2];
+$('#sayPlay').onclick=()=>{
+ if(!window.speechSynthesis){talkHint.textContent='이 브라우저에서는 음성 재생을 지원하지 않습니다.';return}
+ const u=new SpeechSynthesisUtterance(talkResult.textContent),k=talkVersion;u.lang=tongue61(talkB);u.rate=.92;
+ u.onerror=e=>{if(k===talkVersion&&!['canceled','interrupted'].includes(e.error))talkHint.textContent='이 언어의 음성을 재생할 수 없습니다.'};
+ speechSynthesis.cancel();speechSynthesis.speak(u)
+};
+$('#sayMic').onclick=()=>{
+ if(recognizer61){recognizer61.stop();return}
+ clearTalk(true);const R=window.SpeechRecognition||window.webkitSpeechRecognition,k=talkVersion;
+ if(!R){talkHint.textContent='키보드의 음성 입력을 이용해 주세요.';return}
+ try{
+  const r=recognizer61=new R();r.lang=tongue61(talkA);talkHint.textContent='듣는 중… 인식된 문장을 확인한 뒤 번역을 눌러 주세요.';
+  r.onresult=e=>{if(k===talkVersion){talkText.value=e.results[0][0].transcript;talkHint.textContent=''}};
+  r.onerror=()=>{if(k===talkVersion)talkHint.textContent='마이크 권한과 언어 설정을 확인해 주세요.'};
+  r.onend=()=>{if(r===recognizer61){recognizer61=null;if(talkHint.textContent.startsWith('듣는 중'))talkHint.textContent=''}};
+  r.start()
+ }catch{recognizer61=null;talkHint.textContent='마이크를 시작할 수 없습니다.'}
+};
+clearTalk();
+let wayMode='transit',wayId=0,wayPick=-1,wayLast=0,wayDistance=0,wayGeo=0;
+const wayInputs=[$('#way0'),$('#way1')],wayMsg=$('#wayMsg'),wayOverview=$('#waySummary'),wayLinks=$('#wayLinks');
+const zones61=Intl.supportedValuesOf?.('timeZone')||['Asia/Seoul','Asia/Tokyo','Asia/Taipei','Asia/Bangkok','Asia/Shanghai','Europe/Paris','America/New_York'];
+const zone61=options61('wayZone',[['auto','도착지 시간대 · 한일 자동'],...zones61.map(z=>[z,z.replaceAll('_',' ')])],'auto');
+const money61=options61('wayMoney',rateOptions,'JPY');
+function invalidateWay(){
+ wayId++;wayGeo++;wayPick=-1;wayMsg.textContent='';wayOverview.replaceChildren();wayLinks.replaceChildren();$('#wayMatches').replaceChildren();$('#wayCalc').hidden=true;
+ atlas?.wayLayer?.remove();if(atlas)atlas.wayLayer=null
+}
+function putPoint(i,p,label){
+ invalidateWay();const el=wayInputs[i];el.value=label||p.map(n=>n.toFixed(5)).join(', ');el.point=p;
+}
+function wayToggle(which){
+ const panel=$('#'+which+'Panel'),open=panel.hidden;
+ for(const id of ['trail','way']){
+  const show=open&&id===which;$('#'+id+'Panel').hidden=!show;$('#'+id+'Open').setAttribute('aria-expanded',String(show))
+ }
+ if(!$('#trailPanel').hidden){invalidateWay();paintTrail();if(atlas?.map&&trailPoints.length)$('#trailFit').click()}else{stopTrail();atlas?.trailLayer?.remove();wayPick=-1}
+ $('#atlas-canvas').classList.toggle('storybook',!$('#trailPanel').hidden);
+ if($('#wayPanel').hidden)invalidateWay();
+ atlas?.map?.invalidateSize({pan:false})
+}
+$('#wayOpen').onclick=()=>wayToggle('way');$('#trailOpen').onclick=()=>wayToggle('trail');
+wayInputs.forEach(el=>el.oninput=()=>{el.point=null;invalidateWay()});
+document.querySelectorAll('[data-set-point]').forEach(b=>b.onclick=()=>{
+ invalidateWay();wayPick=Number(b.dataset.setPoint);wayMsg.textContent=(wayPick?'도착':'출발')+' 지점을 지도에서 선택해 주세요.';
+ $('#atlas-frame').scrollIntoView({block:'nearest'})
+});
+$('#wayGPS').onclick=()=>{
+ invalidateWay();const k=wayGeo;wayMsg.textContent='현재 위치 확인 중…';
+ const fail=()=>{if(k===wayGeo)wayMsg.textContent='위치를 확인할 수 없습니다. 지도에서 선택해 주세요.'};
+ if(!navigator.geolocation)return fail();
+ navigator.geolocation.getCurrentPosition(({coords:c})=>{if(k===wayGeo)putPoint(0,[c.latitude,c.longitude],'현재 위치 · ±'+Math.round(c.accuracy)+'m')},fail,{enableHighAccuracy:true,timeout:10000})
+};
+$('#wayFlip').onclick=()=>{invalidateWay();flip61(...wayInputs);const [a,b]=wayInputs;[a.point,b.point]=[b.point,a.point]};
+$('#wayModes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;wayMode=b.dataset.mode;invalidateWay();for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))};
+zone61.onchange=invalidateWay;
+function wayAnchor(el,url,label){
+ const a=document.createElement('a');a.href=url;a.textContent=label+' ↗';a.rel='noreferrer';a.target='_blank';el.append(a)
+}
+function wayLine61(s,bold=false){
+ const p=document.createElement(bold?'strong':'div');p.textContent=s;wayOverview.append(p)
+}
+function wayKnown(el){
+ const q=el.value.trim(),m=atlasNames.find(x=>[x.title,...x.aliases].some(s=>s===q));
+ return el.point||atlasCoord(q)||m?.point||jpStop(q)?.slice(1)||(/^요나고\s*(기타로\s*)?공항$/.test(q)?jpStops[2].slice(1):null)
+}
+async function chooseWay(i,k){
+ const el=wayInputs[i],q=el.value.trim(),params=new URLSearchParams({q,limit:5}),c=atlas?.map?.getCenter();
+ if(c){params.set('lat',c.lat);params.set('lon',c.lng)}
+ const d=await journeyJSON('https://photon.komoot.io/api/?'+params);
+ if(k!==wayId)return;
+ wayMsg.textContent=d.features.length?(i?'도착':'출발')+'지를 선택해 주세요.':'검색된 장소가 없습니다. 지도에서 지점을 선택해 주세요.';
+ for(const f of d.features){
+  const p=f.properties,[x,y]=f.geometry.coordinates,b=document.createElement('button');
+  b.textContent=[p.name,p.street,p.housenumber,p.city,p.state,p.country].filter(Boolean).join(' ')||y+', '+x;
+  b.onclick=()=>{putPoint(i,[y,x],b.textContent);runWay()};$('#wayMatches').append(b)
+ }
+}
+function airportPair61(a,b){
+ const near=(p,i)=>Math.hypot((p[0]-jpStops[i][1])*111,(p[1]-jpStops[i][2])*91)<.55;
+ return near(a,0)&&near(b,2)||near(a,2)&&near(b,0)
+}
+function taxi61(m){return 700+Math.max(0,Math.ceil((m-1175)/275))*100}
+function eta61(seconds,p){
+ const [y,x]=p,jk=(y>=33&&y<=38.7&&x>=125&&x<=130)||(y>=31&&y<=45.6&&x>=130&&x<=146)||(y>=24&&y<31&&x>127&&x<131),zone=zone61.value!=='auto'?zone61.value:jk?'Asia/Tokyo':null;
+ const t=new Date(Date.now()+seconds*1000),stamp=new Intl.DateTimeFormat('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:zone||undefined}).format(t);
+ return stamp+' 도착 예상 · '+(!zone?'기기 시간 (시간대 선택 가능)':zone61.value==='auto'?'UTC+9':zone)
+}
+function fare61(){
+ const base=$('#wayBase').valueAsNumber,per=$('#wayKm').valueAsNumber;
+ $('#wayCost').textContent=base>=0&&per>=0?'약 '+new Intl.NumberFormat('ko-KR',{style:'currency',currency:money61.value}).format(base+per*wayDistance):''
+}
+$('#wayBase').oninput=$('#wayKm').oninput=money61.onchange=fare61;
+function wayPins(points,shape){
+ const a=atlas;if(!a?.map||!a.map.getZoom())return;
+ const layer=a.wayLayer=L.layerGroup().addTo(a.map);
+ if(shape)L.polyline(shape,{color:'#3459aa',weight:5,opacity:.88}).addTo(layer);
+ points.forEach((p,i)=>L.circleMarker(p,{radius:8,fillColor:i?'#d56351':'#137a70',color:'#fff',weight:3,fillOpacity:1}).bindTooltip(i?'도착':'출발',{permanent:true,direction:'top'}).addTo(layer));
+ a.map.fitBounds(shape||points,{padding:[40,50],maxZoom:16})
+}
+async function runWay(){
+ invalidateWay();const k=wayId;
+ if(wayInputs.some(el=>!el.value.trim())){wayMsg.textContent='출발지와 도착지를 입력해 주세요.';return}
+ const pts=wayInputs.map(wayKnown),[a,b]=pts,[from,to]=wayInputs.map((el,i)=>pts[i]?.join(',')||el.value.trim());
+ wayAnchor(wayLinks,'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:from,destination:to,travelmode:wayMode}),wayMode==='transit'?'Google 지도 · 시간표와 운임':'Google 지도 안내');
+ try{
+  if(!a||!b){wayMsg.textContent='장소 검색 중…';await chooseWay(a?1:0,k);return}
+  if(from===to){wayMsg.textContent='서로 다른 두 지점을 선택해 주세요.';return}
+  const mode={walking:'walk',driving:'car',transit:'traffic',bicycling:'bicycle'}[wayMode];
+  if(pts.every(([y,x])=>y>=33&&y<39&&x>=124&&x<=131))wayAnchor(wayLinks,'https://map.kakao.com/link/by/'+mode+'/출발,'+from+'/도착,'+to,'카카오맵 안내');
+  wayPins(pts);
+  if(wayMode==='transit'){
+   if(airportPair61(a,b)){
+    wayLine61('요나고공항 ↔ 요나고역 · 공항 안내 기준',true);
+    wayLine61('공항 연락버스 약 25분 · ¥640 / 노선버스 ¥600');
+    wayLine61('서울 항공편 연계 · 가이케온천 경유 약 45분 · 역까지 ¥640');
+    wayAnchor(wayLinks,'https://www.yonago-air.com/access/bus','공항 시간표')
+   }
+   wayLine61('운행 시각, 환승, 경로와 제공되는 운임은 아래 지도에서 확인해 주세요.');return
+  }
+  if(Date.now()-wayLast<1100){wayMsg.textContent='1초 후 다시 조회해 주세요.';return}
+  wayLast=Date.now();wayMsg.textContent='경로 조회 중…';
+  const profile={walking:'foot',driving:'car',bicycling:'bike'}[wayMode];
+  const d=await journeyJSON('https://routing.openstreetmap.de/routed-'+profile+'/route/v1/driving/'+pts.map(([y,x])=>x+','+y).join(';')+'?overview=full&geometries=geojson&alternatives=false');
+  if(k!==wayId)return;
+  const r=d.routes?.[0];if(!r||!Number.isFinite(r.duration)||!Number.isFinite(r.distance))throw Error();
+  const shape=r.geometry.coordinates.map(([x,y])=>[y,x]);
+  if(atlas?.wayLayer)atlas.wayLayer.remove();wayPins(pts,shape);
+  wayMsg.textContent='';wayDistance=r.distance/1000;
+  const mins=Math.max(1,Math.ceil(r.duration/60));
+  wayLine61((mins>=60?Math.floor(mins/60)+'시간 ':'')+mins%60+'분 · '+wayDistance.toFixed(2)+' km',true);
+  wayLine61(eta61(r.duration,b));
+  if(wayMode==='driving'){
+   if(pts.every(([y,x])=>y>35.38&&y<35.51&&x>133.21&&x<133.41)){
+    wayLine61('요나고 일반택시 주간 거리 기준 약 ¥'+taxi61(r.distance).toLocaleString('ko-KR')+' · 대기·저속·할증 제외');
+    wayAnchor(wayLinks,'https://yonago.0152.jp/fare.php','택시 운임표')
+   }
+   $('#wayCalc').hidden=false;fare61();wayLine61('실시간 정체, 유류비와 통행료는 포함되지 않습니다.')
+  }else wayLine61(wayMode==='walking'?'도보 · 별도 교통비 없음 (유료 구간 제외)':'개인 자전거 기준 · 대여료와 유료 구간 제외')
+ }catch{if(k===wayId)wayMsg.textContent='경로를 조회하지 못했습니다. 아래 지도에서 확인해 주세요.'}
+}
+$('#wayRun').onclick=runWay;
+let trailWatch=null,trailToken=0,trailPoints=[],trailKey='',trailBreak=true,trailGap=false,trailBlocked=false;
+function trailLoad(){
+ const key='journal.trails.1.'+gallerySpace();if(key===trailKey)return;
+ trailKey=key;trailPoints=[];trailBlocked=false;
+ try{
+  const rows=JSON.parse(localStorage.getItem(key)||'[]');
+  if(!Array.isArray(rows)||!rows.every(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)))throw Error();
+  trailPoints=rows
+ }catch{trailBlocked=true}
+}
+function trailLabel(note=''){
+ let dist=0;
+ if(atlas?.map)trailPoints.forEach(([y,x,t,start],i)=>{if(i&&!start)dist+=atlas.map.distance(trailPoints[i-1].slice(0,2),[y,x])});
+ $('#trailStats').textContent=(trailBlocked?'기기 기록을 읽을 수 없습니다.':(trailWatch===null?'기록 정지':'● 기록 중')+' · '+trailPoints.length+'곳 · 약 '+(dist/1000).toFixed(2)+' km')+(note?' · '+note:'');
+ $('#trailRun').textContent=trailWatch===null?'기록 시작':'기록 중지'
+}
+function stopTrail(note=''){
+ ++trailToken;if(trailWatch!==null)navigator.geolocation?.clearWatch(trailWatch);
+ trailWatch=null;trailBreak=true;trailGap=false;trailLabel(note)
+}
+function trailIcon(html,size){
+ return L.divIcon({className:'trailArt',html,iconSize:[size,size],iconAnchor:[size/2,size/2]})
+}
+function trailArt(kind){
+ const tree='<path fill="#76ad86" d="M7 30L17 10L27 30H22L30 41H5L12 30Z"/><path d="M17 38v9"/>';
+ const tent='<path fill="#ffd797" d="M10 46L31 14L55 46Z"/><path fill="#d77c57" d="M31 14L44 46H55Z"/><path fill="#885344" d="M20 46L30 29L36 46Z"/><path d="M31 16V3l14 4-14 5" fill="#ed866c"/>';
+ const castle='<path fill="#ffedcb" d="M12 47V21H23V30H38V21H50V47Z"/><path fill="#ed876d" d="M8 21L18 6L28 21ZM34 21L44 6L54 21Z"/><path d="M26 47V39a5 5 0 0 1 10 0v8" fill="#98755a"/>';
+ return trailIcon('<svg viewBox="0 0 62 62" stroke="#674e43" stroke-width="2.2" stroke-linejoin="round"><ellipse fill="#cde4a7" cx="31" cy="45" rx="29" ry="8"/>'+(kind?castle:tree+tent)+'</svg>',44)
+}
+function paintTrail(){
+ const a=atlas;if(!a||$('#trailPanel').hidden)return;
+ trailLoad();trailLabel();if(!a.map||!a.map.getPane('mapPane')||!a.map.getZoom())return;
+ a.trailLayer?.remove();const m=a.map,g=a.trailLayer=L.layerGroup().addTo(m),segments=[];
+ for(const [y,x,t,start] of trailPoints){if(start===2&&segments.length){
+   const bridge=[segments.at(-1).at(-1),[y,x]];
+   for(const [color,weight] of [['#fff9eb',7],['#73669e',3.5]])L.polyline(bridge,{color,weight,dashArray:'5 9',lineCap:'round',interactive:false}).addTo(g)
+  }
+  if(start||!segments.length)segments.push([]);segments.at(-1).push([y,x])}
+ if(!segments.length)return;
+ const stamp=(p,icon)=>L.marker(p,{interactive:false,keyboard:false,icon}).addTo(g);
+ let step=0;
+ for(const line of segments){
+  if(line.length<2)continue;
+  for(const [color,weight] of [['#fff4d7',8],['#db8957',4]])L.polyline(line,{color,weight,opacity:.94,interactive:false}).addTo(g);
+  let next=16;
+  const screen=m.getSize();
+  for(let i=1;i<line.length&&step<180;i++){
+   const p=m.latLngToContainerPoint(line[i-1]),q=m.latLngToContainerPoint(line[i]),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy);
+   if(!len)continue;
+   if(Math.max(p.x,q.x)<0||Math.min(p.x,q.x)>screen.x||Math.max(p.y,q.y)<0||Math.min(p.y,q.y)>screen.y)continue;
+   for(;next<len&&step<180;next+=25){
+    const x=p.x+dx*next/len,y=p.y+dy*next/len;
+    if(x<0||y<0||x>screen.x||y>screen.y)continue;
+    const dir=step++%2?1:-1;
+    stamp(m.containerPointToLatLng([x,y]),trailIcon('<svg viewBox="0 0 24 24" style="transform:rotate('+(Math.atan2(dy,dx)*180/Math.PI+90)+'deg) scaleX('+dir+')" fill="#744731" stroke="#fff2cd" stroke-width="1.3"><path d="M9 14C1 6 9 0 14 2Q20 4 16 13Z"/><rect x="9" y="15" width="8" height="7" rx="3"/></svg>',21))
+   }
+   next-=len
+  }
+ }
+ stamp(segments[0][0],trailArt(false));if(trailPoints.length>1)stamp(segments.at(-1).at(-1),trailArt(true))
+}
+function gap61(k){
+ if(k!==trailToken||trailWatch===null)return;
+ trailGap=true;trailLabel('GPS 신호 대기 중')
+}
+function recordTrail(pos,k){
+ if(k!==trailToken||trailWatch===null)return;
+ const {latitude:y,longitude:x,accuracy:r}=pos.coords,t=pos.timestamp,prev=trailPoints.at(-1);
+ if(!(r<=35)||!Number.isFinite(y+x+t)||Date.now()-t>30000){gap61(k);return}
+ const meters=prev?atlas.map.distance([y,x],prev.slice(0,2)):0,dt=prev?(t-prev[2])/1000:0;
+ if(!trailBreak&&prev&&(dt<=0||meters<Math.max(9,r*.85)))return;
+ // 0 measured, 1 new session, 2 GPS gap inside a session
+ const cut=trailBreak||!prev?1:(trailGap||dt>150||meters>Math.max(90,dt*65)?2:0);
+ const row=[+y.toFixed(6),+x.toFixed(6),Math.round(t),Number(cut)];
+ try{
+  const next=trailPoints.concat([row]);localStorage.setItem(trailKey,JSON.stringify(next));trailPoints=next
+ }catch{stopTrail('저장 공간을 확인해 주세요.');return}
+ if(trailBreak)atlas.map.setView([y,x],16);trailBreak=false;trailGap=false;paintTrail()
+}
+$('#trailRun').onclick=()=>{
+ if(trailWatch!==null)return stopTrail();
+ if(trailBlocked)return;
+ if(!atlas?.map||!atlas.map.getZoom()||!navigator.geolocation)return trailLabel('지도와 위치 권한을 확인해 주세요.');
+ const k=++trailToken;
+ try{
+  trailWatch=navigator.geolocation.watchPosition(p=>recordTrail(p,k),e=>{if(k===trailToken){if(e.code===1)stopTrail('위치 권한이 필요합니다.');else gap61(k)}},{enableHighAccuracy:true,maximumAge:0,timeout:35000});trailLabel('위치 확인 중')
+ }catch{stopTrail('위치 권한을 확인해 주세요.')}
+};
+$('#trailFit').onclick=()=>{if(atlas?.map&&trailPoints.length)atlas.map.fitBounds(trailPoints.map(p=>p.slice(0,2)),{padding:[44,44],maxZoom:17})};
+$('#trailErase').onclick=()=>{
+ if(!confirm('이 기기에 저장한 이 여행의 발자국을 모두 삭제하시겠습니까?'))return;
+ stopTrail();try{localStorage.removeItem(trailKey);trailPoints=[];trailBlocked=false;paintTrail()}catch{trailLabel('삭제하지 못했습니다.')}
+};
+function attachTravelExtras(a){
+ a.map.on('click',ev=>{if(wayPick>=0&&a===atlas)putPoint(wayPick,[ev.latlng.lat,ev.latlng.lng])});
+ a.map.on('moveend',()=>{if(atlas===a)paintTrail()});paintTrail()
+}
+function clearTravelExtras(){
+ stopTrail();trailKey='';trailPoints=[];invalidateWay();
+ for(const el of wayInputs){el.value='';el.point=null}
+ for(const id of ['trail','way']){$('#'+id+'Panel').hidden=true;$('#'+id+'Open').setAttribute('aria-expanded','false')}
+ $('#atlas-canvas').classList.remove('storybook')
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&trailWatch!==null)stopTrail('화면이 가려져 기록을 멈췄습니다.')});
+window.addEventListener('pagehide',()=>{if(trailWatch!==null)stopTrail()});
+
 init();
 })();
 </script>
@@ -5136,7 +5535,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c060', appRoot);
+    const workerUrl = new URL('sw.js?v=c061', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
