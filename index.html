@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_054">
+<meta name="journal-shell" content="261227c_055">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행일기">
 <meta name="description" content="여행을 함께 준비하고 기록하는 OUR LITTLE TRAVEL JOURNAL">
-<link rel="manifest" href="./manifest.json?v=261227c054">
+<link rel="manifest" href="./manifest.json?v=261227c055">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=038">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=038">
 <!-- Kakao Small Sans: served from Kakao official kakao/kakao-font repository; OFL-1.1. -->
@@ -925,6 +925,10 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 #page-tools #shopping-list .shop-images span{font-size:12px;padding:6px}
 .shop-editor .photo-error{color:#ae3030;white-space:normal;overflow-wrap:anywhere}
 .shop-editor button[hidden]{display:none!important}
+.shop-recovery{margin-bottom:12px}.shop-recovery p{color:var(--green);font-size:13px;line-height:1.55}
+#shop-recovery .shop-images img{width:100%;height:auto;display:block}
+#shop-recovery .shop-images a:only-child{grid-column:1/-1}
+#shop-recovery .tool-actions{flex-wrap:wrap;gap:8px}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </symbol><symbol id="i-log-out" viewBox="0 0 24 24"> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </symbol><symbol id="i-pencil" viewBox="0 0 24 24"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </symbol><symbol id="i-trash-2" viewBox="0 0 24 24"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </symbol><symbol id="i-map" viewBox="0 0 24 24"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </symbol><symbol id="i-download" viewBox="0 0 24 24"> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </symbol><symbol id="i-replace" viewBox="0 0 24 24"> <path d="M14 4a2 2 0 0 1 2-2" /> <path d="M16 10a2 2 0 0 1-2-2" /> <path d="M20 2a2 2 0 0 1 2 2" /> <path d="M22 8a2 2 0 0 1-2 2" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a3 3 0 0 1 3-3h1" /> <rect x="2" y="14" width="8" height="8" rx="2" /> </symbol><symbol id="i-switch-spaces" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.2"/><rect x="13" y="13" width="9" height="9" rx="2.2"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9m-2.25-2.25L20 9l2.25-2.25M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15m2.25 2.25L4 15l-2.25 2.25"/></symbol><symbol id="i-repeat-2" viewBox="0 0 24 24"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </symbol><symbol id="i-settings" viewBox="0 0 24 24"> <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </symbol><symbol id="i-send" viewBox="0 0 24 24"> <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </symbol><symbol id="i-house" viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"> <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </symbol><symbol id="i-images" viewBox="0 0 24 24"> <path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /> </symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /> </symbol><symbol id="i-users-round" viewBox="0 0 24 24"> <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </symbol><symbol id="i-flag" viewBox="0 0 24 24"> <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /> </symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"> <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </symbol><symbol id="i-tickets" viewBox="0 0 24 24"> <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" /> <path d="M6 10V8" /> <path d="M6 14v1" /> <path d="M6 19v2" /> <rect x="2" y="8" width="20" height="13" rx="2" /> </symbol><symbol id="i-list-checks" viewBox="0 0 24 24"> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /> </symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"> <path d="m9 18 6-6-6-6" /> </symbol><symbol id="i-megaphone" viewBox="0 0 24 24"> <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </symbol><symbol id="i-message-circle" viewBox="0 0 24 24"> <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </symbol><symbol id="i-star" viewBox="0 0 24 24"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </symbol><symbol id="i-link-2" viewBox="0 0 24 24"> <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </symbol><symbol id="i-calendar" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </symbol><symbol id="i-users" viewBox="0 0 24 24"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol><symbol id="i-map-pin" viewBox="0 0 24 24"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </symbol><symbol id="i-plus" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="M12 5v14" /> </symbol><symbol id="i-image-plus" viewBox="0 0 24 24"> <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </symbol><symbol id="i-list" viewBox="0 0 24 24"> <path d="M3 12h.01" /> <path d="M3 18h.01" /> <path d="M3 6h.01" /> <path d="M8 12h13" /> <path d="M8 18h13" /> <path d="M8 6h13" /> </symbol><symbol id="i-folder-heart" viewBox="0 0 24 24"> <path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5" /> <path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z" /> </symbol><symbol id="i-square-check" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" /> </symbol><symbol id="i-square-minus" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 12h8" /> </symbol><symbol id="i-square" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> </symbol><symbol id="i-undo-2" viewBox="0 0 24 24"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /> </symbol><symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol><symbol id="i-external-link" viewBox="0 0 24 24"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol><symbol id="i-link" viewBox="0 0 24 24"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </symbol><symbol id="i-palette" viewBox="0 0 24 24"> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </symbol><symbol id="i-compass" viewBox="0 0 24 24"> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /> </symbol><symbol id="i-square-pen" viewBox="0 0 24 24"> <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </symbol><symbol id="i-cloud" viewBox="0 0 24 24"> <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </symbol><symbol id="i-eraser" viewBox="0 0 24 24"> <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" /> <path d="M22 21H7" /> <path d="m5 11 9 9" /> </symbol><symbol id="i-door-open" viewBox="0 0 24 24"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" /> </symbol></svg>
@@ -1038,7 +1042,7 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
         <div class="toolbar page-actions"><button class="primary" id="add-shopping" aria-label="장바구니 추가" title="장바구니 추가"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
         
         <div class="tool-filter"><button class="active" data-shopping-filter="all">전체</button><button data-shopping-filter="shared">공동 구매</button><button data-shopping-filter="personal">개인 구매</button></div>
-        <div class="tool-list" id="shopping-list"></div>
+        <div id="shop-recovery"></div><div class="tool-list" id="shopping-list"></div>
       </div>
       <div class="tool-panel" id="tool-reservations">
         <div class="toolbar page-actions"><button class="primary" id="add-reservation" aria-label="예약 추가" title="예약 추가"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
@@ -1192,12 +1196,12 @@ function submitHiddenPost(request,onReceipt){
       onReceipt?.();
     });
     try{form.submit();submitted=true;resolve();setTimeout(()=>{field.value='';form.remove()},2500);}catch(error){frame.remove();form.remove();reject(error);return;}
-    setTimeout(()=>{frame.remove();form.remove();},90000);
+    setTimeout(()=>{frame.remove();form.remove();},225000);
   });
 }
 async function remoteApi(method,args){
   if(READ_API_METHODS.has(method)){
-    const timeout=['getMediaData','getPostAttachmentData','getAssetData','getMediaChunk','getPostAttachmentChunk'].includes(method)?45000:18000;
+    const timeout=method==='getBootstrap'?40000:['getMediaData','getPostAttachmentData','getAssetData','getMediaChunk','getPostAttachmentChunk'].includes(method)?45000:18000;
     const result=await jsonpRequest({mode:'read',method,args:JSON.stringify(args)},timeout);
     if(!result||result.ok!==true)throw new Error(result?.error||'공유 서버에서 읽기 응답을 받지 못했습니다.');
     return result.data;
@@ -1210,8 +1214,12 @@ async function remoteApi(method,args){
     await submitHiddenPost({requestId,method,args},wake);
     const started=Date.now();
     let lastError=null;
-    while(Date.now()-started<60000){
-      const delay=waitMs(Date.now()-started<5000?140:600);
+    const longWrite=['beginFileUpload','uploadFileChunk','completePostAttachmentUpload','completeMediaUpload','completeMediaReplacement','saveShoppingItem'].includes(method);
+    const limit=longWrite?210000:60000;
+    while(Date.now()-started<limit){
+      if(sendingEpoch!==epoch)throw Error('여행 공간이 변경되었습니다.');
+      if(longWrite&&Date.now()-started>15000)setSyncStatus('저장 확인 중…');
+      const elapsed=Date.now()-started;const delay=waitMs(elapsed<5000?250:elapsed<15000?1000:3500);
       if(!loaded)await Promise.race([receipt,delay]);else await delay;
       try{
         const result=await jsonpRequest({mode:'poll',requestId},12000);
@@ -1688,7 +1696,7 @@ function renderSavedSpaces(){
 let reloadInFlight=null,lastForegroundSyncAt=0;
 const shoppingWrites=new Map();let shoppingRevision=0;
 function shoppingWriteKey(id){return epoch+":"+String(id);}
-function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(!accessCode||document.visibilityState!=='visible'||$('#modal-wrap').classList.contains('show'))return;if(pendingRows.size||mediaUploadBusy||reloadInFlight)return;const interval=['tools','home','links','album','board'].includes(currentPage)?12000:45000;if(Date.now()-lastForegroundSyncAt<interval)return;lastForegroundSyncAt=Date.now();reloadData(true).catch(()=>{});},3000);}
+function startSyncTimer(){if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(!accessCode||document.visibilityState!=='visible'||$('#modal-wrap').classList.contains('show'))return;if(pendingRows.size||mediaUploadBusy||reloadInFlight||sendingShop.size)return;const interval=['tools','home','links','album','board'].includes(currentPage)?12000:45000;if(Date.now()-lastForegroundSyncAt<interval)return;lastForegroundSyncAt=Date.now();reloadData(true).catch(()=>{});},3000);}
 async function reloadData(silent=false){
   if(!accessCode)return;if(reloadInFlight)return reloadInFlight;
   const syncRevision=writeRevision,turn=epoch,initialCode=accessCode,revision=heartRevision,shopRevision=shoppingRevision;
@@ -1777,6 +1785,7 @@ $('#saved-spaces').addEventListener('click',async e=>{
   finally{btn.disabled=false;}
 });
 function endSpace(){
+ clearShopRecovery();
  scheduleDay=1;
  clearTimeout(refreshTimer);failedForms.length=0;
  for(const j of [...pendingRows])finishRow(j);
@@ -2692,7 +2701,133 @@ const taskStatusLabel={pending:'미완',done:'완료',hold:'보류'};
 function renderTasks(){let arr=newestFirst(state.tasks);if(taskFilter!=='all')arr=arr.filter(x=>x.status===taskFilter);$('#tasks-list').innerHTML=arr.length?arr.map(x=>`<article class="tool-card" data-reading-id="${esc(x.id)}"><div class="tool-card-head"><div><div class="tool-card-title">${esc(x.title)}</div><div class="tool-card-meta">${x.assignee?'담당 '+esc(x.assignee):'담당자 미정'}${x.dueDate?' · 기한 '+esc(x.dueDate):''}</div></div><button class="tool-badge ${x.status==='done'?'done':x.status==='hold'?'hold':'warn'}" data-cycle-task="${esc(x.id)}" title="눌러서 상태 변경">${x.status==='done'?'<svg class="ico" aria-hidden="true"><use href="#i-square-check"/></svg>':x.status==='hold'?'<svg class="ico" aria-hidden="true"><use href="#i-square-minus"/></svg>':'<svg class="ico" aria-hidden="true"><use href="#i-square"/></svg>'}<span class="sr">${esc(taskStatusLabel[x.status]||'미완')}</span></button></div>${x.note?`<div class="tool-card-body">${esc(x.note)}</div>`:''}<div class="tool-actions"><button class="outline small" data-edit-task="${esc(x.id)}" aria-label="수정" title="수정" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="danger small" data-delete-task="${esc(x.id)}" aria-label="삭제" title="삭제" data-icon-action><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></article>`).join(''):empty('할 일을 추가해 주세요.','','✅');}
 
 function reviewFields(){return [{name:'category',label:'장소 종류',type:'select',value:'restaurant',options:[{value:'restaurant',label:'식당·카페'},{value:'sightseeing',label:'구경·관광'}]},{name:'placeName',label:'장소 이름',placeholder:'예: 카페 이름 또는 관광지',required:true},{name:'rating',label:'별점',type:'select',value:'5',options:[1,2,3,4,5].map(n=>({value:String(n),label:'★'.repeat(n)+' ('+n+'점)'}))},{name:'visitDate',label:'방문 날짜',type:'date'},{name:'price',label:'가격대 (선택)',placeholder:'예: 1인 약 15,000원'},{name:'url',label:'지도·장소 링크 (선택)',type:'text',placeholder:'https://...'},{name:'author',label:'작성자',placeholder:'이름 또는 별명'},{name:'body',label:'리뷰',type:'textarea',placeholder:'리뷰 내용',required:true}];}
+const shopRecovery=new Map(),sendingShop=new Set();
+let shopLoaded='',shopUrls=[];
+async function shopStore(action,value){
+ const db=await new Promise((ok,no)=>{
+  const req=indexedDB.open('journal-shopping-drafts-v1',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('photos',{keyPath:'key'}).createIndex('space','space');
+  req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);
+ });
+ try{return await new Promise((ok,no)=>{
+  const tx=db.transaction('photos',action==='list'?'readonly':'readwrite'),store=tx.objectStore('photos');
+  const req=action==='list'?store.index('space').getAll(value):store[action](value);
+  tx.oncomplete=()=>ok(req.result);tx.onabort=tx.onerror=()=>no(tx.error);
+ })}finally{db.close()}
+}
+function clearShopRecovery(){
+ shopLoaded='';shopRecovery.clear();shopUrls.forEach(u=>URL.revokeObjectURL(u));shopUrls=[];
+ $('#shop-recovery').replaceChildren();
+}
+function drawRecovery(){
+ const space=gallerySpace(),box=$('#shop-recovery');
+ if(!state.workspace?.id||!box)return;
+ if(shopLoaded!==space){
+  shopLoaded=space;const turn=epoch;
+  shopStore('list',space).then(rows=>{
+   if(epoch!==turn||space!==gallerySpace())return;
+   for(const row of rows)if(!sendingShop.has(row.key))shopRecovery.set(row.key,row);
+   drawRecovery();
+  }).catch(()=>{});
+ }
+ shopUrls.forEach(u=>URL.revokeObjectURL(u));shopUrls=[];box.replaceChildren();
+ for(const draft of shopRecovery.values()){
+  if(draft.space!==space)continue;
+  const card=document.createElement('section');card.className='tool-card shop-recovery';
+  const busy=sendingShop.has(draft.key);
+  card.innerHTML='<strong>'+esc(draft.data.item)+'</strong><p role="status"></p><div class="shop-images"></div><div class="tool-actions"><button class="outline small" type="button">저장 확인 및 재시도</button><button class="outline small" type="button">임시본 삭제</button></div>';
+  card.querySelector('p').textContent=busy?'저장 확인 중…':draft.note||'이 기기에 임시 보관 중입니다. 공유 저장을 확인해 주세요.';
+  const pictures=card.querySelector('.shop-images');
+  for(const part of draft.plan.filter(p=>p.source)){
+   const url=URL.createObjectURL(part.copy||part.source);shopUrls.push(url);
+   const a=document.createElement('a');a.href=url;a.download=part.source.name;
+   const img=new Image();img.alt='사진 내려받기';img.onerror=()=>a.textContent='사진 내려받기';img.src=url;a.append(img);pictures.append(a);
+  }
+  const [retry,remove]=card.querySelectorAll('button');retry.disabled=remove.disabled=busy;
+  retry.onclick=()=>retryShop(draft);
+  remove.onclick=async()=>{
+   if(!confirm('이 기기에 임시 보관한 글과 사진을 삭제하시겠습니까? 공유된 기록은 유지됩니다.'))return;
+   try{await shopStore('delete',draft.key);shopRecovery.delete(draft.key);drawRecovery()}catch{toast('임시본을 삭제하지 못했습니다.')}
+  };
+  box.append(card);
+ }
+}
+function shopMatches(row,draft){
+ if(!row||String(row.id)!==draft.data.id)return false;
+ const expected=draft.plan.map(p=>p.source?p.saved?.fileId:p.fileId),actual=parseJsonArray(row.attachments);
+ return expected.length>0&&expected.length===actual.length&&expected.every((v,i)=>v&&v===actual[i]?.fileId)
+  &&['scope','item','quantity','requestedBy','buyer','note','status'].every(k=>String(row[k]??'')===String(draft.data[k]??''));
+}
+async function verifyShop(draft){
+ const data=await api('getBootstrap',accessCode);
+ if(!data?.workspace?.id||String(data.workspace.id)!==draft.workspace||!Array.isArray(data.shopping))throw Error('공유 기록을 확인하지 못했습니다.');
+ return data.shopping.find(x=>String(x.id)===draft.data.id);
+}
+async function sendShopDraft(draft,retry=false){
+ const turn=epoch,guard=()=>{if(turn!==epoch||gallerySpace()!==draft.space)throw Error('여행 공간이 변경되었습니다.')};
+ guard();sendingShop.add(draft.key);
+ if(retry)drawRecovery();
+ try{
+  let row;
+  if(retry){
+   row=await verifyShop(draft);guard();
+   if(!shopMatches(row,draft)){
+    if(draft.data.editing?(!row||row.updatedAt!==draft.data.previous):!!row)throw Error('공유 항목이 변경되어 덮어쓰지 않았습니다. 사진을 내려받아 최신 항목에 첨부해 주세요.');
+    row=null;
+   }
+  }
+  if(!row){
+   const photos=await uploadPairs(draft.plan,uploadShopPhoto);guard();
+   if(photos.some(p=>!p?.fileId))throw Error('사진 전송을 확인하지 못했습니다.');
+   if(draft.local)await shopStore('put',draft).catch(()=>{});
+   guard();
+   try{row=await api('saveShoppingItem',accessCode,{...draft.data,photos})}
+   catch(e){if(e.confirmedFailure||turn!==epoch)throw e}
+   guard();
+   if(!shopMatches(row,draft))row=await verifyShop(draft);
+   guard();
+   if(!shopMatches(row,draft))throw Error('사진 연결을 아직 확인하지 못했습니다.');
+  }
+  guard();
+  applyWriteResult('saveShoppingItem',[],row);writeRevision++;
+  shopRecovery.delete(draft.key);
+  if(draft.local)await shopStore('delete',draft.key).catch(()=>{});
+  guard();await afterSave();toast('상품 사진 저장 완료');
+ }catch(e){
+  if(turn===epoch&&draft.local){
+   draft.note=retry?e.message+' 임시본은 기기에 남아 있습니다.':'공유 저장 미확인 · 이 기기에 사진과 글을 임시 보관했습니다.';
+   shopRecovery.set(draft.key,draft);
+   await shopStore('put',draft).catch(()=>{});
+   throw Object.assign(Error(draft.note),{shopHeld:true});
+  }
+  throw e;
+ }finally{
+  sendingShop.delete(draft.key);
+  if(turn===epoch)drawRecovery();
+ }
+}
+async function retryShop(draft){
+ if(sendingShop.size||quickSave||pendingRows.size)return toast('현재 저장이 끝나면 다시 시도해 주세요.');
+ const turn=epoch;
+ try{await sendShopDraft(draft,true)}catch(e){if(turn===epoch)toast(e.message)}
+}
+async function savePhotoDraft(data,plan,space){
+ const draft={space,workspace:String(state.workspace.id),key:space+'|'+id(),data,plan,local:true};
+ try{
+  for(const part of plan)if(part.source){
+   part.copy=part.copy||await copyShopPhoto(part.source);
+   part.source=part.copy;
+  }
+  await shopStore('put',draft);
+ }catch(e){
+  if(e.localPhoto)throw e;
+  draft.local=false;toast('이 기기에 임시 보관할 수 없습니다. 전송 중에는 창을 닫지 마세요.');
+ }
+ await sendShopDraft(draft);
+}
+
 function renderShopping(){
+  drawRecovery();
   let arr=newestFirst(state.shopping||[]);
   if(shoppingFilter!=='all')arr=arr.filter(x=>x.scope===shoppingFilter);
   const statusLabel={wanted:'구매 요청',looking:'찾는 중',unavailable:'미발견',purchased:'구매 완료'};
@@ -2802,6 +2937,9 @@ function addOrEditShoppingItem(item){if(savingNow())return;
   const originals=parseJsonArray(item?.attachments),accept=".jpg,.jpeg,.png,.webp,.gif,.heic",scope=gallerySpace();
   let plan=[];
   openModal(item?'쇼핑 항목 수정':'쇼핑 항목 추가',shoppingFields(),item||{scope:'shared',status:'wanted'},async v=>{
+    if(plan.some(part=>part.source)){
+     return savePhotoDraft({...v,id:String(item?.id||id()),createdAt:item?.createdAt||new Date().toISOString(),editing:!!item,previous:item?.updatedAt||''},plan,scope);
+    }
     const files=plan.filter(part=>part.source);
     const photos=await uploadPairs(plan,uploadShopPhoto);
     if(scope!==gallerySpace())throw Error('여행 공간이 변경되었습니다.');
@@ -3304,6 +3442,7 @@ function savingNow(){
 function startQuickSave(v,shopPlan){
  const title=$('#modal-title').textContent,key=formLists[title];
  if(!key||!accessCode)return null;
+ if(key==='shopping'&&sendingShop.size)throw Error('상품 사진을 저장하고 있습니다. 잠시 후 저장해 주세요.');
  const data={...v,updatedAt:new Date().toISOString()};
  if(key==='schedule'){data.day=Number(v.day);if(!validDay(data.day))throw Error('여행 일차를 1 이상의 정수로 입력해 주세요.')}
  if(key==='posts')data.links=parsePostLinks(v.linksText);
@@ -3366,7 +3505,7 @@ function recoverForm(){
  $('#modal-title').textContent=f.title;$('#modal-fields').replaceChildren(...f.nodes);resetSubmit(f.submit);
  $('#modal-wrap').classList.add('show');toast(f.error);
 }
-window.addEventListener('beforeunload',e=>{if(pendingRows.size||failedForms.length||shoppingWrites.size||mediaUploadBusy){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(pendingRows.size||failedForms.length||shoppingWrites.size||mediaUploadBusy||sendingShop.size){e.preventDefault();e.returnValue=''}});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!pendingRows.size)return;
  for(const a of b.attributes){
@@ -3430,7 +3569,10 @@ $('#modal-close').onclick=closeModal;$('#modal-cancel').onclick=closeModal;$('#m
   const msg=local?'사진을 읽지 못했습니다. 기기에 저장된 사진을 다시 선택해 주세요.':err?.message||'저장하지 못했습니다. 다시 시도해 주세요.';
   finishRow(pending,true);
   if(local&&pending)setSyncStatus('사진 확인 필요',true);
-  if(pending?.form.nodes&&!pending.committed){
+  if(err?.shopHeld){
+   if(quickSave===pending){quickSave=null;$('#modal-wrap').classList.remove('transmitting');closeModal()}
+   setSyncStatus('사진 임시 보관',true);
+  }else if(pending?.form.nodes&&!pending.committed){
    failedForms.push({...pending.form,error:msg});recoverForm();
   }
   toast(msg);
@@ -4634,7 +4776,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c054', appRoot);
+    const workerUrl = new URL('sw.js?v=c055', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
