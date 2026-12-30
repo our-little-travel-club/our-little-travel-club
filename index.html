@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_065">
+<meta name="journal-shell" content="261227c_066">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행일기">
 <meta name="description" content="여행을 함께 준비하고 기록하는 OUR LITTLE TRAVEL JOURNAL">
-<link rel="manifest" href="./manifest.json?v=261227c065">
+<link rel="manifest" href="./manifest.json?v=261227c066">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=038">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=038">
 <!-- Kakao Small Sans: served from Kakao official kakao/kakao-font repository; OFL-1.1. -->
@@ -1052,6 +1052,8 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 #page-map #mapTabs65{gap:22px}
 #mapTabs65 button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
 @media(max-width:520px){#page-map #mapTabs65{gap:14px}#mapTabs65 .hub-tab{flex:1 1 auto}}
+#navGPS66.tracking{font-weight:700;color:var(--green)}
+#navGPS66.tracking:before{content:"";display:inline-block;width:6px;height:6px;background:#e57551;border-radius:50%;margin:0 3px 2px 0}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </symbol><symbol id="i-log-out" viewBox="0 0 24 24"> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </symbol><symbol id="i-pencil" viewBox="0 0 24 24"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </symbol><symbol id="i-trash-2" viewBox="0 0 24 24"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </symbol><symbol id="i-map" viewBox="0 0 24 24"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </symbol><symbol id="i-download" viewBox="0 0 24 24"> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </symbol><symbol id="i-replace" viewBox="0 0 24 24"> <path d="M14 4a2 2 0 0 1 2-2" /> <path d="M16 10a2 2 0 0 1-2-2" /> <path d="M20 2a2 2 0 0 1 2 2" /> <path d="M22 8a2 2 0 0 1-2 2" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a3 3 0 0 1 3-3h1" /> <rect x="2" y="14" width="8" height="8" rx="2" /> </symbol><symbol id="i-switch-spaces" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.2"/><rect x="13" y="13" width="9" height="9" rx="2.2"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9m-2.25-2.25L20 9l2.25-2.25M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15m2.25 2.25L4 15l-2.25 2.25"/></symbol><symbol id="i-repeat-2" viewBox="0 0 24 24"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </symbol><symbol id="i-settings" viewBox="0 0 24 24"> <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </symbol><symbol id="i-send" viewBox="0 0 24 24"> <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </symbol><symbol id="i-house" viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"> <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </symbol><symbol id="i-images" viewBox="0 0 24 24"> <path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /> </symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /> </symbol><symbol id="i-users-round" viewBox="0 0 24 24"> <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </symbol><symbol id="i-flag" viewBox="0 0 24 24"> <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /> </symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"> <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </symbol><symbol id="i-tickets" viewBox="0 0 24 24"> <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" /> <path d="M6 10V8" /> <path d="M6 14v1" /> <path d="M6 19v2" /> <rect x="2" y="8" width="20" height="13" rx="2" /> </symbol><symbol id="i-list-checks" viewBox="0 0 24 24"> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /> </symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"> <path d="m9 18 6-6-6-6" /> </symbol><symbol id="i-megaphone" viewBox="0 0 24 24"> <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </symbol><symbol id="i-message-circle" viewBox="0 0 24 24"> <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </symbol><symbol id="i-star" viewBox="0 0 24 24"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </symbol><symbol id="i-link-2" viewBox="0 0 24 24"> <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </symbol><symbol id="i-calendar" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </symbol><symbol id="i-users" viewBox="0 0 24 24"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol><symbol id="i-map-pin" viewBox="0 0 24 24"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </symbol><symbol id="i-plus" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="M12 5v14" /> </symbol><symbol id="i-image-plus" viewBox="0 0 24 24"> <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </symbol><symbol id="i-list" viewBox="0 0 24 24"> <path d="M3 12h.01" /> <path d="M3 18h.01" /> <path d="M3 6h.01" /> <path d="M8 12h13" /> <path d="M8 18h13" /> <path d="M8 6h13" /> </symbol><symbol id="i-folder-heart" viewBox="0 0 24 24"> <path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5" /> <path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z" /> </symbol><symbol id="i-square-check" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" /> </symbol><symbol id="i-square-minus" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 12h8" /> </symbol><symbol id="i-square" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> </symbol><symbol id="i-undo-2" viewBox="0 0 24 24"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /> </symbol><symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol><symbol id="i-external-link" viewBox="0 0 24 24"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol><symbol id="i-link" viewBox="0 0 24 24"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </symbol><symbol id="i-palette" viewBox="0 0 24 24"> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </symbol><symbol id="i-compass" viewBox="0 0 24 24"> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /> </symbol><symbol id="i-square-pen" viewBox="0 0 24 24"> <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </symbol><symbol id="i-cloud" viewBox="0 0 24 24"> <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </symbol><symbol id="i-eraser" viewBox="0 0 24 24"> <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" /> <path d="M22 21H7" /> <path d="m5 11 9 9" /> </symbol><symbol id="i-door-open" viewBox="0 0 24 24"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" /> </symbol></svg>
@@ -1142,7 +1144,7 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 <section id="trailPanel" role="tabpanel" aria-labelledby="trailOpen" hidden>
 <div class="line61"><button id="trailRun" class="hot61">기록 시작</button><button id="trailFit">전체 경로</button><button id="trailErase">기록 삭제</button></div>
 <div class="trailLegend"><span>기록된 경로</span><span>GPS 끊김 · 거리 제외</span></div><strong id="trailStats" role="status"></strong>
-<small>이 기기의 이 여행 공간에만 저장됩니다. 발자국 지도 탭을 떠나거나 화면이 꺼지면 기록이 멈춥니다. 위치 오차가 큰 지점은 제외합니다.</small>
+<small>이 기기의 이 여행 공간에만 저장됩니다. 다른 메뉴에서도 기록됩니다. 화면 잠금 등으로 놓친 구간은 복귀 후 점선으로 표시됩니다. 위치 오차가 큰 지점은 제외합니다.</small>
 </section></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="storybookInk" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
@@ -1262,7 +1264,7 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
   <button class="nav-item active" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>홈</button>
   <button class="nav-item" data-page="tools"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg>여행 도구</button>
   <button class="nav-item" data-page="links"><svg class="ico" aria-hidden="true"><use href="#i-notebook-pen"/></svg>여행 노트</button>
-  <button class="nav-item" data-page="map"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>지도</button>
+  <button class="nav-item" data-page="map"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span id="navGPS66">지도</span></button>
   <button class="nav-item" data-page="album"><svg class="ico" aria-hidden="true"><use href="#i-images"/></svg>앨범</button>
   <button class="nav-item" data-page="more"><svg class="ico" aria-hidden="true"><use href="#i-ellipsis"/></svg>더 보기</button>
 </div></nav>
@@ -3693,7 +3695,7 @@ function showPage(name,fromNote=false){
   if(name==='schedule'){name='tools';toolTab='schedule';}
   if(name==='board'||name==='chat'){hubView='chat';name='links';}
   const allowed=new Set(['home','map','tools','links','album','more','admin']);if(!allowed.has(name))name='home';
-  if(name!=='map'&&trailWatch!==null)stopTrail();if(name!=='map'&&atlas?.gps)gpsStop(atlas,'',true);
+  if(name!=='map'&&atlas?.gps)gpsStop(atlas,'',true);
   if(currentPage!==name){stop63();queueMicrotask(refresh62);}currentPage=name;try{sessionStorage.setItem('oltc_last_page_v2',name);}catch(e){}
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
   const navName=name==='admin'?'more':name;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===navName));
@@ -4484,10 +4486,11 @@ function localCenter(text){
 function gpsText(msg){$('#gps-info').textContent=msg;$('#gps-info').hidden=!msg}
 const gpsKey='journal-gps-last32', gpsEnabledKey='journal-gps-enabled32';
 let gpsWanted=false,gpsLast=null,gpsConsent35=false;
-try{gpsWanted=sessionStorage.getItem(gpsEnabledKey)==='1';gpsLast=sessionStorage.getItem(gpsKey);gpsLast=gpsLast?JSON.parse(gpsLast):null}catch{}
+try{sessionStorage.removeItem(gpsEnabledKey);sessionStorage.removeItem(gpsKey)}catch{}
 function gpsRemember(on){gpsWanted=on;try{sessionStorage.setItem(gpsEnabledKey,on?'1':'0');if(!on)sessionStorage.removeItem(gpsKey)}catch{}if(!on)gpsLast=null}
 function gpsErase(g){g.dot?.remove();g.ring?.remove();g.dot=g.ring=null}
 function gpsStop(a,msg='',keep=false){
+ if(!keep&&trailWatch!==null)return stopTrail(msg);
  const g=a?.gps;
  if(g){a.gps=null;gpsErase(g);clearInterval(g.retry);clearInterval(g.clock);if(g.id!=null)navigator.geolocation.clearWatch(g.id);a.map?.off('dragstart',g.release)}
  $('#gps-center').hidden=true;$('#gps-center').onclick=null;if(!keep)gpsRemember(false);
@@ -4497,10 +4500,12 @@ function gpsOn(a,resume=false){
  if(!a?.map||!window.L?.circle)return gpsText('지도를 불러온 후 다시 시도해 주세요.');
  if(a.gps)return;
  if(!navigator.geolocation||!window.isSecureContext)return gpsText('위치 기능을 사용할 수 없어요. HTTPS와 기기 설정을 확인해 주세요.');
- if(!resume&&!gpsWanted&&!gpsConsent35&&!window.confirm('위치는 참고용이며 실제 오차가 더 클 수 있어요. 마지막 위치는 이 브라우저 탭에 임시 저장돼요. 여행 멤버에게 공유하지 않지만 지도 제공업체는 조회 지역을 알 수 있어요. 위치 표시를 시작할까요?'))return;
  if(document.hidden||currentPage!=='map'||a!==atlas)return;
+ if(resume&&trailWatch===null)return;
+ if(!resume&&!gpsConsent35&&!window.confirm('내 위치와 발자국 기록을 함께 시작할까요? 다른 메뉴에서도 경로가 이 기기에 저장됩니다. 멤버에게 공유되지 않으며 지도 제공업체는 조회 지역을 알 수 있습니다. 지도에서 중지를 누르면 기록이 끝납니다.'))return;
+ if(trailWatch===null&&!start66())return;
  gpsConsent35=true;clearAtlasSearch(a);a.map.closePopup?.();gpsRemember(true);a.usedGps=true;a.map.invalidateSize({pan:false});
- const g=a.gps={follow:true,first:true,start:Date.now()};
+ const g=a.gps={follow:!resume||mapMode65==='map',first:true,start:Date.now(),update};
  if(a.map.createPane&&!a.map.getPane('myLocation34')){
    const pane=a.map.createPane('myLocation34');pane.style.zIndex='635';pane.style.pointerEvents='none';
  }
@@ -4508,7 +4513,7 @@ function gpsOn(a,resume=false){
  center.onclick=()=>{if(!live())return;clearAtlasSearch(a);a.map.closePopup?.();g.follow=true;g.first=true;paint();request()};
  g.release=()=>{g.follow=false};a.map.on('dragstart',g.release);
  const live=()=>a===atlas&&g===a.gps&&currentPage==='map'&&!document.hidden;
- const b=$('#my-gps');b.setAttribute('aria-pressed','true');b.title='내 위치 표시 중지';b.setAttribute('aria-label',b.title);$('#my-gps-label').textContent='중지';
+ const b=$('#my-gps');b.setAttribute('aria-pressed','true');b.title='내 위치와 발자국 기록 중지';b.setAttribute('aria-label',b.title);$('#my-gps-label').textContent='중지';
  function paint(){
   if(!live())return;
   const p=gpsLast,elapsed=Math.floor((Date.now()-g.start)/1000);
@@ -4537,7 +4542,7 @@ function gpsOn(a,resume=false){
   if(gpsLast&&g.fresh&&Date.now()-gpsLast.t<9000&&r>Math.max(60,gpsLast.r*4)){
    g.problem='오차가 커서 직전 위치를 표시해요';paint();return
   }
-  if(!g.received||(!g.fresh&&fresh)){g.follow=true;g.first=true;a.map.closePopup?.()}
+  if(g.follow&&(!g.received||(!g.fresh&&fresh))){g.first=true;a.map.closePopup?.()}
   if(g.follow&&gpsLast&&r<gpsLast.r/4)g.first=true;
   g.received=true;g.fresh=fresh;
   gpsLast={y,x,r:Math.max(1,r),t};g.problem='';g.last=Date.now();try{sessionStorage.setItem(gpsKey,JSON.stringify(gpsLast))}catch{}
@@ -4555,10 +4560,10 @@ function gpsOn(a,resume=false){
  request();
  // Ask for a recently cached precise fix as well as the fresh watch.
  if(live())try{navigator.geolocation.getCurrentPosition(update,e=>{if(e.code===1)error(e)},{enableHighAccuracy:true,maximumAge:300000,timeout:0})}catch{}
- if(live())try{g.id=navigator.geolocation.watchPosition(update,error,{enableHighAccuracy:true,maximumAge:0,timeout:6500})}catch{error({code:2})}
+ 
 
 }
-$('#my-gps').onclick=()=>{if(atlas?.gps)gpsStop(atlas);else gpsOn(atlas)};
+$('#my-gps').onclick=()=>{if(atlas?.gps||trailWatch!==null)gpsStop(atlas);else gpsOn(atlas)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&atlas?.gps)gpsStop(atlas,'',true);else if(!document.hidden&&currentPage==='map'&&gpsWanted&&atlas?.map)gpsOn(atlas,true)});
 window.addEventListener('pagehide',()=>{if(atlas?.gps)gpsStop(atlas,'',true)});
 window.addEventListener('pageshow',()=>{if(currentPage==='map'&&gpsWanted&&atlas?.map)gpsOn(atlas,true)});
@@ -4582,7 +4587,7 @@ function atlasFrame(a,point,z){
 }
 function atlasFocus(a,place,z=16,initial=false){
  if(a!==atlas||!place.point)return;
- if(wayPick>=0&&!initial)putPoint(wayPick,place.point,place.title); a.focus=place;a.zoom=z;
+ if(a.gps&&!initial)a.gps.follow=false;if(wayPick>=0&&!initial)putPoint(wayPick,place.point,place.title); a.focus=place;a.zoom=z;
  $('#map-google').href=googleMapsUrl(place.point.join(','));
  if(a.map){
   a.map.invalidateSize({pan:false});a.map.setView(place.point,z,{animate:false});
@@ -4807,7 +4812,7 @@ function renderTravelMap(){
   $('#atlas-query').value=dest;$('#map-google').href=googleMapsUrl(dest||first?.q||'지도');
   atlasText(a.home.point?'한 손가락으로 이동하고 두 손가락으로 확대하거나 축소하세요.':'검색을 눌러 여행지의 위치를 선택해 주세요.');
   mountAtlas(a);
- }else requestAnimationFrame(()=>{a.map?.invalidateSize({pan:false});if(a===atlas&&gpsWanted&&a.map&&!a.gps)gpsOn(a,true)});
+ }else requestAnimationFrame(()=>{a.map?.invalidateSize({pan:false});if(a===atlas&&currentPage==='map'){if(gpsWanted&&a.map&&!a.gps)gpsOn(a,true);if(mapMode65==='trail')paintTrail()}});
 }
 $('#atlas-home').onclick=()=>{if(atlas)selectAtlasPlace(atlas,atlas.home)};
 $('#atlas-search').onsubmit=e=>{
@@ -5550,8 +5555,8 @@ function wayToggle(which){
  if(mapMode65===which)return;
  const a=atlas;
  if(a)clearAtlasSearch(a);
- if(mapMode65==='trail'){stopTrail();a?.trailLayer?.remove()}
- invalidateWay();mapMode65=which;panel65();
+ if(mapMode65==='trail')a?.trailLayer?.remove()
+ invalidateWay();mapMode65=which;panel65();if(a?.gps)a.gps.follow=which==='map';
  if(a?.focus){atlasText(mapCaption(a.focus.title));$('#map-google').href=googleMapsUrl(a.focus.point.join(','))}
  a?.map?.invalidateSize({pan:false});
  if(which==='trail'){
@@ -5633,7 +5638,7 @@ function wayPins(points,shape){
  a.map.fitBounds(shape||points,{padding:[40,50],maxZoom:16})
 }
 async function runWay(){
- invalidateWay();const k=wayId;
+ invalidateWay();if(atlas?.gps)atlas.gps.follow=false;const k=wayId;
  if(wayInputs.some(el=>!el.value.trim())){wayMsg.textContent='출발지와 도착지를 입력해 주세요.';return}
  const pts=wayInputs.map(wayKnown),[a,b]=pts,[from,to]=wayInputs.map((el,i)=>pts[i]?.join(',')||el.value.trim());
  wayAnchor(wayLinks,'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:from,destination:to,travelmode:wayMode}),wayMode==='transit'?'Google 지도 · 시간표와 운임':'Google 지도 안내');
@@ -5684,14 +5689,17 @@ function trailLoad(){
  }catch{trailBlocked=true}
 }
 function trailLabel(note=''){
+ const badge=$('#navGPS66'),active=trailWatch!==null;
+ badge.textContent=active?'지도 기록':'지도';badge.classList.toggle('tracking',active);
+ badge.title=active?'발자국 기록 중 · 지도에서 중지':'지도';
  let dist=0;
  if(atlas?.map)trailPoints.forEach(([y,x,t,start],i)=>{if(i&&!start)dist+=atlas.map.distance(trailPoints[i-1].slice(0,2),[y,x])});
  $('#trailStats').textContent=(trailBlocked?'기기 기록을 읽을 수 없습니다.':(trailWatch===null?'기록 정지':'● 기록 중')+' · '+trailPoints.length+'곳 · 약 '+(dist/1000).toFixed(2)+' km')+(note?' · '+note:'');
  $('#trailRun').textContent=trailWatch===null?'기록 시작':'기록 중지'
 }
 function stopTrail(note=''){
- ++trailToken;if(trailWatch!==null)navigator.geolocation?.clearWatch(trailWatch);
- trailWatch=null;trailBreak=true;trailGap=false;trailLabel(note)
+ suspended66=false;++trailToken;if(trailWatch!==null)navigator.geolocation?.clearWatch(trailWatch);
+ trailWatch=null;trailBreak=true;trailGap=false;trailLabel(note);if(gpsWanted||atlas?.gps)gpsStop(atlas,note)
 }
 function trailIcon(html,size){
  return L.divIcon({className:'trailArt',html,iconSize:[size,size],iconAnchor:[size/2,size/2]})
@@ -5703,7 +5711,7 @@ function trailArt(kind){
  return trailIcon('<svg viewBox="0 0 62 62" stroke="#674e43" stroke-width="2.2" stroke-linejoin="round"><ellipse fill="#cde4a7" cx="31" cy="45" rx="29" ry="8"/>'+(kind?castle:tree+tent)+'</svg>',44)
 }
 function paintTrail(){
- const a=atlas;if(!a||$('#trailPanel').hidden)return;
+ const a=atlas;if(!a||currentPage!=='map'||document.hidden||$('#trailPanel').hidden)return;
  trailLoad();trailLabel();if(!a.map||!a.map.getPane('mapPane')||!a.map.getZoom())return;
  a.trailLayer?.remove();const m=a.map,g=a.trailLayer=L.layerGroup().addTo(m),segments=[];
  for(const [y,x,t,start] of trailPoints){if(start===2&&segments.length){
@@ -5750,18 +5758,36 @@ function recordTrail(pos,k){
  try{
   const next=trailPoints.concat([row]);localStorage.setItem(trailKey,JSON.stringify(next));trailPoints=next
  }catch{stopTrail('저장 공간을 확인해 주세요.');return}
- if(trailBreak)atlas.map.setView([y,x],16);trailBreak=false;trailGap=false;paintTrail()
+ const visible=currentPage==='map'&&!document.hidden&&!$('#trailPanel').hidden;
+ if(trailBreak&&visible)atlas.map.setView([y,x],16);trailBreak=false;trailGap=false;
+ if(visible)paintTrail()
+}
+function start66(resuming=false){
+ if(!resuming)trailLoad();
+ if(trailBlocked){gpsText('기기 기록을 읽을 수 없습니다.');return false}
+ if(!atlas?.map||!atlas.map.getZoom()||!navigator.geolocation){trailLabel('지도와 위치 권한을 확인해 주세요.');return false}
+ const k=++trailToken;
+ if(resuming&&trailWatch!==null)navigator.geolocation.clearWatch(trailWatch);
+ trailWatch=null;
+ try{
+  trailWatch=navigator.geolocation.watchPosition(p=>{
+   if(k!==trailToken||document.hidden)return;
+   if(trailKey!=='journal.trails.1.'+gallerySpace()){stopTrail();return}
+   recordTrail(p,k);
+   if(k===trailToken)atlas?.gps?.update(p)
+  },e=>{
+   if(k!==trailToken)return;
+   if(e.code===1){gpsConsent35=false;stopTrail('위치 권한이 필요합니다.')}
+   else gap61(k)
+  },{enableHighAccuracy:true,maximumAge:0,timeout:35000});
+  trailLabel('위치 확인 중');return true
+ }catch{stopTrail('위치 권한을 확인해 주세요.');return false}
 }
 $('#trailRun').onclick=()=>{
  if(trailWatch!==null)return stopTrail();
- if(trailBlocked)return;
- if(!atlas?.map||!atlas.map.getZoom()||!navigator.geolocation)return trailLabel('지도와 위치 권한을 확인해 주세요.');
- const k=++trailToken;
- try{
-  trailWatch=navigator.geolocation.watchPosition(p=>recordTrail(p,k),e=>{if(k===trailToken){if(e.code===1)stopTrail('위치 권한이 필요합니다.');else gap61(k)}},{enableHighAccuracy:true,maximumAge:0,timeout:35000});trailLabel('위치 확인 중')
- }catch{stopTrail('위치 권한을 확인해 주세요.')}
+ if(start66()){gpsOn(atlas,true);if(atlas?.gps)atlas.gps.follow=true}
 };
-$('#trailFit').onclick=()=>{if(atlas?.map&&trailPoints.length)atlas.map.fitBounds(trailPoints.map(p=>p.slice(0,2)),{padding:[44,44],maxZoom:17})};
+$('#trailFit').onclick=()=>{if(atlas?.gps)atlas.gps.follow=false;if(atlas?.map&&trailPoints.length)atlas.map.fitBounds(trailPoints.map(p=>p.slice(0,2)),{padding:[44,44],maxZoom:17})};
 $('#trailErase').onclick=()=>{
  if(!confirm('이 기기에 저장한 이 여행의 발자국을 모두 삭제하시겠습니까?'))return;
  stopTrail();try{localStorage.removeItem(trailKey);trailPoints=[];trailBlocked=false;paintTrail()}catch{trailLabel('삭제하지 못했습니다.')}
@@ -5770,14 +5796,26 @@ function attachTravelExtras(a){
  a.map.on('click',ev=>{if(wayPick>=0&&a===atlas){clearAtlasSearch(a);putPoint(wayPick,[ev.latlng.lat,ev.latlng.lng])}});
  a.map.on('moveend',()=>{if(atlas===a)paintTrail()});paintTrail()
 }
-function clearTravelExtras(){
+function clearTravelExtras(){gpsConsent35=false;
  stopTrail();trailKey='';trailPoints=[];invalidateWay();
  for(const el of wayInputs){el.value='';el.point=null}
  mapMode65='map';panel65()
  $('#atlas-canvas').classList.remove('storybook')
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&trailWatch!==null)stopTrail('화면이 가려져 기록을 멈췄습니다.')});
-window.addEventListener('pagehide',()=>{if(trailWatch!==null)stopTrail()});
+let suspended66=false;
+function visibility66(){
+ if(trailWatch===null){suspended66=false;return}
+ if(document.hidden){suspended66=true;trailGap=true;return}
+ if(!suspended66)return;
+ suspended66=false;
+ if(start66(true)&&currentPage==='map'){gpsOn(atlas,true);paintTrail()}
+}
+document.addEventListener('visibilitychange',visibility66);
+window.addEventListener('pageshow',visibility66);
+window.addEventListener('pagehide',e=>{
+ if(trailWatch===null)return;
+ if(e.persisted){suspended66=true;trailGap=true}else stopTrail()
+});
 
 init();
 })();
@@ -5789,7 +5827,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c065', appRoot);
+    const workerUrl = new URL('sw.js?v=c066', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
