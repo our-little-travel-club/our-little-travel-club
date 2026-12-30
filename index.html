@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_087">
+<meta name="journal-shell" content="261227c_088">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -1531,6 +1531,51 @@ body :is(.page,.bottom-nav) :is(.hub-tab.active,.tool-tab.active,.tool-filter bu
  #schedule-list button.tj-event:hover{background:color-mix(in srgb,var(--tone) 88%,#8ea39b)}
 }
 body :is(.page,.bottom-nav) :is(.hub-tab,.tool-tab,.tool-filter button,#schedule-days button,.nav-item):active{background:color-mix(in srgb,var(--green) 17%,var(--card))}
+</style><style id="journal-088">#schedule-list .tj-day header,#home-schedule .home-weekly-day-head,#home-schedule .home-weekly-corner{background:#f0fbf9;color:#066e65}
+#schedule-list .tj-scroll{background:#fff}
+#schedule-list .tj-hour span,#home-schedule .home-weekly-time{color:#51656c;background:#fff}
+#schedule-list .tj-hour{border-color:#e0e9eb}
+#schedule-list button.tj-event{background:var(--tone);border-radius:11px;color:#172730}
+#schedule-list button.tj-event.tj-stack{padding:3px 8px;gap:0}
+#schedule-list .tj-event.tj-stack>span,#schedule-list .tj-event .tj-head time,#schedule-list .tj-event.tj-summary>span{color:#00776e;font-size:12px;font-weight:700;line-height:18px}
+#schedule-list .tj-event.tj-stack>b{white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--title-lines);max-height:calc(var(--title-lines)*18px)}
+#schedule-list button.tj-event .tj-note{color:#485960;margin-top:0}
+#home-schedule .home-weekly-cell{background:white}
+#home-schedule .home-weekly-cell .home-weekly-event{background:var(--event-pastel);border:0;border-radius:10px;flex:1 0 auto;padding:9px}
+#home-schedule .home-weekly-event b{color:#162932;word-break:normal;white-space:normal}
+#home-schedule .home-weekly-event small{color:#495d67}
+#home-schedule .home-weekly-event .preview-note88{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;word-break:normal;margin-top:4px}
+@media(min-width:1000px){
+ #home-schedule .home-weekly-grid{min-height:100%;grid-template-rows:max-content;grid-auto-rows:auto;align-content:stretch}
+ #home-schedule .home-weekly-cell{padding:7px;min-height:66px}
+ #home-schedule .home-weekly-cell .home-weekly-event{padding:12px 10px}
+ #home-schedule .home-weekly-event small{font-size:13px}
+}
+#tj-details{padding:12px 20px 10px}
+#tj-details header,#tj-details footer{display:flex;align-items:center;gap:8px}
+#tj-details header{justify-content:space-between;font-size:14px;color:#006f66;font-weight:700}
+#tj-details h2{margin:8px 0;font-size:18px;line-height:1.55}
+#tj-details p{color:#44565f;margin:6px 0;font-size:15px}
+#tj-details footer{justify-content:flex-end;border-top:1px solid #e1eaeb;padding-top:6px;margin-top:18px}
+#tj-details button,#album-detail72 button.action88,#album-detail72 #detail-close72{display:inline-flex;align-items:center;justify-content:center;min-width:42px;width:42px;height:42px;min-height:42px;flex:none;margin:0;padding:0;border:0;border-radius:12px;background:none;color:#576971;box-shadow:none}
+#tj-details button svg,#album-detail72 button.action88 svg,#detail-close72 svg{width:19px;height:19px}
+#tj-details button.delete,#album-detail72 button.action88.delete{color:#a34d44}
+#detail-actions72{gap:6px}
+#detail-actions72 [data-detail-action="save-original"]{margin-right:auto}
+#tj-details button:hover,#album-detail72 button.action88:hover,#detail-close72:hover{background:#e4f6f3;color:#006f66}
+#tj-details button.delete:hover,#album-detail72 button.action88.delete:hover{background:#fff0ed;color:#a34d44}
+body .page article :is(.mate-actions,.event-actions,.link-actions,.post-controls,.tool-actions){justify-content:flex-end}
+body .page article :is(.mate-actions,.event-actions,.link-actions,.post-controls,.tool-actions) button[data-icon-action]:is([aria-label="수정"],[aria-label="삭제"]){width:40px;height:40px;flex:none;padding:0;border-radius:12px}
+#tj-details footer button:first-child{margin:0}
+#schedule-list button.tj-event.tj-inline{justify-content:center}
+#schedule-list .tj-event.tj-stack>b{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:370px){#schedule-list .tj-event.tj-stack>b{word-break:normal}}
+#reviews-list article .tool-actions,#link-list article .link-actions{justify-content:flex-end;gap:2px}
+#reviews-list .tool-actions .heart-group74{margin-right:auto}
+#link-list article .link-actions button[data-edit-link],#reviews-list article .tool-actions button[data-edit-review]{margin-left:0}
+@media(min-width:1000px){
+ #home-schedule .home-weekly-cell .home-weekly-event{display:flex;flex-direction:column;justify-content:center}
+}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </symbol><symbol id="i-log-out" viewBox="0 0 24 24"> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </symbol><symbol id="i-pencil" viewBox="0 0 24 24"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </symbol><symbol id="i-trash-2" viewBox="0 0 24 24"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </symbol><symbol id="i-map" viewBox="0 0 24 24"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </symbol><symbol id="i-download" viewBox="0 0 24 24"> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </symbol><symbol id="i-replace" viewBox="0 0 24 24"> <path d="M14 4a2 2 0 0 1 2-2" /> <path d="M16 10a2 2 0 0 1-2-2" /> <path d="M20 2a2 2 0 0 1 2 2" /> <path d="M22 8a2 2 0 0 1-2 2" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a3 3 0 0 1 3-3h1" /> <rect x="2" y="14" width="8" height="8" rx="2" /> </symbol><symbol id="i-switch-spaces" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.2"/><rect x="13" y="13" width="9" height="9" rx="2.2"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9m-2.25-2.25L20 9l2.25-2.25M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15m2.25 2.25L4 15l-2.25 2.25"/></symbol><symbol id="i-repeat-2" viewBox="0 0 24 24"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </symbol><symbol id="i-settings" viewBox="0 0 24 24"> <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </symbol><symbol id="i-send" viewBox="0 0 24 24"> <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </symbol><symbol id="i-house" viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"> <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </symbol><symbol id="i-images" viewBox="0 0 24 24"> <path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /> </symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /> </symbol><symbol id="i-users-round" viewBox="0 0 24 24"> <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </symbol><symbol id="i-flag" viewBox="0 0 24 24"> <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /> </symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"> <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </symbol><symbol id="i-tickets" viewBox="0 0 24 24"> <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" /> <path d="M6 10V8" /> <path d="M6 14v1" /> <path d="M6 19v2" /> <rect x="2" y="8" width="20" height="13" rx="2" /> </symbol><symbol id="i-list-checks" viewBox="0 0 24 24"> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /> </symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"> <path d="m9 18 6-6-6-6" /> </symbol><symbol id="i-megaphone" viewBox="0 0 24 24"> <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </symbol><symbol id="i-message-circle" viewBox="0 0 24 24"> <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </symbol><symbol id="i-star" viewBox="0 0 24 24"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </symbol><symbol id="i-link-2" viewBox="0 0 24 24"> <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </symbol><symbol id="i-calendar" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </symbol><symbol id="i-users" viewBox="0 0 24 24"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol><symbol id="i-map-pin" viewBox="0 0 24 24"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </symbol><symbol id="i-plus" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="M12 5v14" /> </symbol><symbol id="i-image-plus" viewBox="0 0 24 24"> <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </symbol><symbol id="i-list" viewBox="0 0 24 24"> <path d="M3 12h.01" /> <path d="M3 18h.01" /> <path d="M3 6h.01" /> <path d="M8 12h13" /> <path d="M8 18h13" /> <path d="M8 6h13" /> </symbol><symbol id="i-folder-heart" viewBox="0 0 24 24"> <path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5" /> <path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z" /> </symbol><symbol id="i-square-check" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" /> </symbol><symbol id="i-square-minus" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 12h8" /> </symbol><symbol id="i-square" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> </symbol><symbol id="i-undo-2" viewBox="0 0 24 24"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /> </symbol><symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol><symbol id="i-external-link" viewBox="0 0 24 24"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol><symbol id="i-link" viewBox="0 0 24 24"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </symbol><symbol id="i-palette" viewBox="0 0 24 24"> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </symbol><symbol id="i-compass" viewBox="0 0 24 24"> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /> </symbol><symbol id="i-square-pen" viewBox="0 0 24 24"> <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </symbol><symbol id="i-cloud" viewBox="0 0 24 24"> <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </symbol><symbol id="i-eraser" viewBox="0 0 24 24"> <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" /> <path d="M22 21H7" /> <path d="m5 11 9 9" /> </symbol><symbol id="i-door-open" viewBox="0 0 24 24"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" /> </symbol></svg>
@@ -1747,7 +1792,7 @@ body :is(.page,.bottom-nav) :is(.hub-tab,.tool-tab,.tool-filter button,#schedule
  <div id="original-progress" hidden><span role="status" id="original-text"></span><progress id="original-meter" aria-label="원본 다운로드"></progress></div>
   <div class="lightbox-caption" id="lightbox-caption"></div><div class="journal-pages" id="photo-pages" role="group" aria-label="앨범 사진 이동" hidden><button type="button" data-prev aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button type="button" data-next aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button id="post-original-save" type="button" hidden>원본 저장</button>
 </div>
-<dialog id="album-detail72" class="album-detail72"><div class="detail72-head"><strong>앨범 상세</strong><button type="button" id="detail-close72" aria-label="닫기">×</button></div><button type="button" id="detail-image72" aria-label="원본 크게 보기"></button><div id="detail-info72"></div><div id="detail-actions72"></div></dialog><div class="toast" id="toast"></div>
+<dialog id="album-detail72" class="album-detail72"><div class="detail72-head"><strong>앨범 상세</strong><button type="button" id="detail-close72" aria-label="닫기" title="닫기" autofocus><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div><button type="button" id="detail-image72" aria-label="원본 크게 보기"></button><div id="detail-info72"></div><div id="detail-actions72"></div></dialog><div class="toast" id="toast"></div>
 <script>
 (()=>{
 'use strict';
@@ -2514,6 +2559,15 @@ function renderHomeSchedulePreview(){
   });
   const hasUnscheduled=timedEvents.some(x=>!x._homeTime);
   const rowTimes=[...times,...(hasUnscheduled?['미정']:[])];
+  // Sparse previews use nearby real clock labels to balance the right-hand panels.
+  if(times.length&&times.length<5){
+   const a=minuteOfDay(times[0]),b=minuteOfDay(times.at(-1));
+   const stamp=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+   for(let i=1;i<=2&&rowTimes.length<5;i++){
+    if(a>=60*i)rowTimes.unshift(stamp(a-60*i));
+    if(b+60*i<1440&&rowTimes.length<5)rowTimes.splice(rowTimes.length-Number(hasUnscheduled),0,stamp(b+60*i));
+   }
+  }
   const cellsByTime=new Map();
   let columns=1;
   for(const x of timedEvents){
@@ -2538,7 +2592,7 @@ function renderHomeSchedulePreview(){
     const isUnscheduled=time==='미정';
     const cells=days.map(day=>{
       const items=cellsByTime.get(day+'|'+time)||[];
-      const cards=items.map(x=>`<div class="home-weekly-event" style="--event-pastel:${schedulePastel(x)}" title="${esc(x.title||'제목 없는 일정')}"><b>${esc(x.title||'제목 없는 일정')}</b>${x.endTime?'<small>'+esc(tripRange(x))+'</small>':''}${x.tag?`<small>${esc(x.tag)}</small>`:''}</div>`).join('');
+      const cards=items.map(x=>`<div class="home-weekly-event" style="--event-pastel:${schedulePastel(x)}" title="${esc(x.title||'제목 없는 일정')}"><b>${esc(x.title||'제목 없는 일정')}</b>${x.endTime?'<small>'+esc(tripRange(x))+'</small>':''}${x.tag?`<small>${esc(x.tag)}</small>`:''}${x.detail?'<small class="preview-note88">'+esc(x.detail)+'</small>':''}</div>`).join('');
       return `<div class="home-weekly-cell${items.length>1&&!isUnscheduled?' simultaneous':''}">${cards||'<span class="home-weekly-empty-slot" aria-hidden="true"></span>'}</div>`;
     }).join('');
     return `<div class="home-weekly-time">${esc(time)}</div>${cells}`;
@@ -2740,7 +2794,9 @@ function renderMinutePlanner(root,parts){
   const items=parts.filter(p=>p.day===day), events=items.filter(p=>p.start!==null);
   // Start-only records can use nearby free space for text, without moving other events.
   for(const p of events){
-   if(!p.point||!p.x.detail)continue;
+   if(!p.point)continue;
+   const siblings=events.filter(q=>q.start===p.start);
+   if(siblings.length===1&&!p.x.detail&&String(p.x.title||'').length<15)continue;
    const next=events.reduce((n,q)=>q.start>p.start?Math.min(n,q.start):n,1440);
    p.stop=Math.max(p.stop,Math.min(next,p.start+60));
   }
@@ -2755,15 +2811,16 @@ function renderMinutePlanner(root,parts){
    const pos=summary?'':'top:'+((start-first*60)*unit)+'px;height:'+h+'px;left:calc('+100*col/count+'% + 2px);width:calc('+100/count+'% - 4px)';
    const unscheduled=start===null;
    const inline=!summary&&h<64;
+   const titleRows=Math.max(1,Math.min(5,Math.floor((h-24-(x.detail?18:0))/18)));
    const rows=unscheduled?4:summary?0:Math.max(0,Math.floor((h-(inline?24:46))/18));
    const startLabel=continued?'00:00':x.time;
-   const textTime=inline&&count>1?startLabel:range;
+   const textTime=inline&&count>1?startLabel:range+(point&&x.tag&&String(x.tag).length<=4&&title.length<=10?' · '+x.tag:'');
    const note=rows&&x.detail?'<small class="tj-note" style="--rows:'+rows+'">'+esc(x.detail)+'</small>':'';
    const heading=inline?'<span class="tj-head"><time>'+esc(textTime)+'</time><b>'+esc(title)+'</b></span>':
     '<span>'+esc(range)+(x.tag?' · '+esc(x.tag):'')+'</span><b>'+esc(title)+'</b>';
    const content=summary&&!unscheduled?'<span>'+esc(range)+'</span><b>'+esc(title)+'</b>':!summary&&h<30?'':heading+note;
-   const cls=unscheduled?' tj-summary tj-unscheduled':summary?' tj-summary':inline?' tj-copy tj-inline':' tj-copy';
-   return '<button type="button" class="tj-event'+cls+'" data-tj-id="'+esc(x.id)+'" '+(summary&&!unscheduled?'':'data-reading-id="'+esc(x.id)+'"')+' aria-haspopup="dialog" aria-label="'+esc(label)+'" style="--tone:'+schedulePastel(x)+';'+pos+'">'+content+'</button>';
+   const cls=unscheduled?' tj-summary tj-unscheduled':summary?' tj-summary':inline?' tj-copy tj-inline':' tj-copy tj-stack';
+   return '<button type="button" class="tj-event'+cls+'" data-tj-id="'+esc(x.id)+'" '+(summary&&!unscheduled?'':'data-reading-id="'+esc(x.id)+'"')+' aria-haspopup="dialog" aria-label="'+esc(label)+'" style="--title-lines:'+titleRows+';--tone:'+schedulePastel(x)+';'+pos+'">'+content+'</button>';
   }
   // Give short blocks a readable caption in a free gap without lengthening the block.
   let captions='',cursor=first*60;
@@ -2791,13 +2848,13 @@ $('#schedule-list').addEventListener('click',e=>{
  const item=state.schedule.find(x=>String(x.id)===btn.dataset.tjId);
  if(!item)return;
  const x=normalizeScheduleRecord(item);
- tjDialog.innerHTML='<div>DAY '+esc(x.day||1)+' · '+esc(tripRange(x))+'</div><h2 id="tj-title">'+esc(x.title||'제목 없는 일정')+'</h2><p>'+esc([x.tag,x.detail].filter(Boolean).join('\n'))+'</p><footer><button class="danger" value="delete">삭제</button><button class="outline" value="edit">수정</button><button class="primary" value="close" autofocus>닫기</button></footer>';
+ tjDialog.innerHTML=`<header><span>DAY ${esc(x.day||1)} · ${esc(tripRange(x))}</span><button type="button" value="close" aria-label="닫기" title="닫기" autofocus><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6"/></svg></button></header><h2 id="tj-title">${esc(x.title||'제목 없는 일정')}</h2><p>${esc([x.tag,x.detail].filter(Boolean).join('\n'))}</p><footer><button type="button" value="edit" class="action88 edit" data-icon-action aria-label="수정" title="수정"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button type="button" value="delete" class="action88 delete" data-icon-action aria-label="삭제" title="삭제"><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button></footer>`;
  tjDialog.onclick=async ev=>{
   const action=ev.target.closest('button')?.value;
   if(!action)return;
   tjDialog.close();
   if(action==='edit')addOrEditSchedule(x);
-  if(action==='delete'&&confirm('공유 일정에서 이 항목을 삭제하시겠습니까?')){
+  if(action==='delete'&&confirm('‘'+(x.title||'제목 없는 일정')+'’ 일정을 삭제하시겠습니까?')){
    try{await api('deleteSchedule',accessCode,x.id);await afterSave()}catch(err){toast(err.message)}
   }
  };
@@ -5805,7 +5862,7 @@ let detailItem72=null;
 function openDetail72(item,view){
  detailItem72=item;const image=$('#detail-image72');image.replaceChildren();const thumb=view.querySelector('img');if(thumb){const copy=thumb.cloneNode();copy.removeAttribute('style');image.append(copy)}else image.textContent='원본 보기';
  const date=new Date(item.createdAt);$('#detail-info72').innerHTML=`<div class="detail-caption72">${esc(item.caption||'')}</div><small>${esc(item.author||'여행 메이트')} · ${esc(Number.isNaN(date.getTime())?'':date.toLocaleDateString('ko-KR'))}</small>`;
- $('#detail-actions72').innerHTML=heart('media',item.id)+`<button type="button" data-detail-action="save-original">원본 저장</button><button type="button" data-detail-action="edit-media-caption">편집</button><button type="button" data-detail-action="delete-media">삭제</button>`;
+ $('#detail-actions72').innerHTML=heart('media',item.id)+`<button type="button" data-detail-action="save-original">원본 저장</button><button type="button" data-detail-action="edit-media-caption" class="action88 edit" data-icon-action aria-label="수정" title="수정"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></button><button type="button" data-detail-action="delete-media" class="action88 delete" data-icon-action aria-label="삭제" title="삭제"><svg class="ico" aria-hidden="true"><use href="#i-trash-2"/></svg></button>`;
  if(!detail72.open)detail72.showModal();
 }
 $('#detail-close72').onclick=()=>detail72.close();
@@ -6244,7 +6301,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c087', appRoot);
+    const workerUrl = new URL('sw.js?v=c088', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
