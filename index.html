@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_056">
+<meta name="journal-shell" content="261227c_057">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행일기">
 <meta name="description" content="여행을 함께 준비하고 기록하는 OUR LITTLE TRAVEL JOURNAL">
-<link rel="manifest" href="./manifest.json?v=261227c056">
+<link rel="manifest" href="./manifest.json?v=261227c057">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=038">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=038">
 <!-- Kakao Small Sans: served from Kakao official kakao/kakao-font repository; OFL-1.1. -->
@@ -935,6 +935,12 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 .journal-pages button{display:grid;place-items:center;padding:0;width:40px;height:40px;border:0;border-radius:50%;background:var(--mint);color:inherit;cursor:pointer}
 .journal-pages button:disabled{opacity:.33;cursor:default}
 .journal-pages svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:650px){
+ #shop-pages{display:none!important}
+ #page-tools #shopping-list{height:auto!important}
+ #page-tools #shopping-list>.shopping-card{transform:none!important}
+}
+@media not all and (min-width:650px){
 #shop-pages{margin-top:6px}
 #page-tools #shopping-list{display:flex;flex-flow:row nowrap;align-items:flex-start;position:relative;width:100%;max-width:610px;margin:0 auto;box-sizing:border-box;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0;overflow-anchor:none}
 #page-tools #shopping-list::-webkit-scrollbar{display:none}
@@ -942,6 +948,7 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 #page-tools #shopping-list>*{flex:0 0 100%;width:100%;box-sizing:border-box;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;transform-origin:center 15%}
 #page-tools #shopping-list.dragging{scroll-snap-type:none;cursor:grabbing}
 @media(pointer:fine){#shopping-list.deck-many .shopping-card{cursor:grab;user-select:none}#shopping-list button{cursor:pointer}}
+}
 #photo-pages{color:white;flex:none;padding:0 8px}
 #photo-pages button{background:#ffffff1c;border:1px solid #ffffff30;width:44px;height:44px}
 #media-lightbox:has(.paging){overflow:hidden;overscroll-behavior-x:contain}
@@ -951,7 +958,7 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 #media-lightbox:has(.paging) #lightbox-caption{max-height:15vh;overflow:auto;flex-shrink:0}
 @media(prefers-reduced-motion:no-preference){
  #lightbox-content.paging:not(.following){transition:transform .16s ease-out}
- #shopping-list:not(.dragging){transition:height .18s ease-out}
+ @media not all and (min-width:650px){#shopping-list:not(.dragging){transition:height .18s ease-out}}
 }
 </style></head>
 <body>
@@ -2925,6 +2932,7 @@ async function savePhotoDraft(data,plan,space){
 }
 
 const deck=$('#shopping-list'),deckBar=$('#shop-pages');
+const shopGrid=matchMedia('(min-width:650px)');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let deckIndex=0,deckKey='',deckFilter='',deckFrame=0,deckMouse=null;
 function pageControls(bar,index,count){
@@ -2941,7 +2949,7 @@ function deckStep(){
 function deckTarget(i,n){return Math.max(0,Math.min(i,n-1))}
 function measureDeck(){
  deckFrame=0;
- if(!deck.clientWidth||!deck.firstElementChild?.matches('.shopping-card'))return;
+ if(shopGrid.matches||!deck.clientWidth||!deck.firstElementChild?.matches('.shopping-card'))return;
  const cards=deck.children,step=deckStep(),pos=step?deck.scrollLeft/step:0;
  deckIndex=deckTarget(Math.round(pos),cards.length);
  const active=cards[deckIndex];deckKey=active.dataset.readingId;
@@ -2955,9 +2963,28 @@ function measureDeck(){
   if(style.transform!==tilt)style.transform=tilt;
  }
 }
-function queueDeck(){if(!deckFrame)deckFrame=requestAnimationFrame(measureDeck)}
+function queueDeck(){if(!shopGrid.matches&&!deckFrame)deckFrame=requestAnimationFrame(measureDeck)}
 const deckObserver=typeof ResizeObserver==='function'?new ResizeObserver(queueDeck):null;
+function syncShopLayout(){
+ deckMouse=null;
+ deckObserver?.disconnect();
+ deck.classList.remove('dragging');
+ if(shopGrid.matches){
+  deckBar.hidden=true;
+  deck.classList.remove('deck-many');
+  deck.removeAttribute('tabindex');
+  deck.style.height='';
+  deck.scrollLeft=0;
+  for(const card of deck.children)card.style.transform='';
+ }else{
+  deck.setAttribute('tabindex','0');
+  refreshDeck(true,deck.firstElementChild?.dataset.readingId);
+ }
+}
+shopGrid.addEventListener('change',syncShopLayout);
+syncShopLayout();
 function refreshDeck(changed,priorFirst){
+ if(shopGrid.matches)return;
  const reset=deckFilter!==shoppingFilter;
  deckFilter=shoppingFilter;
  const cards=[...deck.querySelectorAll(':scope > .shopping-card')];
@@ -2974,6 +3001,7 @@ function refreshDeck(changed,priorFirst){
  queueDeck();
 }
 function moveDeck(delta){
+ if(shopGrid.matches)return;
  const index=deckTarget(deckIndex+delta,deck.children.length);
  deck.scrollTo({left:index*deckStep(),behavior:reduceMotion.matches?'instant':'smooth'});
 }
@@ -2983,11 +3011,12 @@ deck.addEventListener('scroll',queueDeck,{passive:true});
 deck.addEventListener('load',queueDeck,true);
 window.addEventListener('resize',queueDeck);
 deck.addEventListener('keydown',e=>{
+ if(shopGrid.matches)return;
  if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();moveDeck(e.key==='ArrowLeft'?-1:1);
 });
 deck.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='mouse'||e.button!==0||!deck.classList.contains('deck-many')||e.target.closest('button,a,input'))return;
+ if(shopGrid.matches||e.pointerType!=='mouse'||e.button!==0||!deck.classList.contains('deck-many')||e.target.closest('button,a,input'))return;
  deckMouse={id:e.pointerId,x:e.clientX,start:deck.scrollLeft,index:deckIndex};
 });
 deck.addEventListener('pointermove',e=>{
@@ -3358,7 +3387,7 @@ function rememberTab(){
     const selector='article[data-note-id],article[data-media-thumb-card],article[data-reading-id],#home-schedule,#home-notebook,#home-tools';
     for(const el of root.querySelectorAll(selector)){
       const r=el.getBoundingClientRect();
-      if(!r.height||r.bottom<=edge||r.top>=innerHeight||el.classList.contains('shopping-card')&&el.dataset.readingId!==deckKey)continue;
+      if(!r.height||r.bottom<=edge||r.top>=innerHeight||!shopGrid.matches&&el.classList.contains('shopping-card')&&el.dataset.readingId!==deckKey)continue;
       const attr=['data-note-id','data-media-thumb-card','data-reading-id','id'].find(a=>el.hasAttribute(a));
       if(attr&&el.getAttribute(attr)){
         saved.selector='['+attr+'="'+CSS.escape(el.getAttribute(attr))+'"]';
@@ -4959,7 +4988,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c056', appRoot);
+    const workerUrl = new URL('sw.js?v=c057', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
