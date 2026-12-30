@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_058">
+<meta name="journal-shell" content="261227c_059">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행일기">
 <meta name="description" content="여행을 함께 준비하고 기록하는 OUR LITTLE TRAVEL JOURNAL">
-<link rel="manifest" href="./manifest.json?v=261227c058">
+<link rel="manifest" href="./manifest.json?v=261227c059">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=038">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=038">
 <!-- Kakao Small Sans: served from Kakao official kakao/kakao-font repository; OFL-1.1. -->
@@ -3357,6 +3357,15 @@ function addOrEditExpense(item,photoOnly=item?.scope==='receipt'){if(savingNow()
  const scope=gallerySpace(),old=parseJsonArray(item?.attachments),plan=old.map(a=>({a})),key=item?.id||id();
  const today=new Date(),localDate=new Date(today-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
  let busy=false;
+ const panel=document.createElement('fieldset');
+ panel.id='receipt-editor';
+ panel.innerHTML=`<legend>${photoOnly?'영수증 사진':'영수증 (선택)'}</legend>
+ <p>모든 참여자가 원본을 볼 수 있습니다. 카드번호 등 민감한 정보는 가려 주세요.</p>
+ <div class="rc-actions"><button type="button" class="outline" id="rc-camera">영수증 촬영</button><button type="button" class="outline" id="rc-select">사진 선택</button></div>
+
+ <details><summary>다른 첨부 방법</summary><div class="rc-more"><button type="button" id="rc-disk">파일에서 선택</button><button type="button" id="rc-direct">브라우저 카메라 열기</button></div></details>
+ <div id="rc-live" hidden><video muted playsinline autoplay></video><div class="rc-actions"><button type="button" class="primary" id="rc-shot">촬영하기</button><button type="button" class="outline" id="rc-stop">카메라 닫기</button></div></div>
+ <div role="status" class="rc-info" id="rc-notice"></div><div id="rc-list"></div>`;
  openModal(photoOnly?(item?'영수증 수정':'영수증 보관'):(item?'지출 수정':'지출 기록'),photoOnly?[{name:'description',label:'메모 (선택)',placeholder:'예: 요나고 기념품 가게'},{name:'date',label:'날짜 (선택)',type:'date'}]:expenseFields(),item?expenseRow(item):{scope:'shared',category:'식비',date:localDate},async v=>{
    if(busy)throw Error('저장 중');
    if(photoOnly&&!plan.length)throw Error('보관할 영수증 사진을 선택해 주세요.');
@@ -3382,27 +3391,8 @@ function addOrEditExpense(item,photoOnly=item?.scope==='receipt'){if(savingNow()
      await afterSave();toast(photoOnly?'영수증 저장 완료':'지출 저장 완료');
    }finally{busy=false;panel.disabled=false}
  });
- if(!photoOnly){
-  const unit=$('#modal-fields [name=currency]'),amount=$('#modal-fields [name=amount]');
-  const pair=document.createElement('div');pair.className='cash-inputs';
-  unit.closest('.field').before(pair);pair.append(unit.closest('.field'),amount.closest('.field'));
-  unit.onchange=()=>{
-   const c=units.get(unit.value);
-   amount.closest('label').firstChild.textContent='금액 ('+c.symbol+') *';
-   amount.step=String(1/c.scale);amount.min=amount.step;
-   amount.inputMode=c.digits?'decimal':'numeric';
-   amount.placeholder=c.digits?'예: 12.50':c.code==='JPY'?'예: 5200':'예: 25000';
-  };
-  unit.onchange();
- }
- $('#modal-fields').insertAdjacentHTML('beforeend',`<fieldset id="receipt-editor" ><legend>${photoOnly?'영수증 사진':'영수증 (선택)'}</legend>
- <p>모든 참여자가 원본을 볼 수 있습니다. 카드번호 등 민감한 정보는 가려 주세요.</p>
- <div class="rc-actions"><button type="button" class="outline" id="rc-camera">영수증 촬영</button><button type="button" class="outline" id="rc-select">사진 선택</button></div>
-
- <details><summary>다른 첨부 방법</summary><div class="rc-more"><button type="button" id="rc-disk">파일에서 선택</button><button type="button" id="rc-direct">브라우저 카메라 열기</button></div></details>
- <div id="rc-live" hidden><video muted playsinline autoplay></video><div class="rc-actions"><button type="button" class="primary" id="rc-shot">촬영하기</button><button type="button" class="outline" id="rc-stop">카메라 닫기</button></div></div>
- <div role="status" class="rc-info" id="rc-notice"></div><div id="rc-list"></div></fieldset>`);
- const panel=$('#receipt-editor'),list=$('#rc-list');
+ $('#modal-fields').append(panel);
+ const list=panel.querySelector('#rc-list');
  function draw(){
    list.replaceChildren();
    plan.forEach((p,i)=>{
@@ -3488,6 +3478,24 @@ function addOrEditExpense(item,photoOnly=item?.scope==='receipt'){if(savingNow()
  $('#rc-camera').onclick=()=>pick('camera');$('#rc-select').onclick=()=>pick('gallery');
  $('#rc-disk').onclick=()=>pick('disk');
  draw();
+ if(!photoOnly){
+  const unit=$('#modal-fields [name=currency]'),amount=$('#modal-fields [name=amount]');
+  const pair=document.createElement('div');pair.className='cash-inputs';
+  const unitField=unit.closest('.field'),amountField=amount.closest('.field');
+  const label=amountField.querySelector('label');
+  unit.id='expense-currency';amount.id='expense-amount';
+  unitField.querySelector('label').htmlFor=unit.id;label.htmlFor=amount.id;
+  unitField.before(pair);pair.append(unitField,amountField);
+  unit.onchange=()=>{
+   const c=units.get(unit.value);
+   label.textContent='금액 ('+c.symbol+') *';
+   amount.step=String(1/c.scale);amount.min=amount.step;
+   amount.inputMode=c.digits?'decimal':'numeric';
+   amount.placeholder=c.digits?'예: 12.50':c.code==='JPY'?'예: 5200':'예: 25000';
+  };
+  unit.onchange();
+ }
+
 }
 
 function addOrEditTask(item){openModal(item?'할 일 수정':'할 일 추가',taskFields(),item||{status:'pending'},async v=>{await api('saveTask',accessCode,{...v,id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()});await afterSave();toast('할 일 저장 완료');});}
@@ -5128,7 +5136,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c058', appRoot);
+    const workerUrl = new URL('sw.js?v=c059', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
