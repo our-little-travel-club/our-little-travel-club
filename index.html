@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_061">
+<meta name="journal-shell" content="261227c_062">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행일기">
 <meta name="description" content="여행을 함께 준비하고 기록하는 OUR LITTLE TRAVEL JOURNAL">
-<link rel="manifest" href="./manifest.json?v=261227c061">
+<link rel="manifest" href="./manifest.json?v=261227c062">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=038">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=038">
 <!-- Kakao Small Sans: served from Kakao official kakao/kakao-font repository; OFL-1.1. -->
@@ -1102,7 +1102,7 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
 <div class="line61"><select id="wayZone" aria-label="도착지 시간대"></select><button class="hot61" id="wayRun">경로 찾기</button></div>
 <small>‘지도’를 누른 뒤 지도 위를 탭하거나 위에서 장소를 검색해 선택하세요. 조회 시 지명은 Photon, 도로 경로의 양 끝 좌표는 FOSSGIS에 전송되어 서버에 기록될 수 있습니다.</small>
 <div role="status" id="wayMsg"></div><div class="line61" id="wayMatches"></div>
-<div id="waySummary"></div><div class="line61" id="wayLinks"></div>
+<div id="waySummary"></div><div id="fare62" hidden><div id="fareOut62" role="status"></div><div class="line61"><button id="fareReload62">운임 새로 조회</button><small>공식 요금표 · 1분마다 확인</small></div></div><div class="line61" id="wayLinks"></div>
 <details id="wayCalc" hidden><summary>현지 요금 직접 계산</summary>
 <div class="pair61"><input id="wayBase" type="number" min="0" placeholder="기본료" aria-label="기본료"><span>+</span><input id="wayKm" type="number" min="0" placeholder="km당 요금" aria-label="km당 요금"></div>
 <div class="line61"><select id="wayMoney" aria-label="요금 통화"></select><strong id="wayCost"></strong></div><small>기본료 + 전체 거리 × km당 요금 · 대기료와 할증 제외</small></details>
@@ -1181,10 +1181,10 @@ article.planner-event{background:var(--event-pastel,#eaf5ed);border:1px solid #3
         <div class="toolbar page-actions"><button class="primary" id="add-expense" aria-label="지출 기록" title="지출 기록"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
         <div class="tool-note">개인 지출도 모든 참여자에게 공개됩니다.</div>
         <div class="ledger-summary" id="expenses-summary"></div>
-        <div class="tool-filter"><button class="active" data-expense-filter="all">전체</button><button data-expense-filter="shared">공용</button><button data-expense-filter="personal">개인</button><button data-expense-filter="receipts">영수증</button><button id="fx-toggle" aria-expanded="false">실시간 환율</button></div><section class="wander" id="fxPanel" hidden>
-<div class="pair61"><select id="fxFrom" aria-label="기준 통화"></select><button id="fxSwap" aria-label="통화 맞바꾸기">⇄</button><select id="fxTo" aria-label="환산 통화"></select></div>
+        <div class="tool-filter"><button class="active" data-expense-filter="all">전체</button><button data-expense-filter="shared">공용</button><button data-expense-filter="personal">개인</button><button data-expense-filter="receipts">영수증</button><button id="fx-toggle" aria-expanded="false">은행 환율</button></div><section class="wander" id="fxPanel" hidden>
+<div class="line61"><select id="bank62" aria-label="환율 기준 은행"></select><a id="bankLink62" target="_blank" rel="noreferrer">공식 조회 ↗</a></div><div class="pair61"><select id="fxFrom" aria-label="기준 통화"></select><button id="fxSwap" aria-label="통화 맞바꾸기">⇄</button><select id="fxTo" aria-label="환산 통화"></select></div>
 <div class="line61"><input type="number" id="fxValue" value="100" min="0" step="any" aria-label="환산할 금액"><button class="hot61" id="fxFetch">새로 조회</button></div>
-<strong id="fxOut" role="status"></strong><small id="fxSource"></small></section>
+<strong id="fxOut" role="status"></strong><small id="fxSource"></small><small>화면을 보는 동안 1분마다 조회합니다. 새 고시가 없으면 직전 고시가 표시됩니다.</small><details id="manual62"><summary id="unit62"></summary><input type="number" inputmode="decimal" id="typed62" step="any" min="0" aria-label="직접 확인한 원화 환율" placeholder="원화 금액"><small>새로 조회하면 자동 갱신이 다시 시작됩니다.</small></details></section>
 
         <button type="button" class="outline" hidden id="add-receipt">＋ 영수증 사진만 추가</button><div class="tool-list" id="expenses-list"></div>
       </div>
@@ -1933,7 +1933,7 @@ function endSpace(){
  for(const id of ['#board-list','#shopping-list','#expenses-list']){
   const root=$(id);root._source=null;root.replaceChildren();
  }
- closeMediaLightbox();clearTalk();resetTravelMap();postThumbObserver?.disconnect();postThumbCache.clear();postThumbPending.clear();
+ closeMediaLightbox();++fxTicket;$('#typed62').value='';$('#fxPanel').hidden=true;$('#fx-toggle').classList.remove('active');$('#fx-toggle').setAttribute('aria-expanded','false');clearTalk();resetTravelMap();postThumbObserver?.disconnect();postThumbCache.clear();postThumbPending.clear();
  galleryDataCache.clear();originals.clear();originalJobs.clear();betterQueue.clear();upgradedPosts.clear();autoBudget=32*1024*1024;galleryThumbCache.clear();
  for(const url of galleryLocalPreviewCache.values())if(String(url).startsWith('blob:'))URL.revokeObjectURL(url);
  galleryLocalPendingItems.clear();galleryLocalPreviewCache.clear();
@@ -2812,7 +2812,7 @@ async function viewAlbum(item,button,direction=0){
  }catch(e){failView(ticket,e)}
 }
 
-function toolTabSwitch(tab){if(!['mates','schedule','shopping','packing','reservations','expenses','translate'].includes(tab))tab='mates';if(tab==='packing')tab='shopping';toolTab=tab;document.querySelectorAll('[data-tool-tab]').forEach(b=>b.classList.toggle('active',b.dataset.toolTab===tab));document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id==='tool-'+tab));renderToolPanel(tab);
+function toolTabSwitch(tab){if(tab==='expenses'&&toolTab!=='expenses'&&!$('#fxPanel').hidden&&!$('#typed62').value)readFx();if(!['mates','schedule','shopping','packing','reservations','expenses','translate'].includes(tab))tab='mates';if(tab==='packing')tab='shopping';toolTab=tab;document.querySelectorAll('[data-tool-tab]').forEach(b=>b.classList.toggle('active',b.dataset.toolTab===tab));document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p.id==='tool-'+tab));renderToolPanel(tab);
  const active=document.querySelector('#page-tools .tool-tab.active'),bar=active?.parentElement;
  if(bar&&bar.clientWidth){const pos=active.getBoundingClientRect(),outer=bar.getBoundingClientRect();
  if(pos.left<outer.left||pos.right>outer.right)bar.scrollLeft+=pos.left-outer.left-(bar.clientWidth-pos.width)/2;}
@@ -3659,7 +3659,7 @@ function showPage(name,fromNote=false){
   if(name==='board'||name==='chat'){hubView='chat';name='links';}
   const allowed=new Set(['home','map','tools','links','album','more','admin']);if(!allowed.has(name))name='home';
   if(name!=='map'&&trailWatch!==null)stopTrail();if(name!=='map'&&atlas?.gps)gpsStop(atlas,'',true);
-  currentPage=name;try{sessionStorage.setItem('oltc_last_page_v2',name);}catch(e){}
+  if(currentPage!==name)queueMicrotask(refresh62);currentPage=name;try{sessionStorage.setItem('oltc_last_page_v2',name);}catch(e){}
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
   const navName=name==='admin'?'more':name;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===navName));
   renderPage(name);
@@ -5219,26 +5219,85 @@ function drawFx(){
  const n=$('#fxValue').valueAsNumber,fmt=new Intl.NumberFormat('ko-KR',{style:'currency',currency:fxB.value,maximumFractionDigits:4});
  $('#fxOut').textContent=Number.isFinite(n*fxRate)&&n>=0? n.toLocaleString('ko-KR',{maximumFractionDigits:8})+' '+fxA.value+' ≈ '+fmt.format(n*fxRate):'금액을 확인해 주세요.'
 }
+const sources62={
+ nh:['NH농협은행','https://banking.nonghyup.com/servlet/PGMNP0001R.view'],
+ shinhan:['신한은행','https://bank.shinhan.com/index.jsp?cr=020501010000'],
+ hana:['하나은행','https://www.kebhana.com/cont/mall/mall15/mall1501/index.jsp']
+};
+const bank62=options61('bank62',Object.entries(sources62).map(([k,v])=>[k,v[0]]),'nh');
+let fareTicket62=0,fareRoute62=null;
+async function quote62(source){
+ const d=await jsonpRequest({mode:'travelQuotes62',source},16000);
+ if(!d?.ok||d.source!==source||!d.result||!(Math.abs(Date.now()-d.checked)<180000))throw Error();
+ return d
+}
+function checked62(d){return new Date(d.checked).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' 조회 · 한국 시간'}
+function unit62(c){return ['JPY','IDR','VND'].includes(c)?100:1}
+function clearManual62(){
+ $('#typed62').value='';$('#typed62').disabled=!([fxA.value,fxB.value].includes('KRW')&&fxA.value!==fxB.value);
+ $('#manual62').hidden=$('#typed62').disabled;
+ const c=fxA.value==='KRW'?fxB.value:fxA.value;
+ $('#unit62').textContent=sources62[bank62.value][0]+' · '+unit62(c)+' '+c+'당 원화 직접 입력';
+}
+function manual62(){
+ const v=$('#typed62').valueAsNumber;
+ if(!$('#typed62').value)return readFx();
+ ++fxTicket;fxRate=null;$('#fxSource').textContent='직접 입력한 값 · 자동 갱신 중지';
+ if(!(v>0&&isFinite(v))){$('#fxOut').textContent='양수를 입력해 주세요.';return}
+ fxRate=fxA.value==='KRW'?unit62(fxB.value)/v:v/unit62(fxA.value);drawFx()
+}
 async function readFx(){
- const k=++fxTicket,a=fxA.value,b=fxB.value;
- fxRate=null;$('#fxOut').textContent='환율 조회 중…';$('#fxSource').textContent='';
- let rate=1,source='동일 통화';
- if(a!==b)try{
-  const {data}=await journeyJSON('https://api.coinbase.com/v2/exchange-rates?currency=USD');
-  rate=Number(data.rates[b])/Number(data.rates[a]);if(!(rate>0&&isFinite(rate)))throw Error();
-  source='Coinbase · '+new Date().toLocaleString('ko-KR')+' 조회 · USD 교차 환율'
+ const k=++fxTicket,a=fxA.value,b=fxB.value,src=bank62.value,[label,url]=sources62[src];
+ $('#bankLink62').href=url;$('#bankLink62').textContent=label+' 공식 조회 ↗';
+ clearManual62();fxRate=null;$('#fxSource').textContent='';$('#fxOut').textContent='환율 조회 중…';
+ if(a===b){fxRate=1;drawFx();$('#fxSource').textContent='동일 통화';return}
+ try{
+  const d=await quote62(src);if(k!==fxTicket)return;
+  const codes=[a,b].filter(c=>c!=='KRW'),quotes=d.result;
+  if(!codes.every(c=>Number.isFinite(quotes[c]?.rate)&&quotes[c].rate>0&&quotes[c].stamp))throw Error();
+  if(codes.length>1&&quotes[a].stamp!==quotes[b].stamp)throw Error();
+  const rate=c=>c==='KRW'?1:quotes[c].rate;
+  fxRate=rate(a)/rate(b);drawFx();
+  const q=quotes[codes[0]];
+  $('#fxSource').textContent=label+' · '+(q.kind==='mid'?'현찰 매입·매도 중간값':'매매기준율')+(codes.length===2?' · 원화 교차 계산':'')+' · 고시 '+q.stamp+' · '+checked62(d)+' · 실제 결제 금액과 다를 수 있습니다.'
  }catch{
   if(k!==fxTicket)return;
-  try{
-   const v=await journeyJSON('https://api.frankfurter.dev/v2/rate/'+a+'/'+b);
-   rate=Number(v.rate);if(!(rate>0&&isFinite(rate)))throw Error();
-   source='Frankfurter · '+v.date+' 일별 기준 환율'
-  }catch{if(k===fxTicket)$('#fxOut').textContent='환율을 조회할 수 없습니다. 통화와 연결 상태를 확인해 주세요.';return}
+  $('#fxOut').textContent='고시 환율 확인 불가';
+  $('#fxSource').textContent=label+'의 해당 통화 고시표를 읽지 못했습니다. 공식 조회에서 확인해 주세요.'
  }
- if(k!==fxTicket)return;
- fxRate=rate;$('#fxSource').textContent=source+' · 참고용이며 결제 환율과 다를 수 있습니다.';drawFx()
 }
-$('#fx-toggle').onclick=function(){const p=$('#fxPanel');p.hidden=!p.hidden;this.classList.toggle('active',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)readFx()};
+$('#typed62').oninput=manual62;bank62.onchange=readFx;
+async function liveFare62(source,meters){
+ const box=$('#fare62'),k=++fareTicket62;
+ fareRoute62={source,meters};box.hidden=false;
+ const out=$('#fareOut62');out.textContent='공식 요금표 확인 중…';
+ try{
+  const d=await quote62(source);if(k!==fareTicket62)return;
+  const v=d.result,lines=[];
+  if(source==='bus'){
+   if(v.regular){const [x,y,t]=v.regular;lines.push('공항 연락버스 ¥'+x+' · 노선버스 ¥'+y+' · 공항 안내 약 '+t+'분')}
+   if(v.flight){const [x,t]=v.flight;lines.push('서울 항공편 연계 · 요나고역까지 ¥'+x+' · 약 '+t+'분')}
+  }else{
+   const [first,cost,step,add]=v.tariff;
+   if(![first,cost,step,add,meters].every(n=>Number.isFinite(n)&&n>0))throw Error();
+   const h=new Date(Date.now()+9*3600000).getUTCHours(),night=v.night&& (h>=v.night[0]||h<v.night[1]);
+   const amount=(cost+Math.max(0,Math.ceil((meters-first)/step))*add)*(night?1+v.night[2]/10:1);
+   lines.push('요나고 일반택시 · 거리 기준 약 ¥'+Math.round(amount).toLocaleString('ko-KR')+(night?' · 현재 심야 할증 반영':'')+' · 저속·대기료 등 제외'+(!v.night?' · 심야 할증 미확인':''))
+  }
+  if(!lines.length)throw Error();
+  out.textContent=lines.join(' / ')+' · '+checked62(d)
+ }catch{if(k===fareTicket62)out.textContent='최신 운임을 확인할 수 없습니다. 공식 운임표를 확인해 주세요.'}
+}
+function refresh62(){
+ if(document.hidden)return;
+ if(currentPage==='tools'&&toolTab==='expenses'&&!$('#fxPanel').hidden&&!$('#typed62').value)readFx();
+ if(currentPage==='map'&&fareRoute62&&!$('#wayPanel').hidden)liveFare62(fareRoute62.source,fareRoute62.meters)
+}
+$('#fareReload62').onclick=refresh62;
+setInterval(refresh62,60000);
+document.addEventListener('visibilitychange',refresh62);
+window.addEventListener('online',refresh62);
+$('#fx-toggle').onclick=function(){const p=$('#fxPanel');p.hidden=!p.hidden;this.classList.toggle('active',!p.hidden);this.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)readFx();else ++fxTicket};
 $('#fxValue').oninput=drawFx;fxA.onchange=fxB.onchange=$('#fxFetch').onclick=readFx;
 $('#fxSwap').onclick=()=>{flip61(fxA,fxB);readFx()};
 const tongues61=[['ko','한국어','ko-KR'],['ja','일본어','ja-JP'],['en','영어','en-US'],['zh-CN','중국어','zh-CN'],['zh-TW','중국어(번체)','zh-TW'],['vi','베트남어','vi-VN'],['th','태국어','th-TH'],['fr','프랑스어','fr-FR'],['de','독일어','de-DE'],['es','스페인어','es-ES'],['it','이탈리아어','it-IT'],['id','인도네시아어','id-ID']];
@@ -5301,7 +5360,7 @@ const wayInputs=[$('#way0'),$('#way1')],wayMsg=$('#wayMsg'),wayOverview=$('#wayS
 const zones61=Intl.supportedValuesOf?.('timeZone')||['Asia/Seoul','Asia/Tokyo','Asia/Taipei','Asia/Bangkok','Asia/Shanghai','Europe/Paris','America/New_York'];
 const zone61=options61('wayZone',[['auto','도착지 시간대 · 한일 자동'],...zones61.map(z=>[z,z.replaceAll('_',' ')])],'auto');
 const money61=options61('wayMoney',rateOptions,'JPY');
-function invalidateWay(){
+function invalidateWay(){++fareTicket62;fareRoute62=null;$('#fare62').hidden=true;$('#fareOut62').textContent='';
  wayId++;wayGeo++;wayPick=-1;wayMsg.textContent='';wayOverview.replaceChildren();wayLinks.replaceChildren();$('#wayMatches').replaceChildren();$('#wayCalc').hidden=true;
  atlas?.wayLayer?.remove();if(atlas)atlas.wayLayer=null
 }
@@ -5359,7 +5418,7 @@ function airportPair61(a,b){
  const near=(p,i)=>Math.hypot((p[0]-jpStops[i][1])*111,(p[1]-jpStops[i][2])*91)<.55;
  return near(a,0)&&near(b,2)||near(a,2)&&near(b,0)
 }
-function taxi61(m){return 700+Math.max(0,Math.ceil((m-1175)/275))*100}
+
 function eta61(seconds,p){
  const [y,x]=p,jk=(y>=33&&y<=38.7&&x>=125&&x<=130)||(y>=31&&y<=45.6&&x>=130&&x<=146)||(y>=24&&y<31&&x>127&&x<131),zone=zone61.value!=='auto'?zone61.value:jk?'Asia/Tokyo':null;
  const t=new Date(Date.now()+seconds*1000),stamp=new Intl.DateTimeFormat('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:zone||undefined}).format(t);
@@ -5391,8 +5450,7 @@ async function runWay(){
   if(wayMode==='transit'){
    if(airportPair61(a,b)){
     wayLine61('요나고공항 ↔ 요나고역 · 공항 안내 기준',true);
-    wayLine61('공항 연락버스 약 25분 · ¥640 / 노선버스 ¥600');
-    wayLine61('서울 항공편 연계 · 가이케온천 경유 약 45분 · 역까지 ¥640');
+    liveFare62('bus');
     wayAnchor(wayLinks,'https://www.yonago-air.com/access/bus','공항 시간표')
    }
    wayLine61('운행 시각, 환승, 경로와 제공되는 운임은 아래 지도에서 확인해 주세요.');return
@@ -5411,7 +5469,7 @@ async function runWay(){
   wayLine61(eta61(r.duration,b));
   if(wayMode==='driving'){
    if(pts.every(([y,x])=>y>35.38&&y<35.51&&x>133.21&&x<133.41)){
-    wayLine61('요나고 일반택시 주간 거리 기준 약 ¥'+taxi61(r.distance).toLocaleString('ko-KR')+' · 대기·저속·할증 제외');
+    liveFare62('taxi',r.distance);
     wayAnchor(wayLinks,'https://yonago.0152.jp/fare.php','택시 운임표')
    }
    $('#wayCalc').hidden=false;fare61();wayLine61('실시간 정체, 유류비와 통행료는 포함되지 않습니다.')
@@ -5535,7 +5593,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c061', appRoot);
+    const workerUrl = new URL('sw.js?v=c062', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
