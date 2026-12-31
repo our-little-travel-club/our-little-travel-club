@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_094">
+<meta name="journal-shell" content="261227c_095">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -1632,6 +1632,17 @@ body .page article :is(.mate-actions,.event-actions,.link-actions,.post-controls
 #home-schedule .home-weekly-grid>.home-weekly-event b{word-break:keep-all;overflow-wrap:anywhere}
 #home-schedule .home-weekly-grid>.home-weekly-time{align-items:flex-start;padding-top:12px}
 #home-schedule .home-weekly-grid>.home-weekly-cell{min-height:46px}
+</style><style id="cards095">
+#schedule-list.tj-planner{position:relative;overflow-x:clip;overflow-y:visible;overflow-anchor:none}
+#schedule-list .tj-day>header,#schedule-list .tj-day>p,#schedule-list .tj-day>footer,#schedule-list .tj-scroll:not(.crowded95){touch-action:pan-y pinch-zoom;user-select:none}
+#schedule-list.tj-planner:not(:has(>.tj-day:nth-child(2):not(.incoming95))){max-width:380px;margin-inline:auto}
+#schedule-list .tj-day>header{cursor:grab}
+#schedule-list.sliding95{cursor:grabbing}
+#schedule-list .tj-day.incoming95{position:absolute!important;pointer-events:none;margin:0}
+#schedule-list .tj-day:has(>p:only-of-type){min-height:168px}
+#schedule-list.sliding95 .tj-day{will-change:transform}
+#schedule-list.sliding95 .tj-day *{pointer-events:none}
+@media(max-width:649px){#page-tools #shopping-list>.shopping-card{transition:none;will-change:transform}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </symbol><symbol id="i-log-out" viewBox="0 0 24 24"> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </symbol><symbol id="i-pencil" viewBox="0 0 24 24"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </symbol><symbol id="i-trash-2" viewBox="0 0 24 24"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </symbol><symbol id="i-map" viewBox="0 0 24 24"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </symbol><symbol id="i-download" viewBox="0 0 24 24"> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </symbol><symbol id="i-replace" viewBox="0 0 24 24"> <path d="M14 4a2 2 0 0 1 2-2" /> <path d="M16 10a2 2 0 0 1-2-2" /> <path d="M20 2a2 2 0 0 1 2 2" /> <path d="M22 8a2 2 0 0 1-2 2" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a3 3 0 0 1 3-3h1" /> <rect x="2" y="14" width="8" height="8" rx="2" /> </symbol><symbol id="i-switch-spaces" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.2"/><rect x="13" y="13" width="9" height="9" rx="2.2"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9m-2.25-2.25L20 9l2.25-2.25M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15m2.25 2.25L4 15l-2.25 2.25"/></symbol><symbol id="i-repeat-2" viewBox="0 0 24 24"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </symbol><symbol id="i-settings" viewBox="0 0 24 24"> <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </symbol><symbol id="i-send" viewBox="0 0 24 24"> <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </symbol><symbol id="i-house" viewBox="0 0 24 24"> <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"> <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"> <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </symbol><symbol id="i-images" viewBox="0 0 24 24"> <path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /> </symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /> </symbol><symbol id="i-users-round" viewBox="0 0 24 24"> <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </symbol><symbol id="i-flag" viewBox="0 0 24 24"> <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /> </symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"> <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </symbol><symbol id="i-tickets" viewBox="0 0 24 24"> <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" /> <path d="M6 10V8" /> <path d="M6 14v1" /> <path d="M6 19v2" /> <rect x="2" y="8" width="20" height="13" rx="2" /> </symbol><symbol id="i-list-checks" viewBox="0 0 24 24"> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /> </symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"> <path d="m9 18 6-6-6-6" /> </symbol><symbol id="i-megaphone" viewBox="0 0 24 24"> <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </symbol><symbol id="i-message-circle" viewBox="0 0 24 24"> <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </symbol><symbol id="i-star" viewBox="0 0 24 24"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </symbol><symbol id="i-link-2" viewBox="0 0 24 24"> <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </symbol><symbol id="i-calendar" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </symbol><symbol id="i-users" viewBox="0 0 24 24"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol><symbol id="i-map-pin" viewBox="0 0 24 24"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </symbol><symbol id="i-plus" viewBox="0 0 24 24"> <path d="M5 12h14" /> <path d="M12 5v14" /> </symbol><symbol id="i-image-plus" viewBox="0 0 24 24"> <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </symbol><symbol id="i-list" viewBox="0 0 24 24"> <path d="M3 12h.01" /> <path d="M3 18h.01" /> <path d="M3 6h.01" /> <path d="M8 12h13" /> <path d="M8 18h13" /> <path d="M8 6h13" /> </symbol><symbol id="i-folder-heart" viewBox="0 0 24 24"> <path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5" /> <path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z" /> </symbol><symbol id="i-square-check" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" /> </symbol><symbol id="i-square-minus" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M8 12h8" /> </symbol><symbol id="i-square" viewBox="0 0 24 24"> <rect width="18" height="18" x="3" y="3" rx="2" /> </symbol><symbol id="i-undo-2" viewBox="0 0 24 24"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /> </symbol><symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol><symbol id="i-external-link" viewBox="0 0 24 24"> <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol><symbol id="i-link" viewBox="0 0 24 24"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </symbol><symbol id="i-palette" viewBox="0 0 24 24"> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </symbol><symbol id="i-compass" viewBox="0 0 24 24"> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /> </symbol><symbol id="i-square-pen" viewBox="0 0 24 24"> <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </symbol><symbol id="i-cloud" viewBox="0 0 24 24"> <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </symbol><symbol id="i-eraser" viewBox="0 0 24 24"> <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" /> <path d="M22 21H7" /> <path d="m5 11 9 9" /> </symbol><symbol id="i-door-open" viewBox="0 0 24 24"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"> <path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" /> </symbol></svg>
@@ -2820,7 +2831,7 @@ function showScheduleDays(){
 }
 $('#schedule-days').addEventListener('click',e=>{
  const b=e.target.closest('[data-day-index]');
- if(b&&scheduleDay!==Number(b.dataset.dayIndex))changeSection(()=>{scheduleDay=Number(b.dataset.dayIndex);renderSchedule()});
+ if(b)chooseDay95(Number(b.dataset.dayIndex));
 });
 const schedulePastels=['#f2faf3','#f2f7ff','#fff3f8','#f8f4ff','#fff9eb','#effafa','#fff5ee'];
 const scheduleColorNames=['연두','하늘','분홍','라벤더','크림','민트','살구'];
@@ -2883,8 +2894,8 @@ const noteFit89=typeof ResizeObserver==='undefined'?null:new ResizeObserver(entr
   note.style.setProperty('--rows',Math.max(1,Math.floor((free+.1)/20)));
  }
 });
-function renderMinutePlanner(root,parts){
- const days=scheduleDay?[scheduleDay]:dayPickerButtons(0);
+function renderMinutePlanner(root,parts,selected=scheduleDay){
+ const days=selected?[selected]:dayPickerButtons(0);
  const timed=parts.filter(p=>p.start!==null);
  const first=Math.min(6,...timed.map(p=>Math.floor(p.start/60)));
  const hours=Array.from({length:24-first},(_,i)=>first+i);
@@ -2937,10 +2948,10 @@ function renderMinutePlanner(root,parts){
    captions+='<div class="tj-caption" style="top:'+((t-first*60)*unit)+'px">'+card(p,true)+'</div>';
   }
   return '<section class="tj-day" data-tj-day="'+day+'"><header><strong>DAY '+day+'</strong><span>'+esc(stamp)+'</span><small>'+items.length+'건</small></header>'+
-    (events.length?'<div class="tj-scroll"><div class="tj-axis" style="--hour:'+unit*60+'px;--lane-space:'+(lanes>2?lanes*112:0)+'px">'+lines+'<div class="tj-track">'+events.map(p=>card(p)).join('')+captions+'</div></div></div>':items.length?'':'<p>등록된 일정이 없습니다.</p>')+
+    (events.length?'<div class="tj-scroll'+(lanes>2?' crowded95':'')+'"><div class="tj-axis" style="--hour:'+unit*60+'px;--lane-space:'+(lanes>2?lanes*112:0)+'px">'+lines+'<div class="tj-track">'+events.map(p=>card(p)).join('')+captions+'</div></div></div>':items.length?'':'<p>등록된 일정이 없습니다.</p>')+
     (extras.length?'<footer>'+extras.map(p=>card(p,true)).join('')+'</footer>':'')+'</section>';
  }).join('');
- if(noteFit89)for(const note of root.querySelectorAll('.tj-stack .tj-note'))noteFit89.observe(note.previousElementSibling);
+ if(root.id==="schedule-list"&&noteFit89)for(const note of root.querySelectorAll('.tj-stack .tj-note'))noteFit89.observe(note.previousElementSibling);
 }
 // A tap on unused timeline space starts a new event at the preceding five-minute mark.
 $('#schedule-list').addEventListener('click',e=>{
@@ -2977,13 +2988,14 @@ $('#schedule-list').addEventListener('click',e=>{
 });
 
 function renderSchedule(){
+ clean95();
  noteFit89?.disconnect();
  showScheduleDays();
  const arr=state.schedule.filter(x=>!scheduleDay||(Number(x.day)||1)===scheduleDay).map(normalizeScheduleRecord).sort(sortEvents),root=$('#schedule-list'),toggle=$('#schedule-view-toggle');
  if(toggle){toggle.title=scheduleDisplay==='planner'?'목록으로 보기':'시간표로 보기';toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=scheduleDisplay==='planner'?'<svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>':'<svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg>';toggle.setAttribute('aria-pressed',scheduleDisplay==='list'?'true':'false');}
- if(scheduleDisplay==='planner'&&state.schedule.length){
+ if(scheduleDisplay==='planner'&&(scheduleDay||state.schedule.length)){
   const parts=calendarParts(state.schedule);
-  if(!scheduleDay||parts.some(p=>p.day===scheduleDay))return renderMinutePlanner(root,parts);
+  return renderMinutePlanner(root,parts);
  }
  if(!arr.length){root.className='schedule-list';root.innerHTML=empty(scheduleDay?'DAY '+scheduleDay+'에 일정을 추가해 주세요.':'일정을 추가해 주세요.','','🗓️');return;}
  if(deskCols()&&!scheduleDay&&deskSchedule(root,arr))return;
@@ -3963,6 +3975,126 @@ const deck=$('#shopping-list'),deckBar=$('#shop-pages');
 const shopGrid=matchMedia('(min-width:650px)');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let deckIndex=0,deckKey='',deckFilter='',deckFrame=0,deckMouse=null;
+// A positive direction reveals the card on the right. Pivot at the opposite edge.
+function lift95(card,dir,amount,x=0,pivot='50%'){
+ const h=reduceMotion.matches?0:amount;
+ if(!h&&!x){
+  for(const prop of ['transform','transform-origin','box-shadow'])card.style.removeProperty(prop);
+  return;
+ }
+ card.style.transformOrigin=(dir>0?'right ':'left ')+pivot;
+ card.style.transform='translate3d('+x+'px,'+(-4*h)+'px,0) perspective(1050px) rotateY('+(dir*6*h)+'deg)';
+ card.style.boxShadow=(-dir*8*h)+'px '+(4+7*h)+'px '+(10+12*h)+'px rgba(20,58,54,'+(.04+.16*h)+')';
+}
+const dayRoot95=$('#schedule-list');
+let swipe95=null,blockTap95=0;
+function clean95(){
+ const s=swipe95;
+ if(!s)return;
+ swipe95=null;
+ cancelAnimationFrame(s.frame);
+ s.next?.remove();
+ if(s.drag)lift95(s.card,0,0);
+ dayRoot95.classList.remove('sliding95');
+}
+function stage95(s,dir,day){
+ s.next?.remove();
+ s.dir=dir;s.day=day;s.next=null;
+ if(!day||reduceMotion.matches)return;
+ const holder=document.createElement('div');
+ renderMinutePlanner(holder,calendarParts(state.schedule),day);
+ const next=holder.firstElementChild;
+ next.classList.add('incoming95');next.inert=true;next.setAttribute('aria-hidden','true');
+ next.style.left=s.card.offsetLeft+'px';next.style.top=s.card.offsetTop+'px';
+ next.style.width=s.card.offsetWidth+'px';
+ dayRoot95.append(next);s.next=next;
+}
+function paint95(s,progress){
+ if(reduceMotion.matches)return;
+ const x=-s.dir*s.step*progress;
+ lift95(s.card,s.dir,Math.sin(progress*Math.PI),x,s.pivot);
+ if(s.next)lift95(s.next,s.dir,0,x+s.dir*s.step);
+}
+function start95(card){
+ const r=card.getBoundingClientRect();
+ return {card,step:r.width+14,pivot:Math.max(0,Math.min(r.height,innerHeight/2-r.top))+'px',from:+card.dataset.tjDay,progress:0};
+}
+function settle95(s,commit){
+ s.settling=true;
+ const start=performance.now(),initial=s.progress,target=commit?1:0;
+ const duration=reduceMotion.matches?0:Math.max(115,330*Math.abs(target-initial));
+ function step(now){
+  if(swipe95!==s)return;
+  if(!s.card.isConnected||!dayRoot95.clientWidth){clean95();return}
+  const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1;
+  if(t<1){paint95(s,initial+(target-initial)*(1-(1-t)**3));s.frame=requestAnimationFrame(step);return}
+  const y=dayRoot95.getBoundingClientRect().top+s.card.offsetTop;
+  clean95();
+  if(!commit)return;
+  stopNoteJump?.();rememberTab();
+  scheduleDay=s.day;renderSchedule();
+  // Keep the same time in view when swiping midway down a long day.
+  const card=dayRoot95.firstElementChild;
+  if(card&&y<0)window.scrollBy({top:card.getBoundingClientRect().top-y,behavior:'instant'});
+  saveLocalSnapshot();
+ }
+ step(start);
+}
+function chooseDay95(day){
+ clean95();
+ if(scheduleDay===day)return;
+ const card=dayRoot95.querySelector('.tj-day');
+ if(!card||!scheduleDay||!day||reduceMotion.matches){
+  changeSection(()=>{scheduleDay=day;renderSchedule()});return;
+ }
+ const s=swipe95=start95(card);s.drag=true;
+ dayRoot95.classList.add('sliding95');
+ stage95(s,Math.sign(day-s.from),day);
+ settle95(s,true);
+}
+dayRoot95.addEventListener('click',e=>{
+ if(e.detail&&performance.now()<blockTap95){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+dayRoot95.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||swipe95?.settling)return;
+ blockTap95=0;
+ const card=e.target.closest('.tj-day');
+ if(!card||(!scheduleDay&&deskCols()))return;
+ const box=e.target.closest('.tj-scroll');
+ if(box&&box.scrollWidth>box.clientWidth+1)return;
+ clean95();
+ swipe95={...start95(card),id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+dayRoot95.addEventListener('pointermove',e=>{
+ const s=swipe95;
+ if(!s||s.id!==e.pointerId||s.settling)return;
+ const dx=s.x-e.clientX,dy=s.y-e.clientY;
+ if(!s.drag){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;
+  if(Math.abs(dx)<Math.abs(dy)*1.35){clean95();return}
+  s.drag=true;dayRoot95.setPointerCapture(e.pointerId);
+  dayRoot95.classList.add('sliding95');
+ }
+ const dir=Math.sign(dx)||s.dir||1;
+ if(dir!==s.dir){
+  const days=dayPickerButtons(s.from);
+  stage95(s,dir,days[days.indexOf(s.from)+dir]);
+ }
+ s.progress=Math.min(.99,Math.abs(dx)/s.step)*(s.day?1:.1);
+ paint95(s,s.progress);
+});
+function finish95(e){
+ if(e.type==='lostpointercapture'&&e.target!==dayRoot95)return;
+ const s=swipe95;
+ if(!s||s.id!==e.pointerId||s.settling)return;
+ if(!s.drag){clean95();return}
+ blockTap95=performance.now()+400;
+ settle95(s,e.type==='pointerup'&&!!s.day&&s.progress*s.step>=Math.min(48,s.step*.18));
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,finish95);
+window.addEventListener('blur',clean95);
+
+let lastPos95=0,dir95=1;
 function pageControls(bar,index,count){
  bar.hidden=count<2;
  const [prev,next]=bar.querySelectorAll('button');
@@ -3985,10 +4117,13 @@ function measureDeck(){
  // Size only the viewport. Each card keeps its natural height.
  const h=active.offsetHeight+20;
  if(deck.style.height!==h+'px')deck.style.height=h+'px';
+ if(Math.abs(pos-lastPos95)>.0001)dir95=Math.sign(pos-lastPos95);
+ lastPos95=pos;
+ const outgoing=dir95>0?Math.floor(pos):Math.ceil(pos);
+ const fraction=Math.abs(pos-outgoing);
+ const lift=Math.min(fraction,1-fraction)<.005?0:Math.sin(Math.PI*fraction);
  for(let i=0;i<cards.length;i++){
-  const d=Math.max(-1,Math.min(1,i-pos)),style=cards[i].style;
-  const tilt=reduceMotion.matches?'':('rotate('+(d*1.3).toFixed(2)+'deg) scale('+(1-Math.abs(d)*.035).toFixed(3)+')');
-  if(style.transform!==tilt)style.transform=tilt;
+  lift95(cards[i],dir95,(i===outgoing||i===outgoing-dir95)?lift:0);
  }
 }
 function queueDeck(){if(!shopGrid.matches&&!deckFrame)deckFrame=requestAnimationFrame(measureDeck)}
@@ -4003,7 +4138,7 @@ function syncShopLayout(){
   deck.removeAttribute('tabindex');
   deck.style.height='';
   deck.scrollLeft=0;
-  for(const card of deck.children)card.style.transform='';
+  for(const card of deck.children)lift95(card,0,0);
  }else{
   deck.setAttribute('tabindex','0');
   refreshDeck(true,deck.firstElementChild?.dataset.readingId);
@@ -6531,7 +6666,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c094', appRoot);
+    const workerUrl = new URL('sw.js?v=c095', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
