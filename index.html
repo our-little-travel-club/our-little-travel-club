@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_097">
+<meta name="journal-shell" content="261227c_098">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -2805,7 +2805,7 @@ function deskSchedule(root,arr){
 function validDay(n){return Number.isSafeInteger(n)&&n>=1}
 function stepDay(n,delta){const v=(validDay(n)?n:1)+delta;return validDay(v)?v:1}
 function dayPickerButtons(day){
- const days=new Set(Array.from({length:Math.min(deskCols()?31:3,tripDays())},(_,i)=>i+1));
+ const days=new Set(Array.from({length:Math.min(31,tripDays())},(_,i)=>i+1));
  if(validDay(day))days.add(day);
  if(scheduleDisplay==="planner")for(const p of calendarParts(state.schedule))if(p.continued)days.add(p.day);
  for(const item of state.schedule){
@@ -2984,7 +2984,7 @@ function renderMinutePlanner(root,parts,selected=scheduleDay){
    blocks+='<div class="laneWindow97" role="group" aria-label="겹친 일정 좌우로 보기" style="top:'+((p.start-first*60)*unit)+'px;height:'+((end-p.start)*unit)+'px"><div style="min-width:'+p.count*112+'px">'+group.map(q=>card(q,false,p.start)).join('')+'</div></div>';
   }
   return '<section class="tj-day" data-tj-day="'+day+'"><header><strong>DAY '+day+'</strong><span>'+esc(stamp)+'</span><small>'+items.length+'건</small></header>'+
-    (events.length?'<div class="tj-scroll"><div class="tj-axis" style="--hour:'+unit*60+'px;--lane-space:0px">'+lines+'<div class="tj-track">'+blocks+captions+'</div></div></div>':items.length?'':'<p>등록된 일정이 없습니다.</p>')+
+    ((events.length||(selected&&!items.length))?'<div class="tj-scroll"><div class="tj-axis" style="--hour:'+unit*60+'px;--lane-space:0px">'+lines+'<div class="tj-track">'+blocks+captions+'</div></div></div>':items.length?'':'<p>등록된 일정이 없습니다.</p>')+
     (extras.length?'<footer>'+extras.map(p=>card(p,true)).join('')+'</footer>':'')+'</section>';
  }).join('');
  if(root.id==="schedule-list"&&noteFit89)for(const note of root.querySelectorAll('.tj-stack .tj-note'))noteFit89.observe(note.previousElementSibling);
@@ -6708,7 +6708,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c097', appRoot);
+    const workerUrl = new URL('sw.js?v=c098', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
