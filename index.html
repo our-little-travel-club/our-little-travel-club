@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_091">
+<meta name="journal-shell" content="261227c_092">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -2551,6 +2551,26 @@ function unifiedTimetable(days,source,preview=false){
  const rows=hours.map(h=>`<div class="home-weekly-time">${h<0?'미정':String(h).padStart(2,'0')+':00'}</div>`+days.map(day=>`<div class="home-weekly-cell">${scheduleRows(buckets.get(day+'|'+h)||[],true)}</div>`).join('')).join('');
  return `<div class="home-weekly-scroll unified-scroll"><div class="home-weekly-grid unified-grid" style="grid-template-columns:56px repeat(${days.length},minmax(${days.length>1?240:0}px,1fr))">${head}${rows}</div></div>`;
 }
+// Keep the visible day and time in place if a sync inserts rows or changes column widths.
+function previewPosition92(box){
+ if(!box||!box.clientWidth)return null;
+ const rect=box.getBoundingClientRect(),corner=box.querySelector('.home-weekly-corner');
+ const left=rect.left+(corner?.offsetWidth||0),top=rect.top+(corner?.offsetHeight||0);
+ const heads=[...box.querySelectorAll('.home-weekly-day-head')];
+ const day=heads.findIndex(el=>el.getBoundingClientRect().right>left+1);
+ const row=[...box.querySelectorAll('.home-weekly-time')].find(el=>el.getBoundingClientRect().bottom>top+1);
+ return {x:box.scrollLeft,y:box.scrollTop,day,dx:heads[day]?.getBoundingClientRect().left-rect.left,
+         time:row?.textContent,dy:row?.getBoundingClientRect().top-rect.top};
+}
+function restorePreview92(box,saved){
+ if(!box||!saved||!box.clientWidth)return;
+ const rect=box.getBoundingClientRect();
+ const head=box.querySelectorAll('.home-weekly-day-head')[saved.day];
+ const row=[...box.querySelectorAll('.home-weekly-time')].find(el=>el.textContent===saved.time);
+ const left=head&&saved.x>0?box.scrollLeft+head.getBoundingClientRect().left-rect.left-saved.dx:saved.x;
+ const top=row&&saved.y>0?box.scrollTop+row.getBoundingClientRect().top-rect.top-saved.dy:saved.y;
+ box.scrollTo({left,top,behavior:'instant'});
+}
 function renderHomeSchedulePreview(){
   const root=$('#home-schedule'); if(!root)return;
   root.classList.add('home-weekly-host');
@@ -2621,7 +2641,26 @@ function renderHomeSchedulePreview(){
     return `<div class="home-weekly-time">${esc(time)}</div>${cells}`;
   }).join('');
   const spanLabel=visibleDays===1?'DAY 01':`DAY 01 — ${String(visibleDays).padStart(2,'0')}`;
-  root.innerHTML=`<div class="home-weekly-wrap"><div class="home-weekly-heading"><div><span>WEEKLY PLANNER</span><strong>${spanLabel}</strong></div><small>시간별 일정</small></div><div class="home-weekly-scroll"><div class="home-weekly-grid" style="${columnStyle}">${header}${rows}</div></div>${maxDay>7?`<div class="home-weekly-more">${maxDay-7}일분의 추가 일정은 전체 보기에서 확인해 주세요.</div>`:''}</div>`;
+  const markup=`<div class="home-weekly-wrap"><div class="home-weekly-heading"><div><span>WEEKLY PLANNER</span><strong>${spanLabel}</strong></div><small>시간별 일정</small></div><div class="home-weekly-scroll"><div class="home-weekly-grid" style="${columnStyle}">${header}${rows}</div></div>${maxDay>7?`<div class="home-weekly-more">${maxDay-7}일분의 추가 일정은 전체 보기에서 확인해 주세요.</div>`:''}</div>`;
+  const space=gallerySpace();
+  const box=root.querySelector('.home-weekly-scroll');
+  if(!box||root._previewSpace!==space){
+    root.innerHTML=markup;
+    root._previewSpace=space;
+  }else{
+    if(root._previewMarkup===markup)return;
+    const saved=previewPosition92(box);
+    const template=document.createElement('template');
+    template.innerHTML=markup;
+    const wrap=box.parentElement,next=template.content.firstElementChild;
+    box.replaceChildren(next.querySelector('.home-weekly-grid'));
+    wrap.firstElementChild.replaceWith(next.firstElementChild);
+    wrap.querySelector('.home-weekly-more')?.remove();
+    const more=next.querySelector('.home-weekly-more');
+    if(more)wrap.append(more);
+    restorePreview92(box,saved);
+  }
+  root._previewMarkup=markup;
 }
 function renderHome(){
 renderHomeSchedulePreview();
@@ -4352,7 +4391,7 @@ function rememberTab(){
   const root=document.getElementById('page-'+currentPage);
   if(!root?.classList.contains('active'))return;
   const key=tabPositionKey(),y=Math.max(0,window.scrollY);
-  const saved={y,left:root.querySelector('.home-weekly-scroll')?.scrollLeft||0};
+  const saved={y,preview:previewPosition92(root.querySelector('.home-weekly-scroll'))};
   if(y>0){
     const edge=$('.topbar').getBoundingClientRect().bottom;
     const selector='article[data-note-id],article[data-media-thumb-card],article[data-reading-id],button.tj-event[data-reading-id],#home-schedule,#home-notebook,#home-tools';
@@ -4374,7 +4413,7 @@ function restoreTab(){
   const key=tabPositionKey(),saved=tabPositions.get(key);
   const root=document.getElementById('page-'+currentPage);
   const week=root.querySelector('.home-weekly-scroll');
-  if(week&&saved?.left)week.scrollTo({left:saved.left,behavior:'instant'});
+  restorePreview92(week,saved?.preview);
   if(!saved?.y){window.scrollTo({top:0,behavior:'instant'});return;}
   const events=['pointerdown','touchstart','wheel','keydown'];
   let observer,timer;
@@ -6337,7 +6376,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c091', appRoot);
+    const workerUrl = new URL('sw.js?v=c092', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
