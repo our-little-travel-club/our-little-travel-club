@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_099">
+<meta name="journal-shell" content="261227c_100">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -1747,7 +1747,8 @@ body .page #schedule-days button[data-day-index]:active{filter:none;transform:no
         <section id="trailPanel" class="wander map61" aria-label="발자국 기록" hidden>
 <div class="line61"><button id="trailRun" class="hot61">기록 시작</button><button id="trailFit">전체 경로</button><button id="trailErase">기록 삭제</button></div>
 <div class="trailLegend"><span>기록된 경로</span><span>GPS 끊김 · 거리 제외</span></div><strong id="trailStats" role="status"></strong>
-<small>이 기기에만 저장됩니다. 발자국을 숨겨도 GPS 기록은 계속됩니다.</small>
+<small>이 브라우저에만 저장됩니다. 화면 잠금·창 닫힘 중에는 경로가 비며, 같은 공간에 돌아오면 기록을 재개합니다.</small>
+<button hidden type="button" class="soft" id="stay100" aria-pressed="false">기록 중 화면 켜두기</button>
 </section><span id="jp-hint" role="status" hidden></span><div id="atlas-status" role="status" aria-live="polite"></div>
       </div>
       <p class="help atlas-privacy">국내 주소는 카카오에서 검색하며 선택한 주소는 Google 지도에 전송해 미리 봅니다. 일반 장소 검색은 검색어와 지도 중심 좌표를 Photon에 전송합니다. 동·호수 등 개인 정보는 제외해 주세요. 지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a></p>
@@ -2485,6 +2486,7 @@ async function reloadData(silent=false){
     }
     if(revision!==heartRevision||heartBusy.size)next.hearts=state.hearts;
     if(shopRevision!==shoppingRevision||[...shoppingWrites.values()].some(w=>w.epoch===epoch))next.shopping=state.shopping;
+    if(run100&&state.workspace?.id!==next.workspace?.id)stopTrail();
     state=next;applySettings();warmNotice();
     // Do not stringify/compare every dataset on the main thread. Re-render only
     // the currently visible page; background sync is intentionally cheap on mobile.
@@ -2495,7 +2497,7 @@ async function reloadData(silent=false){
       if(active()&&accessCode===requestCode&&state.workspace?.id===workspaceId&&state.settings.bannerAssetId===hydrated.bannerAssetId&&state.settings.fontAssetId===hydrated.fontAssetId){state.settings={...state.settings,bannerData:hydrated.bannerData,fontData:hydrated.fontData};applySettings();saveLocalSnapshot();}
     }).catch(e=>console.warn('Optional trip assets could not be refreshed:',e));
     
-  }catch(e){if(!active())return;setSyncStatus('연결 확인 필요',true);if(/초대 코드/.test(String(e.message||''))){const bad=accessCode;accessCode='';forgetSpace(bad);document.body.classList.remove('ready');$('#access-gate').style.display='grid';$('#gate-note').textContent='유효하지 않은 초대 코드입니다. 최신 코드를 확인해 주세요.';}if(!silent)toast(e.message||'동기화에 실패했습니다.');throw e;}})();
+  }catch(e){if(!active())return;setSyncStatus('연결 확인 필요',true);if(/초대 코드/.test(String(e.message||''))){const bad=accessCode;stopTrail();accessCode='';forgetSpace(bad);document.body.classList.remove('ready');$('#access-gate').style.display='grid';$('#gate-note').textContent='유효하지 않은 초대 코드입니다. 최신 코드를 확인해 주세요.';}if(!silent)toast(e.message||'동기화에 실패했습니다.');throw e;}})();
   reloadInFlight=work;try{return await work;}finally{if(reloadInFlight===work)reloadInFlight=null;}
 }
 async function afterSave(writeConfirmed=true){
@@ -2505,7 +2507,7 @@ async function afterSave(writeConfirmed=true){
 function openApp(){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+currentPage));
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===(currentPage==='admin'?'more':currentPage)));
-  if(currentPage==="map")requestAnimationFrame(()=>renderTravelMap());document.body.classList.add('ready');$('#access-gate').style.display='none';}
+  if(currentPage==="map")requestAnimationFrame(()=>renderTravelMap());document.body.classList.add('ready');$('#access-gate').style.display='none';restore100();}
 async function enterWithCode(rawCode){
   const code=String(rawCode||'').trim().toUpperCase();if(!code||code.length<8)throw new Error('초대 코드를 입력해 주세요.');
   endSpace();const turn=epoch;accessCode=code;
@@ -5604,7 +5606,7 @@ function gpsOn(a,resume=false){
  if(!navigator.geolocation||!window.isSecureContext)return gpsText('위치 기능을 사용할 수 없어요. HTTPS와 기기 설정을 확인해 주세요.');
  if(document.hidden||currentPage!=='map'||a!==atlas)return;
  if(resume&&trailWatch===null)return;
- if(!resume&&!gpsConsent35&&!window.confirm('내 위치와 발자국 기록을 함께 시작할까요? 다른 메뉴에서도 경로가 이 기기에 저장됩니다. 멤버에게 공유되지 않으며 지도 제공업체는 조회 지역을 알 수 있습니다. 지도에서 중지를 누르면 기록이 끝납니다.'))return;
+ if(!resume&&!gpsConsent35&&!window.confirm('내 위치와 발자국 기록을 함께 시작할까요? 다른 메뉴에서도 경로가 이 브라우저에 저장됩니다. 같은 공간을 12시간 이내에 다시 열면 자동으로 재개합니다. 잠금·백그라운드 중에는 기록이 비며, 멤버에게 공유되지 않습니다. 지도 제공업체는 조회 지역을 알 수 있습니다. 지도에서 중지를 누르면 자동 재개도 종료됩니다.'))return;
  if(trailWatch===null&&!start66())return;
  gpsConsent35=true;clearAtlasSearch(a);a.map.closePopup?.();gpsRemember(true);a.usedGps=true;a.map.invalidateSize({pan:false});
  const g=a.gps={follow:true,first:true,start:Date.now(),update};
@@ -5654,7 +5656,7 @@ function gpsOn(a,resume=false){
  function request(){
   if(!live()||g.requesting)return;
   g.requesting=true;
-  try{navigator.geolocation.getCurrentPosition(p=>{g.requesting=false;update(p)},e=>{g.requesting=false;error(e)},{enableHighAccuracy:false,maximumAge:g.received?0:300000,timeout:2500})}
+  try{navigator.geolocation.getCurrentPosition(p=>{g.requesting=false;if(live())feed100(p,trailToken)},e=>{g.requesting=false;error(e)},{enableHighAccuracy:false,maximumAge:g.received?0:300000,timeout:2500})}
   catch{g.requesting=false;error({code:2})}
  }
  paint();g.clock=setInterval(paint,1000);
@@ -5670,7 +5672,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&atlas?.gps
 window.addEventListener('pagehide',()=>{if(atlas?.gps)gpsStop(atlas,'',true)});
 window.addEventListener('pageshow',()=>{if(currentPage==='map'&&gpsWanted&&atlas?.map)gpsOn(atlas,true)});
 
-function resetTravelMap(){clearTravelExtras();gpsStop(atlas,'',true);hideKrPanel();
+function resetTravelMap(redraw=false){if(!redraw)clearTravelExtras();gpsStop(atlas,'',true);hideKrPanel();
  const a=atlas;atlas=null;
  $('#jp-hint').hidden=true;$('#jp-bar').hidden=true;$('#jp-toggle').onclick=null;
  if(a?.jp)clearTimeout(a.jp.timer);
@@ -5896,7 +5898,7 @@ function renderTravelMap(){
  const scope=JSON.stringify([gallerySpace(),dest]);
  let fresh=false;
  if(atlas?.scope!==scope){
-  resetTravelMap();
+  resetTravelMap(true);
   const home={title:dest||'여행지 검색',q:dest,key:'home',point:localCenter(dest)||(/요나고|米子|yonago/i.test(state.settings.title)?localCenter('요나고'):null)};
   atlas={scope,home,resolved:new Map(),places:[]};fresh=true;
  }
@@ -6510,11 +6512,16 @@ function trailLabel(note=''){
  badge.textContent=active?'지도 기록':'지도';badge.classList.toggle('tracking',active);
  badge.title=active?'발자국 기록 중 · 지도에서 중지':'지도';
  let dist=0;
- if(atlas?.map)trailPoints.forEach(([y,x,t,start],i)=>{if(i&&!start)dist+=atlas.map.distance(trailPoints[i-1].slice(0,2),[y,x])});
+ trailPoints.forEach(([y,x,t,start],i)=>{if(i&&!start)dist+=distance100(y,x,trailPoints[i-1])});
+ const last=trailPoints.at(-1);
+ if(last)note=(note?note+' · ':'')+'마지막 '+new Date(last[2]).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
  $('#trailStats').textContent=(trailBlocked?'기기 기록을 읽을 수 없습니다.':(trailWatch===null?'기록 정지':'● 기록 중')+' · '+trailPoints.length+'곳 · 약 '+(dist/1000).toFixed(2)+' km')+(note?' · '+note:'');
  $('#trailRun').textContent=trailWatch===null?'기록 시작':'기록 중지'
 }
-function stopTrail(note=''){
+function stopTrail(note='',preserve=false){
+ clearInterval(pulse100);pulse100=null;keep100=false;wake100();
+ if(run100&&!preserve)try{if(read100()?.id===run100.id)localStorage.removeItem(active100)}catch{}
+ run100=null;gpsConsent35=false;
  suspended66=false;++trailToken;if(trailWatch!==null)navigator.geolocation?.clearWatch(trailWatch);
  trailWatch=null;trailBreak=true;trailGap=false;trailLabel(note);if(gpsWanted||atlas?.gps)gpsStop(atlas,note)
 }
@@ -6561,48 +6568,119 @@ function paintTrail(){
 }
 function gap61(k){
  if(k!==trailToken||trailWatch===null)return;
- trailGap=true;trailLabel('GPS 신호 대기 중')
+ trailGap=true;trailLabel('정확한 위치 대기 중 · 기기 위치 설정을 확인하세요')
 }
 function recordTrail(pos,k){
  if(k!==trailToken||trailWatch===null)return;
  const {latitude:y,longitude:x,accuracy:r}=pos.coords,t=pos.timestamp,prev=trailPoints.at(-1);
- if(!(r<=35)||!Number.isFinite(y+x+t)||Date.now()-t>30000){gap61(k);return}
- const meters=prev?atlas.map.distance([y,x],prev.slice(0,2)):0,dt=prev?(t-prev[2])/1000:0;
- if(!trailBreak&&prev&&(dt<=0||meters<Math.max(9,r*.85)))return;
+ if(![y,x,r,t].every(Number.isFinite)||Math.abs(y)>90||Math.abs(x)>180||r<0||r>60||Date.now()-t>30000||t>Date.now()+5000){gap61(k);return}
+ if(prev&&t<=prev[2])return;
+ const meters=prev?distance100(y,x,prev):0,dt=prev?(t-prev[2])/1000:0;
+ if(!trailBreak&&prev&&meters<Math.max(9,r*.85))return;
  // 0 measured, 1 new session, 2 GPS gap inside a session
  const cut=trailBreak||!prev?1:(trailGap||dt>150||meters>Math.max(90,dt*65)?2:0);
  const row=[+y.toFixed(6),+x.toFixed(6),Math.round(t),Number(cut)];
  try{
   const next=trailPoints.concat([row]);localStorage.setItem(trailKey,JSON.stringify(next));trailPoints=next
  }catch{stopTrail('저장 공간을 확인해 주세요.');return}
- const visible=currentPage==='map'&&!document.hidden&&!$('#trailPanel').hidden;
+ const visible=atlas?.map&&currentPage==='map'&&!document.hidden&&!$('#trailPanel').hidden;
  if(trailBreak&&visible)atlas.map.setView([y,x],16);trailBreak=false;trailGap=false;
- if(visible)paintTrail()
+ if(visible)paintTrail();else if(currentPage==='map')trailLabel()
+}
+const active100='journal.activeTrail.100',ttl100=12*3600000;
+let run100=null,pulse100=null,lastFix100=0,keep100=false,lock100=null,asking100=false;
+function distance100(y,x,p){
+ const r=Math.PI/180;
+ const h=Math.sin((y-p[0])*r/2)**2+Math.cos(y*r)*Math.cos(p[0]*r)*Math.sin((x-p[1])*r/2)**2;
+ return 12742000*Math.asin(Math.sqrt(Math.min(1,h)))
+}
+function read100(){try{return JSON.parse(localStorage.getItem(active100))}catch{return null}}
+function matches100(r){
+ return !!(r&&r.id&&accessCode&&state.workspace?.id&&r.key==='journal.trails.1.'+gallerySpace()&&Date.now()-r.at<ttl100&&r.at<=Date.now()+5000)
+}
+function touch100(){
+ const r=read100();
+ if(!run100||r?.id!==run100.id||!matches100(r)){stopTrail('',true);return false}
+ if(Date.now()-r.at>60000)try{run100.at=Date.now();localStorage.setItem(active100,JSON.stringify(run100))}catch{stopTrail('기기 저장 공간 부족');return false}
+ return true
+}
+const stay100=$('#stay100');
+function paintWake100(){
+ stay100.hidden=!navigator.wakeLock||!run100;
+ stay100.setAttribute('aria-pressed',String(keep100));
+ stay100.textContent=lock100?'화면 켜두기 해제':keep100?'화면 켜두기 대기 중':'기록 중 화면 켜두기'
+}
+async function wake100(){
+ if(!keep100||!run100||document.hidden){
+  const old=lock100;lock100=null;paintWake100();if(old)await old.release().catch(()=>{});return
+ }
+ if(asking100||lock100||!navigator.wakeLock)return;
+ asking100=true;
+ try{
+  const w=await navigator.wakeLock.request('screen');
+  if(!run100||!keep100||document.hidden){await w.release();return}
+  lock100=w;w.addEventListener('release',()=>{if(lock100===w){lock100=null;if(!document.hidden)keep100=false;paintWake100()}})
+ }catch{keep100=false;trailLabel('화면 유지 불가 · 절전 설정을 확인하세요')}
+ finally{asking100=false;paintWake100()}
+}
+stay100.onclick=()=>{keep100=!keep100;wake100()};
+function feed100(p,k){
+ if(k!==trailToken||document.hidden||trailWatch===null||!run100)return;
+ if(!touch100())return;
+ lastFix100=Date.now();
+ const write=()=>{
+  if(k!==trailToken||!run100||document.hidden||read100()?.id!==run100.id||trailKey!==run100.key)return;
+  try{
+   const rows=JSON.parse(localStorage.getItem(trailKey)||'[]');
+   if(!Array.isArray(rows))throw Error();
+   trailPoints=rows;
+   recordTrail(p,k)
+  }catch{stopTrail('기기 기록을 확인하세요.')}
+ };
+ if(navigator.locks?.request)navigator.locks.request('journal-trail-write',write).catch(()=>{if(k===trailToken)stopTrail('기록을 저장할 수 없습니다.')});
+ else write();
+ if(k===trailToken)atlas?.gps?.update(p)
 }
 function start66(resuming=false){
- if(!resuming)trailLoad();
- if(trailBlocked){gpsText('기기 기록을 읽을 수 없습니다.');return false}
- if(!atlas?.map||!atlas.map.getZoom()||!navigator.geolocation){trailLabel('지도와 위치 권한을 확인해 주세요.');return false}
+ trailLoad();
+ if(trailBlocked||!accessCode||!state.workspace?.id||!navigator.geolocation||!window.isSecureContext){
+  gpsText('공간, 기기 저장소와 위치 권한을 확인해 주세요.');return false
+ }
+ if(!resuming){
+  run100={id:crypto.getRandomValues(new Uint32Array(4)).join('-'),key:trailKey,start:Date.now(),at:Date.now()};
+  try{localStorage.setItem(active100,JSON.stringify(run100))}catch{stopTrail('기기 저장소를 사용할 수 없습니다.');return false}
+  trailBreak=true;trailGap=false
+ }else if(!touch100())return false;
  const k=++trailToken;
- if(resuming&&trailWatch!==null)navigator.geolocation.clearWatch(trailWatch);
- trailWatch=null;
+ if(trailWatch!==null)navigator.geolocation.clearWatch(trailWatch);
+ trailWatch=null;lastFix100=Date.now();
  try{
-  trailWatch=navigator.geolocation.watchPosition(p=>{
-   if(k!==trailToken||document.hidden)return;
-   if(trailKey!=='journal.trails.1.'+gallerySpace()){stopTrail();return}
-   recordTrail(p,k);
-   if(k===trailToken)atlas?.gps?.update(p)
-  },e=>{
+  trailWatch=navigator.geolocation.watchPosition(p=>feed100(p,k),e=>{
    if(k!==trailToken)return;
-   if(e.code===1){gpsConsent35=false;stopTrail('위치 권한이 필요합니다.')}
+   if(e.code===1)stopTrail('위치 권한이 필요합니다.');
    else gap61(k)
   },{enableHighAccuracy:true,maximumAge:0,timeout:35000});
-  trailLabel('위치 확인 중');return true
+  clearInterval(pulse100);
+  pulse100=setInterval(()=>{
+   if(k!==trailToken||document.hidden||!touch100())return;
+   if(Date.now()-lastFix100>65000){trailGap=true;start66(true)}
+  },20000);
+  gpsRemember(true);gpsConsent35=true;paintWake100();wake100();trailLabel('위치 확인 중');return true
  }catch{stopTrail('위치 권한을 확인해 주세요.');return false}
+}
+function restore100(){
+ if(document.hidden||!document.body.classList.contains('ready'))return;
+ const saved=read100();
+ if(!matches100(saved)){if(run100)stopTrail('',true);return}
+ if(run100?.id===saved.id&&trailWatch!==null&&!suspended66)return;
+ if(run100&&run100.id!==saved.id)stopTrail('',true);
+ run100=saved;trailLoad();trailBreak=!trailPoints.length||trailPoints.at(-1)[2]<saved.start;
+ trailGap=!trailBreak;suspended66=false;
+ if(start66(true)&&currentPage==='map'&&atlas?.map){gpsOn(atlas,true);paintTrail()}
 }
 $('#trailRun').onclick=()=>{
  if(trailWatch!==null)return stopTrail();
- if(start66()){gpsOn(atlas,true);if(atlas?.gps)atlas.gps.follow=true}
+ gpsOn(atlas)
 };
 $('#trailFit').onclick=()=>{if(atlas?.gps)atlas.gps.follow=false;if(atlas?.map&&trailPoints.length)atlas.map.fitBounds(trailPoints.map(p=>p.slice(0,2)),{padding:[44,44],maxZoom:17})};
 $('#trailErase').onclick=()=>{
@@ -6628,17 +6706,25 @@ function clearTravelExtras(){
 }
 let suspended66=false;
 function visibility66(){
- if(trailWatch===null){suspended66=false;return}
- if(document.hidden){suspended66=true;trailGap=true;return}
- if(!suspended66)return;
- suspended66=false;
- if(start66(true)&&currentPage==='map'){gpsOn(atlas,true);paintTrail()}
+ if(document.hidden){
+  if(run100){suspended66=true;trailGap=true;touch100()}
+  wake100();return
+ }
+ restore100();
 }
 document.addEventListener('visibilitychange',visibility66);
 window.addEventListener('pageshow',visibility66);
-window.addEventListener('pagehide',e=>{
- if(trailWatch===null)return;
- if(e.persisted){suspended66=true;trailGap=true}else stopTrail()
+window.addEventListener('pagehide',()=>{
+ if(run100){suspended66=true;trailGap=true;touch100()}
+});
+window.addEventListener('storage',e=>{
+ if(e.key===active100||e.key===null){
+  if(run100&&read100()?.id!==run100.id)stopTrail('',true);
+  restore100()
+ }
+ if(trailKey&&(e.key===trailKey||e.key===null)){
+  trailKey='';trailLoad();if(trailBlocked)stopTrail('기록을 확인하세요.');else paintTrail()
+ }
 });
 
 // Preserve the selected hue, while keeping white action text readable.
@@ -6716,7 +6802,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c099', appRoot);
+    const workerUrl = new URL('sw.js?v=c100', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
