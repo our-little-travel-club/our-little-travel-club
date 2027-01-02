@@ -1,0 +1,8 @@
+PaddlePaddle PP-OCRv5 mobile, Apache-2.0 (Paddle-LICENSE.txt)
+det.onnx (inference.onnx)
+https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d
+rec.onnx (inference.onnx) and dict.txt (extracted from inference.yml PostProcess.character_dict)
+https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/tree/ed152b8b495f84de93cda5709d768548a9127622
+ONNX Runtime Web 1.22.0 (MIT, ORT-LICENSE.txt and ORT-ThirdPartyNotices.txt)
+ort.wasm.min.js, ort-wasm-simd-threaded.mjs and .wasm
+https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/
