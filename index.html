@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_109">
+<meta name="journal-shell" content="261227c_110">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -7933,9 +7933,9 @@ window.addEventListener('pagehide',()=>{pause();if(secret){dismiss();select(auth
 window.addEventListener('pageshow',()=>{fresh=true;resume()});
 $('#pdf101').onclick=()=>exportBook();
 const css109=`@page{size:A4;margin:12mm 10mm}main{padding:0 3mm}
-main.diary109{width:190mm;max-width:100%;padding:0 2mm}
+@page diary110{size:A4;margin:5mm}body:has(main.diary109){page:diary110}main.diary109{width:200mm;max-width:100%;padding:10mm;page:diary110;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .diary109 h1{font-size:21pt;margin:1mm 0}
-.diary109>svg{height:19mm;width:auto;margin:0;position:absolute;right:2mm;top:7mm}
+.diary109>svg{height:19mm;width:auto;margin:0;position:absolute;right:10mm;top:17mm}
 .diary109{position:relative}.diary109>div:nth-child(3){font-size:10pt;margin-bottom:5mm;max-width:127mm}
 .leaf101{margin:0 0 6mm;padding:6mm;border:0.2mm solid #e1e8df;break-inside:avoid-page;page-break-inside:avoid}
 .leaf101 header{margin:0 0 1.5em;line-height:1.4}
@@ -8094,7 +8094,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c109', appRoot);
+    const workerUrl = new URL('sw.js?v=c110', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
