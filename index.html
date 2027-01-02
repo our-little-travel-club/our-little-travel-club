@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_110">
+<meta name="journal-shell" content="261227c_111">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -3233,7 +3233,7 @@ function switchHub(view){
   $('#add-review').hidden=hubView!=='reviews';
   $('#tool-tasks').hidden=$('#add-task').hidden=hubView!=='tasks';
   $('#add-post').setAttribute('aria-label',$('#add-post').title=hubView==='notice'?'공지 작성':'메모 작성');
-  $('#diary101').hidden=hubView!=='diary';if(hubView==='diary')books101.open();else books101.close();if(hubView==='diary')return; if(hubView==='tasks')renderTasks();
+  $('#diary101').hidden=hubView!=='diary';if(hubView==='diary')books101.open();else{books101.close();books101.warmNotes111()}if(hubView==='diary')return; if(hubView==='tasks')renderTasks();
   else if(hubView==='links')renderLinks();
   else if(hubView==='reviews')renderReviews();
   else renderBoard();
@@ -7311,6 +7311,47 @@ function once109(id,fn){
  if(!jobs109.has(id))jobs109.set(id,fn().finally(()=>jobs109.delete(id)));
  return jobs109.get(id)
 }
+let warm111=null,skip111='',generation111=0;
+function invalidate111(){warm111=null;generation111++}
+async function fast111(k,name){
+ if(!k||scope()!==k||!API_ENDPOINT||getAppsScriptRunner()||skip111===API_ENDPOINT)return null;
+ const endpoint=API_ENDPOINT,space=String(state.workspace.id),token=generation111;
+ const old=books.find(b=>b.name===name&&(b.rows||b.cipher));
+ const known=old?{name:old.name,version:old.version,len:old.len,locked:old.locked}:null;
+ const payload=JSON.stringify({method:'journalOpen111',requestId:'read_'+hex108(16),args:[accessCode,{space,name,known}]});
+ return once109(JSON.stringify(['read111',k,name,known,token]),async()=>{
+ const controller=new AbortController(),clock=setTimeout(()=>controller.abort(),22000);
+ try{
+ const res=await fetch(endpoint,{method:'POST',body:new URLSearchParams({payload}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+ const data=await res.json();
+ if(token!==generation111||scope()!==k)return null;
+ if(!data.ok||data.space!==space||!Array.isArray(data.books))throw Error();
+ const all=data.books;
+ if(data.wire){
+ const i=all.findIndex(b=>b.name===data.name);
+ if(i<0||name&&name!==data.name)throw Error();
+ all[i]=decode111(all[i],data.wire)
+ }
+ return all
+ }catch(e){
+ if(scope()===k&&token===generation111&&e.name!=='AbortError')skip111=endpoint;
+ return null
+ }finally{clearTimeout(clock)}
+ })
+}
+function warmNotes111(){
+ const k=scope();
+ if(currentPage!=='links'||document.hidden||!k||k!==current||visible||sending108||ready108||warm111)return;
+ const rec={k,name:author,start:Date.now()};
+ warm111=rec;rec.promise=fast111(k,author);
+ setTimeout(()=>{if(warm111===rec)warm111=null},12000)
+}
+async function summary111(k,force){
+ const w=warm111;warm111=null;
+ const meta=await (w&&!force&&w.k===k&&w.name===author&&Date.now()-w.start<12000?w.promise:fast111(k,author));
+ if(k!==scope())throw fail108;
+ return meta||list108(k)
+}
 function list108(k){return once109(JSON.stringify([k]),()=>list109(k))}
 async function list109(k){
  const all=[];let r;
@@ -7331,7 +7372,9 @@ async function parts109(k,b){
  parts[part]=r.part
  }}
  await Promise.all(Array.from({length:Math.min(3,parts.length)},load));
- const data=parts.join('');
+ return decode111(b,parts.join(''))
+}
+function decode111(b,data){
  if(data.length!==b.len)throw fail108;
  const raw=JSON.parse(new TextDecoder().decode(bytes108(data)));
  if(b.locked){if(!raw.cipher)throw fail108;return {...b,salt:bytes108(raw.salt),iv:bytes108(raw.iv),cipher:bytes108(raw.cipher)}}
@@ -7356,7 +7399,7 @@ async function push108(k,name,rows,version,lock,old,source,valid){
  const payload=b64108(enc.encode(JSON.stringify(wire)));
  if(payload.length>6000000)throw '작성자별 저장 한도를 넘었습니다. 사진을 줄이거나 새 작성자로 나눠 주세요.';
  if(!valid())throw '저장이 취소되었습니다.';
- const r=await rpc108(k,{op:'save',name,version,payload,proof:old?.proof||'',newProof:lock?.proof||'',source});
+ invalidate111();const r=await rpc108(k,{op:'save',name,version,payload,proof:old?.proof||'',newProof:lock?.proof||'',source});
  if(r.version!==next.version)throw fail108;
  next.len=payload.length;next.source=r.source;return next
 }
@@ -7400,7 +7443,7 @@ async function refresh108(force=false){
  const k=current,n=epoch,t=++turn108,valid=()=>visible&&current===k&&scope()===k&&n===epoch&&t===turn108&&!modal.open&&!sending108;
  try{
  refreshing109=t;if(force)flag108('공유 일기를 확인하고 있습니다.');
- const meta=await list108(k);if(!valid())return;
+ const meta=await summary111(k,force&&ready108);if(!valid())return;
  const next=meta.map(m=>books.find(b=>b.name===m.name&&b.version===m.version&&b.locked===m.locked&&b.len===m.len)||m);
  const pick=author||next[0]?.name||names()[0]||'';
  const idx=next.findIndex(b=>b.name===pick);
@@ -7411,7 +7454,7 @@ async function refresh108(force=false){
  if(!valid())return;
  const last=find(),changed=!ready108||author!==pick||books.length!==next.length||next.some(b=>!books.includes(b));
  const local=ready108?pending108:await db(k).catch(()=>null);if(!valid())return;
- let note='';
+ let note=skip111===API_ENDPOINT?'기본 방식으로 연결됨 · 서버 업데이트를 확인해 주세요.':'';
  if(local)try{pending108=local.filter(b=>!next.some(m=>m.source&&m.source===marker108(k,b)))}catch{note='기존 일기 확인을 위해 사이트 저장소를 허용해 주세요.'}
  else note='기기의 이전 일기를 확인하지 못했습니다.';
  checked109=Date.now();books=next;ready108=true;notice108=note;
@@ -7420,7 +7463,7 @@ async function refresh108(force=false){
  }catch(e){if(!valid())return;checked109=0;ready108=false;books=[];author='';secret=null;entries=[];notice108=typeof e==='string'?e:fail108;paint()}finally{if(refreshing109===t)refreshing109=0}
 }
 setInterval(()=>{if(visible&&!document.hidden&&!sending108&&!modal.open&&!loading108)refresh108()},45000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)checked109=0;if(visible){if(document.hidden&&secret&&modal.querySelector(".full109"))dismiss();if(document.hidden&&secret&&!modal.open)select(author);else if(!document.hidden)refresh108(true)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){checked109=0;invalidate111()}if(visible){if(document.hidden&&secret&&modal.querySelector(".full109"))dismiss();if(document.hidden&&secret&&!modal.open)select(author);else if(!document.hidden)refresh108(true)}});
 let loading108=false;
 async function choose108(name){
  if(sending108)return;
@@ -7429,7 +7472,11 @@ async function choose108(name){
  try{
  if(idx>=0&&!books[idx].rows&&!books[idx].cipher){
  flag108('일기를 불러오고 있습니다.');
- const b=await read108(k,books[idx]);if(t!==turn108||n!==epoch||modal.open)return;
+ const old=books[idx],meta=await fast111(k,name);
+ if(t!==turn108||n!==epoch||modal.open)return;
+ const now=meta?.find(x=>x.name===name);
+ if(meta&&!now){loading108=false;return refresh108(true)}
+ const b=await read108(k,now||old);if(t!==turn108||n!==epoch||modal.open)return;
  books[idx]=b
  }
  if(n===epoch&&t===turn108){notice108='';select(name)}
@@ -7923,7 +7970,7 @@ island.onclick=e=>{
  })
  }
 };
-function reset(){stop();$('#foot106').classList.remove('live106');close();dismiss();checked109=0;ready108=false;books=[];pending108=[];notice108='';current=author='';island.replaceChildren();page=0;fresh=true}
+function reset(){invalidate111();skip111='';stop();$('#foot106').classList.remove('live106');close();dismiss();checked109=0;ready108=false;books=[];pending108=[];notice108='';current=author='';island.replaceChildren();page=0;fresh=true}
 function check(){
  const k=scope();if(current===k)return;reset();if(!k)return;current=k;
  try{page=Math.floor(Math.max(0,pins().length-1)/6);on=+sessionStorage.getItem(flag())>Date.now()&&!run100;draw();resume()}catch{island.textContent='저장소를 확인해 주세요.'}
@@ -8020,7 +8067,7 @@ async function exportBook(preselect=''){
  }
  if(single){
  note.textContent='최신 일기를 확인하고 있습니다.';
- const fresh=(await list108(k)).find(b=>b.name===preselect);
+ const fresh=((await fast111(k,preselect))||await list108(k)).find(b=>b.name===preselect);
  if(!fresh||fresh.version!==book.version||fresh.locked!==book.locked||fresh.len!==book.len)throw '다른 기기에서 일기가 변경되었습니다. 창을 닫고 새로고침해 주세요.';
  const b=await read108(k,book);
  const rows=b.locked?(await unlock108(b,f.get('pin'))).rows:b.rows;
@@ -8081,7 +8128,7 @@ function remember(point){
  const old=region();
  sessionStorage.removeItem(session103());localStorage.setItem(regionKey(),JSON.stringify({point,width:old?.width||14,title:destination(),auto:true}));draw()
 }
-return {check,stop,open,close,badge,marks,refreshMini,draw,remember,shift103,clearMoving(){sessionStorage.removeItem(session103());draw()},reset:()=>{reset();$('#print101')?.remove()}}
+return {check,stop,open,close,warmNotes111,badge,marks,refreshMini,draw,remember,shift103,clearMoving(){sessionStorage.removeItem(session103());draw()},reset:()=>{reset();$('#print101')?.remove()}}
 })();
 
 init();
@@ -8094,7 +8141,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c110', appRoot);
+    const workerUrl = new URL('sw.js?v=c111', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
