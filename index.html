@@ -21,7 +21,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="journal-shell" content="261227c_111">
+<meta name="journal-shell" content="261227c_115">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -1765,6 +1765,9 @@ body:has(#page-map.active .full106){overflow:hidden}
  #legacy108{padding:16px;background:#fff0d2;border-radius:18px;justify-content:start}#legacy108 small{width:100%}
  .leaf101 .pics108{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.leaf101 .pics108 img{width:48%;height:auto;object-fit:contain;aspect-ratio:auto;margin:8px 0}.leaf101 .pics108 img:only-child{width:100%}
 #diary101 .leaf101{cursor:zoom-in}
+.pending113>.soft{width:68px;height:36px;margin:16px 0;border-radius:12px;background:var(--mint)}
+.pending113 header :is(b,i){height:12px;border-radius:8px;background:var(--mint);width:18%}
+.pending113 header i{width:35%}
 .leaf101 header{margin:0 0 1.5em}
 .leaf101 .pics108{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 1.5em}
 .leaf101 .pics108 img,.leaf101 .pics108 img:only-child{display:block;width:100%;height:auto;max-height:none;aspect-ratio:5/4;object-fit:cover;margin:0}
@@ -1825,6 +1828,19 @@ body:has(#page-map.active .full106){overflow:hidden}
 #pic107 #list109 summary{color:var(--green);font-weight:600}
 #pic107 small{color:var(--muted);font-size:12px}
 #pic107 #ocrHint107{font-weight:600}
+#pic107 #list109 button{display:flex;flex-direction:column;gap:3px;line-height:1.48;align-items:flex-start;padding:12px 10px;white-space:normal}
+#pic107 #list109 button strong{font-size:19px;color:var(--green)}
+#pic107 #list109 button span{font-size:15px;color:#4e625e}
+#pic107 #list109 summary{font-size:15px;text-align:left}
+#pic107 #list109>div{max-height:39dvh;overflow:auto}
+#pic107 #list109 .row114{display:grid;grid-template-columns:1fr auto;align-items:stretch;border-bottom:1px solid #cedbd6}
+#pic107 #list109 .row114 button{border:0}
+#pic107 #list109 .row114 button:last-child{justify-content:center;font-size:17px;font-weight:bold;color:#845022}
+#pic107 #list109 details summary{color:#78572f;background:#fcf6e9;border-radius:12px}
+#pic107 #list109 summary{padding:11px 9px}
+#pic107 #list109 button span{font-family:system-ui,sans-serif}
+#pic107 #list109 button:focus-visible{outline:2px solid var(--green)}
+#pic107 #labels109 button{background:#14362bee;padding:2px 4px;border-radius:6px}
 
  #form101 input[type=checkbox]{width:auto;height:auto;min-height:0}#form101 details{max-height:28vh;overflow:auto}
  </style></head>
@@ -1974,7 +1990,7 @@ body:has(#page-map.active .full106){overflow:hidden}
         <button type="button" class="outline" hidden id="add-receipt">＋ 영수증 사진만 추가</button><div class="tool-list" id="expenses-list"></div>
       </div>
       <div class="tool-panel" id="tool-translate"><div id="mode107"><button data-m="0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h12M4 19h16"/></svg>글자</button><button data-m="1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>카메라</button><button data-m="2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1"/></svg>앨범</button></div>
-<div id="pic107" hidden><input type=file accept="image/*" capture="environment" id="cam107" hidden><input type=file accept="image/*" id="file107" hidden><img id="preview107" alt="선택한 사진" hidden><button id="pick107">사진 촬영</button><small>사진은 기기에서 읽고, 인식된 글자는 자동으로 공간 서버와 Google에 보내 번역합니다. 개인정보가 있는 사진은 피해주세요.</small><div id="ocrHint107" role=status></div></div>
+<div id="pic107" hidden><input type=file accept="image/*" capture="environment" id="cam107" hidden><input type=file accept="image/*" id="file107" hidden><img id="preview107" alt="선택한 사진" hidden><button id="pick107">사진 촬영</button><small>사진은 기기에서 읽습니다. 사전에 없는 문구는 공간 서버와 Google에 전송될 수 있습니다. 일본어는 첫 사용 시 약 32MB를 받습니다.</small><div id="ocrHint107" role=status></div></div>
 <section class="wander talk">
 <div class="pair61"><select aria-label="말할 언어" id="sayFrom"></select><button id="saySwap" aria-label="언어 맞바꾸기" title="언어 맞바꾸기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg></button><select aria-label="들을 언어" id="sayTo"></select></div>
 <div class="translate-input72"><textarea id="sayIn" rows="3" placeholder="번역할 문장을 입력해 주세요." aria-label="번역할 문장" maxlength="480"></textarea>
@@ -4769,7 +4785,7 @@ function addOrEditExpense(item,photoOnly=item?.scope==='receipt'){if(savingNow()
 
 function addOrEditTask(item){openModal(item?'할 일 수정':'할 일 추가',taskFields(),item||{status:'pending'},async v=>{await api('saveTask',accessCode,{...v,id:item?.id||id(),createdAt:item?.createdAt||new Date().toISOString()});await afterSave();});}
 
-function renderPage(name){books101.check();if(name==='map')renderTravelMap();if(name==='home')renderHome();if(name==='links')renderHub();if(name==='album')renderGallery();if(name==='board')renderHub();if(name==='tools')renderTools();if(name==='admin'){applySettings();refreshDriveStorageStatus();}}
+function renderPage(name){books101.check();if(name==='home')books101.warmNotes111();if(name==='map')renderTravelMap();if(name==='home')renderHome();if(name==='links')renderHub();if(name==='album')renderGallery();if(name==='board')renderHub();if(name==='tools')renderTools();if(name==='admin'){applySettings();refreshDriveStorageStatus();}}
 // In-memory reading positions, separated by trip and active list.
 const tabPositions=new Map();
 let endTabRestore=null;
@@ -6666,12 +6682,14 @@ function viewSetup109(){
 }
 host109.insertAdjacentHTML('beforeend','<details id="list109" hidden><summary>원문 대조</summary><div></div></details>');
 const view109=$('#viewport109'),stage109=$('#shot109'),video109=stage109.querySelector('video'),photo109=stage109.querySelector('canvas'),layer109=$('#labels109'),bar109=$('#actions109'),list109=$('#list109');
+bar109.after(list109);
 const info109=document.createElement('dialog');info109.id='detail109';document.body.append(info109);
 let areas109=[],stream109,zoom109=1,raw109=false,drag109=null,job109=null;
 function stop109(){
  stream109?.getTracks().forEach(t=>t.stop());stream109=null;video109.srcObject=null;video109.hidden=true;stage109.classList.remove('live')
 }
 function lens109(m){
+ if(!m||busy107)stop114();
  $('#area109').hidden=false;$('#mirror109').hidden=true;bar109.inert=false;stop109();if(job109){job109.terminate();job109=null}
  busy107=false;locks107();info109.close();info109.replaceChildren();
  tool109.classList.toggle('photo109',!!m);areas109=[];raw109=false;drag109=null;
@@ -6712,36 +6730,75 @@ function mirror109(){
  ctx.strokeStyle='white';ctx.shadowColor='#162920';ctx.shadowBlur=5;ctx.lineWidth=3;
  for(const a of areas109)ctx.strokeRect(a.x*el.width,a.y*el.height,a.w*el.width,a.h*el.height)
 }
+function short114(text){
+ const tiny={'닭고기와 달걀을 얹은 덮밥':'닭·달걀덮밥','장에 찍어 먹는 찬 메밀국수':'찬 메밀국수','소금으로 간한 라면':'소금 라면','진한 국물에 찍어 먹는 면':'찍어 먹는 면','날마다 바뀌는 정식':'오늘의 정식','닭고기 대신 다른 고기를 쓴 달걀덮밥':'고기 달걀덮밥','차나 국물을 부어 먹는 밥':'차에 만 밥'};
+ return tiny[text]||text
+}
 function render109(){
  mirror109();
  layer109.replaceChildren();list109.lastChild.replaceChildren();list109.hidden=!areas109.length;
  bar109.firstElementChild.textContent=raw109?'번역 보기':'원본';
  const w=layer109.clientWidth,h=layer109.clientHeight,occupied=[];
- for(const a of areas109){
- const item=document.createElement('button');item.textContent=a.src+'\n'+(a.out||'확인 필요');item.onclick=()=>edit109(a);list109.lastChild.append(item);
- if(raw109||!w)continue;
- const el=document.createElement('button');el.textContent=a.out||'? '+a.src;el.onclick=item.onclick;el.title=item.textContent;layer109.append(el);
- const size=Math.max(13,Math.min(22,a.h*h*.85)),width=Math.min(w,Math.max(a.w*w,el.textContent.length*size+10,33));
+ const ordered=[...areas109].sort((a,b)=>Number(!a.out)-Number(!b.out));
+ const review=document.createElement('details');review.innerHTML='<summary>확인이 필요한 원문</summary>';
+ const center=a=>a.y+a.h/2, rowMatch=(a,b)=>Math.abs(center(a)-center(b))<Math.min(a.h,b.h)*.38;
+ const prices=ordered.filter(a=>dish114(a.src).priceOnly);
+ const paired=new Map();
+ if(talkA.value==='ja'&&talkB.value==='ko')for(const price of prices){
+ if(!price.out||price.weak||price.score<.96)continue;
+ const line=ordered.filter(a=>a!==price&&rowMatch(a,price));
+ if(line.length!==1)continue;
+ const a=line[0];
+ if(a.out&&!a.weak&&a.x+a.w<price.x+.01&&price.x-a.x-a.w<.36&&a.score>=.90&&dish114(a.src).label&&!dish114(a.src).amount)paired.set(a,price)
+ }
+ for(const a of ordered){
+ const item=document.createElement('button'),ko=document.createElement('strong'),ja=document.createElement('span');
+ ko.textContent=a.out||(a.weak?'원문 확인 필요':'번역 대기');ja.textContent=a.src||'직접 입력';ja.lang=talkA.value;
+ item.append(ko,ja);item.onclick=()=>edit109(a);
+ if(paired.has(a)){
+ const price=paired.get(a),btn=document.createElement('button'),row=document.createElement('div');
+ row.className='row114';btn.textContent=price.out;btn.onclick=()=>edit109(price);btn.title=price.src;
+ row.append(item,btn);list109.lastChild.append(row)
+ }else if(![...paired.values()].includes(a)){
+ if(a.out&&dish114(a.src).priceOnly)ko.textContent=a.out+' · 메뉴 연결 확인 필요';
+ (a.out?list109.lastChild:review).append(item)
+ }
+ if(raw109||!w||a.weak||!a.out)continue;
+ if(dish114(a.src).priceOnly)continue;
+ const el=document.createElement('button');el.textContent=short114(a.out);el.onclick=item.onclick;el.title=item.textContent;layer109.append(el);
+ const vertical=a.h*h>a.w*w*1.8;
+ const edge=Math.min(w,...prices.filter(p=>p.x>a.x&&Math.abs(center(p)-center(a))<Math.max(p.h,a.h)*.75).map(p=>p.x*w-2));
+ const size=Math.max(13,Math.min(18,a.h*h*.75,(edge-a.x*w-8)/Math.max(1,el.textContent.length)));
+ el.style.fontSize=size+'px';el.style.width='auto';
+ if(vertical){el.style.writingMode='vertical-rl';el.style.fontSize='14px';el.style.width='23px';el.style.height=Math.min(a.h*h,h-a.y*h)+'px'}
+ const required=el.scrollWidth+3,width=Math.min(w,Math.max(Math.min(a.w*w,edge-a.x*w),required,33));
  const left=Math.max(0,Math.min(w-width,a.x*w)),height=size*1.25+4;
  let top=Math.max(0,Math.min(h-height,a.y*h));
  el.style.fontSize=size+'px';el.style.width=width+'px';el.style.left=left+'px';
  const overlaps=y=>occupied.some(o=>left<o.right&&left+width>o.left&&y<o.bottom&&y+height>o.top);
+ if(vertical){el.style.width='23px';el.style.fontSize='14px';el.style.left=Math.min(w-24,a.x*w)+'px';el.style.top=a.y*h+'px';if(el.scrollHeight>el.clientHeight)el.remove();continue}
+ if(left+width>edge+.5||width<required){el.remove();continue}
  if(overlaps(top)){
- if(top+height*2<h&&!overlaps(top+height+2))top+=height+2;
- else if(top>height+2&&!overlaps(top-height-2))top-=height+2;
- else{el.remove();continue}
+ const prev=occupied.at(-1);
+ if(prev&&prev.value===a.out){el.remove();continue}
+ const down=prev?.bottom+2;
+ if(down<=top+height*.8&&down+height<h&&!overlaps(down))top=down;else{el.remove();continue}
  }
- el.style.top=top+'px';occupied.push({left,right:left+width,top,bottom:top+height})
+ el.style.top=top+'px';occupied.push({left,right:left+width,top,bottom:top+height,value:a.out})
  }
- list109.firstElementChild.textContent='원문 대조 · '+areas109.length+'개  /  눌러서 수정'
+ if(review.childElementCount>1){review.open=!areas109.some(a=>a.out);review.firstChild.textContent+=' · '+(review.childElementCount-1)+'개';list109.lastChild.append(review)}
+ list109.firstElementChild.textContent='크게 읽기 · 원문 대조'
 }
 new ResizeObserver(()=>{if(!photo109.hidden&&!drag109)render109()}).observe(stage109);
 function edit109(a){
  if(busy107)return;
  info109.innerHTML='<h3></h3><label>인식한 원문<input maxlength="4000"></label><button class="primary">다시 번역</button> <button class="outline">닫기</button>';
- info109.firstChild.textContent=a.out||'원문 확인이 필요합니다';const input=info109.querySelector('input');input.value=a.src;
+ info109.firstChild.textContent=a.out||'원문을 확인해 주세요';
+ const detail=document.createElement('canvas');const W=photo109.width,H=photo109.height;
+ detail.width=Math.max(1,Math.round(a.w*W));detail.height=Math.max(1,Math.round(a.h*H));detail.getContext('2d').drawImage(photo109,a.x*W,a.y*H,a.w*W,a.h*H,0,0,detail.width,detail.height);
+ detail.style.cssText='display:block;width:100%;max-height:26dvh;object-fit:contain;margin-bottom:12px';info109.firstChild.after(detail);const input=info109.querySelector('input');input.value=a.src;
  info109.lastChild.onclick=()=>info109.close();
- info109.querySelector('.primary').onclick=()=>{if(!input.value.trim())return;info109.close();a.src=input.value.trim();a.out='';a.weak=false;task109(()=>translate109([a],seq107))};
+ info109.querySelector('.primary').onclick=()=>{if(!input.value.trim())return;info109.close();a.src=input.value.trim();a.out='';a.weak=false;a.score=0;task109(()=>translate109([a],seq107))};
  info109.showModal()
 }
 async function task109(fn){
@@ -6749,8 +6806,194 @@ async function task109(fn){
  try{await fn()}catch(e){if(seq===seq107)hint109.textContent=typeof e==='string'?e:'인식 또는 번역에 실패했습니다. 언어 자료와 네트워크를 확인해 주세요.'}
  finally{if(seq===seq107){busy107=false;locks107();bar109.inert=false;render109()}}
 }
+const dishes114=new Map();
+for(const line of `本日のおすすめ|本日のお勧め|今日のおすすめ|おすすめ|お勧め|オススメ=오늘의 추천 메뉴
+お品書き|おしながき|メニュー|御品書=메뉴판
+おまかせ|お任せ=가게에서 골라 주는 메뉴
+日替わり定食|日替り定食=날마다 바뀌는 정식
+焼き魚定食|焼魚定食=생선구이 정식
+生姜焼き定食|しょうが焼き定食=생강 양념 돼지고기구이 정식
+刺身定食|お刺身定食=생선회 정식
+唐揚げ定食|からあげ定食=닭튀김 정식
+とんかつ定食|トンカツ定食=돈가스 정식
+天ぷら定食|天麩羅定食=튀김 정식
+定食=밥과 반찬을 함께 내는 정식
+単品=음식 한 가지만
+丼物|丼もの=덮밥류
+親子丼|おやこ丼=닭고기와 달걀을 얹은 덮밥
+他人丼=닭고기 대신 다른 고기를 쓴 달걀덮밥
+海鮮丼|かいせん丼=해산물 덮밥
+牛丼|牛めし=소고기 덮밥
+豚丼=돼지고기 덮밥
+天丼=튀김 덮밥
+カツ丼|かつ丼=돈가스 덮밥
+うな丼|鰻丼=장어 덮밥
+うな重|鰻重=장어구이를 올린 찬합밥
+まぐろ丼|マグロ丼|鮪丼=참치 덮밥
+いくら丼|イクラ丼=연어알 덮밥
+釜飯|釜めし=솥밥
+おにぎり|おむすび=주먹밥
+お茶漬け|茶漬け=차나 국물을 부어 먹는 밥
+ご飯|ごはん|ライス|白飯=공깃밥
+炊き込みご飯=재료와 양념을 넣어 지은 밥
+焼き飯|炒飯|チャーハン=볶음밥
+カレーライス|カレー=카레라이스
+カツカレー=돈가스 카레
+玉子焼き|卵焼き|だし巻き卵|だし巻き=달걀말이
+温泉卵|温玉=부드럽게 반숙한 달걀
+味噌汁|みそ汁|お味噌汁=일본식 된장국
+豚汁|とん汁=돼지고기 된장국
+麺類=면 요리
+うどん=우동
+蕎麦|そば|ソバ=메밀국수
+ざるそば|ざる蕎麦=장에 찍어 먹는 찬 메밀국수
+かけそば=따뜻한 국물 메밀국수
+かけうどん=따뜻한 기본 국물 우동
+きつねうどん|狐うどん=유부 우동
+肉うどん=고기 우동
+天ぷらうどん=튀김 우동
+天ぷらそば=튀김 메밀국수
+鍋焼きうどん=냄비에 끓인 우동
+カレーうどん=카레 우동
+ラーメン|らーめん|中華そば=일본식 라면
+醤油ラーメン|しょうゆラーメン=간장 국물 라면
+味噌ラーメン|みそラーメン=된장 국물 라면
+塩ラーメン=소금으로 간한 라면
+豚骨ラーメン|とんこつラーメン=돼지뼈 국물 라면
+つけ麺|つけめん=진한 국물에 찍어 먹는 면
+焼きそば|焼そば=일본식 볶음면
+冷やし中華=차갑게 비벼 먹는 중화면
+替え玉|替玉=면만 추가
+餃子|ぎょうざ|ギョーザ=만두
+焼き餃子|焼餃子=군만두
+鶏の唐揚げ|鶏唐揚げ|鶏のからあげ=닭튀김
+唐揚げ|からあげ|から揚げ=양념 튀김
+焼き鳥|焼鳥|やきとり=닭꼬치구이
+つくね=다진 고기 완자
+もつ煮|もつ煮込み=내장 조림
+牛すじ煮込み=소 힘줄 조림
+串カツ|串揚げ=꼬치 튀김
+コロッケ=고로케
+とんかつ|トンカツ=돈가스
+天ぷら|天婦羅|天麩羅=일본식 튀김
+海老天|えび天|エビ天=새우튀김
+かき揚げ=여러 재료를 모아 튀긴 튀김
+牡蠣フライ|カキフライ=굴튀김
+刺身|お刺身|刺し身=생선회
+刺身盛り合わせ|刺身盛合せ=모둠 생선회
+焼き魚|焼魚=생선구이
+煮魚=생선조림
+鯖の塩焼き|さば塩焼き=고등어 소금구이
+鯖の味噌煮|さばの味噌煮=고등어 된장조림
+あじフライ|アジフライ=전갱이 튀김
+寿司|すし|鮨=초밥
+鮪|まぐろ|マグロ=참치
+サーモン|鮭|さけ(魚)=연어
+鯖|さば=고등어
+海老|えび|エビ=새우
+いか|イカ|烏賊=오징어
+たこ|タコ|蛸=문어
+蟹|かに|カニ=게
+貝柱=조개 관자
+帆立|ホタテ=가리비
+うに|ウニ=성게알
+いくら|イクラ=연어알
+枝豆=풋콩
+冷奴|冷や奴=차게 먹는 두부
+揚げ出し豆腐=튀긴 두부에 국물을 부은 요리
+おでん=일본식 어묵탕
+漬物|お漬物=채소 절임
+お好み焼き=일본식 철판 부침개
+たこ焼き=문어가 든 동그란 밀가루 간식
+お飲み物|飲み物|ドリンク=음료
+生ビール|生中=생맥주
+瓶ビール=병맥주
+日本酒=일본 청주
+焼酎=일본 소주
+お冷|お水=물
+緑茶=녹차
+烏龍茶|ウーロン茶=우롱차
+コーヒー|珈琲=커피
+紅茶=홍차
+かき氷=빙수
+大盛り|大盛=곱빼기
+普通盛り|並盛|並盛り=보통 양
+小盛り|小盛=적은 양
+おかわり自由=추가로 더 먹을 수 있음
+お通し=먼저 내오는 기본 안주 (별도 요금 확인)
+お持ち帰り|持ち帰り|テイクアウト=포장
+店内飲食|店内=매장에서 먹기
+現金のみ=현금만 가능
+売り切れ|売切れ|売切|品切れ|完売=다 팔렸어요
+準備中=영업 준비 중
+営業中=영업 중
+定休日=정기 휴무일
+数量限定=수량 한정
+税込み|税込=세금 포함
+税抜き|税抜|税別=세금 별도
+時価=시가 (가격을 물어보세요)
+暖かい|温かい|あたたかい|あったかい|あったか=따뜻한
+ほかほか|ホカホカ=따끈따끈
+ぽかぽか|ポカポカ=포근하고 따뜻한
+冷たい|つめたい=차가운
+辛口=매운맛 또는 드라이한 맛
+甘口=순한맛 또는 단맛`.split('\n')){
+ const [keys,value]=line.split('=');for(const k of keys.split('|'))dishes114.set(k,value)
+}
+function dish114(src){
+ const s=src.normalize('NFKC').replace(/\s+/g,'').replace(/[・.。…~!]+$/g,'');
+ const price=s.match(/(?:[¥￥]([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,6})円?|([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,6})円)(?:\(?(税込み?|税別|税抜き?)\)?)?$/);
+ const name=price?s.slice(0,price.index).replace(/[·.・…:]+$/,''):s;
+ const label=dishes114.get(name);
+ return {label,priceOnly:!!price&&!name,amount:price?(price[1]||price[2])+'엔'+(price[3]?' · '+dishes114.get(price[3]):''):''}
+}
+let engine114;
+function stop114(){engine114?.terminate();engine114=null}
+function ask114(data,seq){
+ const worker=engine114??=new Worker('./reader114/scan.js');
+ return new Promise((resolve,reject)=>{
+ const end=(ok,value)=>{clearTimeout(timer);worker.onmessage=worker.onerror=null;if(!ok&&engine114===worker)stop114();(ok?resolve:reject)(value)};
+ const timer=setTimeout(()=>end(false,'읽는 시간이 길어졌습니다. 한 줄만 선택해 주세요.'),95000);
+ worker.onerror=()=>end(false,'일본어 인식 자료를 열지 못했습니다. 연결과 reader114 폴더를 확인해 주세요.');
+ worker.onmessage=({data:r})=>{
+ if(r.progress){if(seq===seq107)hint109.textContent='일본어 읽는 중 · '+r.progress.join(' / ');return}
+ end(!r.error,r.error?'일본어 인식 자료를 불러오지 못했습니다. 다시 시도해 주세요.':r)
+ };
+ worker.postMessage(data,data.bitmap?[data.bitmap]:[])
+ })
+}
+async function japanese114(x,y,w,h,seq,part){
+ hint109.textContent='일본어 인식 준비 중 · 처음에는 약 32MB를 받습니다.';
+ await ask114({init:true},seq);if(seq!==seq107)return;
+ const r=await quota107({op:'photo'});if(seq!==seq107)return;if(!r.ok)throw '사진 인식 한도에 도달했습니다.';
+ const bitmap=await createImageBitmap(photo109,Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+ if(seq!==seq107){bitmap.close();return}
+ const result=await ask114({bitmap,part},seq);if(seq!==seq107)return;
+ const W=photo109.width,H=photo109.height;
+ for(const a of result.areas){
+ const known=dish114(a.src).label;
+ if(!known&&(/https?|[a-zA-Z]{4,}|[<@>]/i.test(a.src)||a.score<.65||a.src.length<2&&!part))continue;
+ if(known&&a.score>=.66&&a.src.length>=3&&a.h*H<=a.w*W*1.8&&!/[0-9]/.test(a.src))a.weak=false;
+ if(!known&&a.score<.87)a.weak=true;
+ if(a.score<.94&&/[0-9]/.test(a.src))a.weak=true;
+ areas109.push({...a,x:(x+a.x*w)/W,y:(y+a.y*h)/H,w:a.w*w/W,h:a.h*h/H})
+ }
+ if(!areas109.length){if(part)areas109.push({src:'',weak:true,x:x/W,y:y/H,w:w/W,h:h/H});throw '읽을 수 있는 일본어를 찾지 못했습니다. 메뉴 한 줄을 가까이에서 선택해 주세요.'}
+ render109();await translate109(areas109,seq)
+}
+
 async function translate109(lines,seq){
- const todo=lines.filter(a=>!a.weak);let done=0;
+ const todo=[];let done=0;
+ for(const a of lines){
+ if(a.weak)continue;
+ if(talkA.value==='ja'&&talkB.value==='ko'){
+ const {label,amount,priceOnly}=dish114(a.src);
+ if(priceOnly){a.out=amount;done++;continue}
+ if(label){a.out=label+(amount?' · '+amount:'');done++;continue}
+ }
+ todo.push(a)
+ }
+ render109();
  while(todo.length){
  const batch=[];let len=0;
  while(todo.length&&len+todo[0].src.length<=4000){const a=todo.shift();batch.push(a);len+=a.src.length+1}
@@ -6759,12 +7002,13 @@ async function translate109(lines,seq){
  const text=batch.map(a=>a.src).join('\n');
  const r=talkA.value===talkB.value?{ok:true,result:text}:await quota107({op:'text',text,from:talkA.value,to:talkB.value});
  if(seq!==seq107)return;
- if(!r.ok||!r.result)throw '번역 한도 또는 서버 상태를 확인해 주세요.';
+ if(!r.ok||!r.result)throw '일부 문구를 번역하지 못했습니다. 한도와 연결 상태를 확인해 주세요.';
  const res=r.result.trim().split(/\r?\n/);
  if(res.length!==batch.length)throw '줄 구분이 달라 번역 위치를 확정할 수 없습니다. 항목을 눌러 따로 번역해 주세요.';
  batch.forEach((a,i)=>a.out=res[i]);done+=batch.length;render109()
  }
- hint109.textContent=done?'번역 '+done+'개 · '+(areas109.some(a=>a.weak)?'물음표는 인식이 불확실합니다. ':'')+'문구를 눌러 원문을 확인하세요.':'정확히 읽지 못했습니다. 부분을 눌러 한 줄만 다시 선택해 주세요.'
+ const ok=areas109.filter(a=>a.out&&!dish114(a.src).priceOnly).length;
+ hint109.textContent=ok?'번역 '+ok+'개 · '+(talkA.value==='ja'?'가격과 품절 표시는 원본도 확인하세요.':'문구를 눌러 확인하세요.'):'인식이 불확실합니다. 부분을 눌러 한 줄만 다시 선택해 주세요.';
 }
 function scan109(rect){
  if(q107?.photo>=900||q107?.text>=450000)return open107('공용 한도 도달','이번 달 남은 사용량을 확인해 주세요.');
@@ -6773,6 +7017,9 @@ function scan109(rect){
  raw109=false;drag109=null;layer109.className='';areas109=[];render109();
  hint109.textContent='언어 자료 준비 중…';
  const W=photo109.width,H=photo109.height,[x,y,w,h]=rect||[0,0,W,H];
+ if(lang==='jpn'&&typeof OffscreenCanvas!=='undefined'&&typeof Worker!=='undefined'){
+ list109.open=true;return japanese114(x,y,w,h,seq,!!rect)
+ }
  const c=document.createElement('canvas'),scale=Math.min(3,2150/Math.max(w,h));c.width=Math.round(w*scale);c.height=Math.round(h*scale);
  const ctx=c.getContext('2d');ctx.drawImage(photo109,x,y,w,h,0,0,c.width,c.height);
  const pixels=ctx.getImageData(0,0,c.width,c.height),p=pixels.data;
@@ -6801,7 +7048,7 @@ function scan109(rect){
  }
  if(!areas109.length&&rect){
  areas109.push({x:x/W,y:y/H,w:w/W,h:h/H,src:'',weak:true});render109();
- hint109.textContent='글자를 읽지 못했습니다. 물음표를 누르면 직접 입력할 수 있습니다.';return
+ hint109.textContent='글자를 읽지 못했습니다. 원문 대조에서 직접 입력할 수 있습니다.';return
  }
  if(!areas109.length)throw '글자를 읽지 못했습니다. 부분을 눌러 글자를 가깝게 선택해 주세요.';
  render109();await translate109(areas109,seq)
@@ -6812,7 +7059,7 @@ bar109.onclick=e=>{
  const cmd=e.target.closest('button')?.dataset.do;if(!cmd||busy107)return;
  drag109=null;layer109.className='';
  if(cmd==='split'){const c=$('#mirror109');c.hidden=!c.hidden;render109();return}
- if(cmd==='crop'){drag109={};layer109.className='drag';layer109.replaceChildren();hint109.textContent='사진 위에서 읽을 영역을 드래그해 주세요.';return}
+ if(cmd==='crop'){drag109={};layer109.className='drag';layer109.replaceChildren();hint109.textContent='메뉴 한 줄을 손가락으로 감싸듯 드래그하세요.';return}
  if(cmd==='zoom'){render109();zoom109=zoom109===1?2:zoom109===2?3:1;stage109.style.width=zoom109*100+'%';return}
  if(cmd==='flip'){raw109=!raw109;render109();return}
  if(cmd==='rotate'){
@@ -7341,16 +7588,34 @@ async function fast111(k,name){
 }
 function warmNotes111(){
  const k=scope();
- if(currentPage!=='links'||document.hidden||!k||k!==current||visible||sending108||ready108||warm111)return;
+ if(!['home','links'].includes(currentPage)||document.hidden||!k||k!==current||visible||sending108||warm111||skip111===API_ENDPOINT)return;
+ if(ready108&&Date.now()-checked109<15000)return;
  const rec={k,name:author,start:Date.now()};
- warm111=rec;rec.promise=fast111(k,author);
- setTimeout(()=>{if(warm111===rec)warm111=null},12000)
+ warm111=rec;
+ rec.promise=Promise.all([fast111(k,author),ready108?pending108:db(k).catch(()=>null)]);
+ rec.promise.then(([meta,local])=>{
+ if(warm111!==rec||visible||sending108||document.hidden||!meta||scope()!==k||current!==k||author!==rec.name)return;
+ const next=merge113(meta),pick=author||next[0]?.name||names()[0]||'',b=next.find(x=>x.name===pick);
+ if(b&&!b.rows&&!b.cipher)return;
+ warm111=null;accept113(k,next,local);author=pick;secret=null;entries=[]
+ }).catch(()=>{});
+ setTimeout(()=>{if(warm111===rec)warm111=null},45000)
+}
+function merge113(meta){
+ return meta.map(m=>books.find(b=>b.name===m.name&&b.version===m.version&&b.locked===m.locked&&b.len===m.len)||m)
+}
+function accept113(k,next,local){
+ let note=skip111===API_ENDPOINT?'기본 방식으로 연결됨 · 서버 업데이트를 확인해 주세요.':'';
+ if(local)try{pending108=local.filter(b=>!next.some(m=>m.source&&m.source===marker108(k,b)))}catch{note='기존 일기 확인을 위해 사이트 저장소를 허용해 주세요.'}
+ else note='기기의 이전 일기를 확인하지 못했습니다.';
+ checked109=Date.now();books=next;ready108=true;notice108=note;
+ return note
 }
 async function summary111(k,force){
  const w=warm111;warm111=null;
- const meta=await (w&&!force&&w.k===k&&w.name===author&&Date.now()-w.start<12000?w.promise:fast111(k,author));
+ const [meta,local]=await (w&&!force&&w.k===k&&w.name===author?w.promise:Promise.all([fast111(k,author),ready108?pending108:db(k).catch(()=>null)]));
  if(k!==scope())throw fail108;
- return meta||list108(k)
+ return [meta||await list108(k),local]
 }
 function list108(k){return once109(JSON.stringify([k]),()=>list109(k))}
 async function list109(k){
@@ -7412,7 +7677,7 @@ async function save(rows,valid,lock=secret){
  if(n!==epoch||k!==scope()){checked109=0;return}
  books=books.filter(x=>x!==b).concat(next);notice108='';
  if(name===author){entries=rows;secret=lock}paint()
- }finally{sending108=false}
+ }finally{sending108=false;if(visible&&panel.querySelector('.pending113'))refresh108()}
 }
 function marker108(k,b){
  const id='otj.legacy108.'+JSON.stringify([k,b.name,b.version]);let v=localStorage.getItem(id);
@@ -7433,7 +7698,7 @@ async function migrate108(i){
  const next=await push108(k,name,old.rows,0,old.secret,null,source,()=>v()&&epoch===n);
  if(epoch!==n||!v())return;
  books.push(next);pending108=pending108.filter(x=>x!==b);select(name)
- }finally{sending108=false}
+ }finally{sending108=false;if(visible&&panel.querySelector('.pending113'))refresh108()}
  },'공간으로 옮기기')
 }
 function flag108(msg){notice108=msg;const el=panel.querySelector('#status108');if(el)el.textContent=msg}
@@ -7442,9 +7707,9 @@ async function refresh108(force=false){
  if(!visible||!current||sending108||modal.open||refreshing109===turn108&&refreshing109!==0)return;
  const k=current,n=epoch,t=++turn108,valid=()=>visible&&current===k&&scope()===k&&n===epoch&&t===turn108&&!modal.open&&!sending108;
  try{
- refreshing109=t;if(force)flag108('공유 일기를 확인하고 있습니다.');
- const meta=await summary111(k,force&&ready108);if(!valid())return;
- const next=meta.map(m=>books.find(b=>b.name===m.name&&b.version===m.version&&b.locked===m.locked&&b.len===m.len)||m);
+ refreshing109=t;
+ const [meta,local]=await summary111(k,force&&ready108);if(!valid())return;
+ const next=merge113(meta);
  const pick=author||next[0]?.name||names()[0]||'';
  const idx=next.findIndex(b=>b.name===pick);
  if(idx>=0){
@@ -7453,17 +7718,13 @@ async function refresh108(force=false){
  }
  if(!valid())return;
  const last=find(),changed=!ready108||author!==pick||books.length!==next.length||next.some(b=>!books.includes(b));
- const local=ready108?pending108:await db(k).catch(()=>null);if(!valid())return;
- let note=skip111===API_ENDPOINT?'기본 방식으로 연결됨 · 서버 업데이트를 확인해 주세요.':'';
- if(local)try{pending108=local.filter(b=>!next.some(m=>m.source&&m.source===marker108(k,b)))}catch{note='기존 일기 확인을 위해 사이트 저장소를 허용해 주세요.'}
- else note='기기의 이전 일기를 확인하지 못했습니다.';
- checked109=Date.now();books=next;ready108=true;notice108=note;
+ const note=accept113(k,next,local);
  if(author!==pick||last!==next[idx]||!panel.querySelector("#status108"))select(pick);
- else if(force||changed)paint();else flag108(note||'같은 공간에 공유됨 · 작성자별 4자리 잠금 선택')
+ else if(changed)paint();else flag108(note||'같은 공간에 공유됨 · 작성자별 4자리 잠금 선택')
  }catch(e){if(!valid())return;checked109=0;ready108=false;books=[];author='';secret=null;entries=[];notice108=typeof e==='string'?e:fail108;paint()}finally{if(refreshing109===t)refreshing109=0}
 }
 setInterval(()=>{if(visible&&!document.hidden&&!sending108&&!modal.open&&!loading108)refresh108()},45000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){checked109=0;invalidate111()}if(visible){if(document.hidden&&secret&&modal.querySelector(".full109"))dismiss();if(document.hidden&&secret&&!modal.open)select(author);else if(!document.hidden)refresh108(true)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){checked109=0;invalidate111()}else if(!visible)warmNotes111();if(visible){if(document.hidden&&secret&&modal.querySelector(".full109"))dismiss();if(document.hidden&&secret&&!modal.open)select(author);else if(!document.hidden)refresh108(true)}});
 let loading108=false;
 async function choose108(name){
  if(sending108)return;
@@ -7520,6 +7781,7 @@ function select(a){author=a;secret=null;entries=find()?.rows||[];paint()}
 function paint(){
  const locked=find()?.cipher&&!secret;
  panel.innerHTML=`<div id="sync108"><span id="status108" role="status">${esc(notice108||'같은 공간에 공유됨 · 작성자별 4자리 잠금 선택')}</span><button data-act="sync" class="soft">새로고침</button></div>
+ <div class="row101"><button class="outline" data-act="all115">전체 여행 기록 PDF</button></div>
  ${ready108&&pending108.length?'<div id="legacy108"><b>이 기기에 보관된 예전 일기</b><small>공유할 작성자를 선택해 주세요. 잠금도 설정할 수 있습니다.</small>'+pending108.map((b,i)=>'<button class="outline" data-import="'+i+'">'+esc(b.name)+' · '+(b.cipher?'잠김':b.rows.length+'편')+' 옮기기</button>').join('')+'</div>':''}`;
  if(!ready108)return;
  panel.insertAdjacentHTML('beforeend',`<div class="writers101">${names().map((n,i)=>`<button class="${n===author?'primary':'outline'}" data-w="${i}">${esc(n)}${books.find(x=>x.name===n)?.locked?" · 잠금":""}</button>`).join('')}<button class="soft" data-act="add">＋ 작성자</button></div>
@@ -7536,6 +7798,7 @@ panel.onclick=e=>{
  modal.querySelector('button').onclick=dismiss;modal.showModal();modal.scrollTop=0;return
  }
  if(!b)return;const {w,act,edit:i,del:j}=b.dataset;
+ if(act==='all115')return exportBook();
  if(sending108||loading108)return;
  if(act==='sync')return refresh108(true);
  if(b.dataset.import!=null)return migrate108(+b.dataset.import);
@@ -7544,7 +7807,7 @@ panel.onclick=e=>{
  if(act==='add')ask('작성자 추가','<label>이름<input name="name" required maxlength="30"></label>',async(f,v)=>{const name=f.get('name').trim();if(!name)throw '이름을 입력해 주세요.';
  if(books.some(b=>b.name===name))throw '이미 등록된 작성자입니다. 위에서 선택해 주세요.';
  sending108=true;turn108++;
- try{const b=await push108(current,name,[],0,null,null,'',v);if(v()){books.push(b);select(name)}}finally{sending108=false}},'추가');
+ try{const b=await push108(current,name,[],0,null,null,'',v);if(v()){books.push(b);select(name)}}finally{sending108=false;if(visible&&panel.querySelector('.pending113'))refresh108()}},'추가');
  if(act==='lock')lock();
  if(act==='off'&&confirm('잠금을 해제하면 같은 공간의 모든 멤버가 이 작성자의 일기와 사진을 볼 수 있습니다. 해제할까요?'))save(entries,()=>true,null).catch(err);
  if(act==='write'||i!=null)edit(entries[i]);
@@ -7556,8 +7819,12 @@ panel.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[
  if(next&&Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY)&&!modal.open&&!sending108)choose108(next);start=null},{passive:true});
 function close(){turn108++;$('#print101')?.remove();if(!visible)return;if(sending108)checked109=0;visible=false;epoch++;dismiss();entries=[];secret=null;panel.replaceChildren()}
  async function open(){check();if(visible||!current)return;visible=true;epoch++;
- if(ready108&&!sending108&&Date.now()-checked109<45000){select(author);if(Date.now()-checked109>=15000)refresh108();return}
- panel.textContent='공유 일기를 확인하고 있습니다.';await refresh108(true)}
+ if(ready108&&!sending108&&checked109>0){
+ select(author);if(Date.now()-checked109>=15000)await refresh108();return
+ }
+ panel.innerHTML='<div class="pending113" aria-busy="true" aria-label="작은 일기"><div class="soft" aria-hidden="true"></div><section class="leaf101" aria-hidden="true" style="cursor:default"><header><b></b><i></i></header><div class="lines101"><span class="rules109">'+('<i></i>'.repeat(8))+'</span></div></section></div>';
+ await refresh108()
+}
 let timer,on=false,ticket=0,page=0,fresh=true;
 const pk=()=> 'isles101.'+current, flag=()=>pk()+'.until',pins=()=>JSON.parse(localStorage.getItem(pk())||'[]');
 const stamp=t=>new Date(t).toLocaleString('ko-KR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -7837,7 +8104,7 @@ async function mapImage(r,rows,trail){
  for(const {x,y,n,p} of groups){
  const X=Math.max(50,Math.min(W-63,x)),Y=Math.max(55,Math.min(H-98,y-56));
  g.strokeStyle='#fffdf2';g.lineWidth=13;g.beginPath();g.moveTo(X,Y);g.lineTo(x,y);g.stroke();
- dot(x,y,9,'#d97552');dot(X,Y+6,46,'#366b5866');dot(X,Y,45,'#fffdf4');label(X,Y+1,p.icon,50);
+ dot(x,y,9,'#d97552');dot(X,Y+6,46,'#366b5866');dot(X,Y,45,'#fffdf4');label(X,Y+1,p.icon||"•",50);
  if(n>1){dot(X+34,Y-32,22,'#246553');label(X+34,Y-32,String(n),23,'white',38)}
  }
  box(0,H-46,W,46,0,'#fffbeded');label(117,H-21,r.width+' km 폭',23);
@@ -7980,10 +8247,6 @@ window.addEventListener('pagehide',()=>{pause();if(secret){dismiss();select(auth
 window.addEventListener('pageshow',()=>{fresh=true;resume()});
 $('#pdf101').onclick=()=>exportBook();
 const css109=`@page{size:A4;margin:12mm 10mm}main{padding:0 3mm}
-@page diary110{size:A4;margin:5mm}body:has(main.diary109){page:diary110}main.diary109{width:200mm;max-width:100%;padding:10mm;page:diary110;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.diary109 h1{font-size:21pt;margin:1mm 0}
-.diary109>svg{height:19mm;width:auto;margin:0;position:absolute;right:10mm;top:17mm}
-.diary109{position:relative}.diary109>div:nth-child(3){font-size:10pt;margin-bottom:5mm;max-width:127mm}
 .leaf101{margin:0 0 6mm;padding:6mm;border:0.2mm solid #e1e8df;break-inside:avoid-page;page-break-inside:avoid}
 .leaf101 header{margin:0 0 1.5em;line-height:1.4}
 .leaf101 .pics108{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:0 0 1.5em}
@@ -7992,8 +8255,51 @@ const css109=`@page{size:A4;margin:12mm 10mm}main{padding:0 3mm}
 .leaf101 .lines101{margin:0;background:none;line-height:7.8mm;white-space:pre-wrap;overflow-wrap:anywhere}
 .row109{height:7.8mm;border-bottom:.24mm solid #bfcec6;white-space:pre;line-height:7.6mm}
 `;
+const sheetCSS112=`
+@page{size:A4 portrait;margin:5mm}
+html,body{margin:0;padding:0;background:white}
+main.diary109{padding:0;width:200mm;max-width:100%;margin:auto}
+.paper112{box-sizing:border-box;background:#fcf9ee;width:100%;height:286mm;padding:11mm;display:flex;flex-direction:column;gap:6mm;break-inside:avoid;page-break-inside:avoid}
+.paper112+.paper112{break-before:page;page-break-before:always}
+.paper112>*{flex:none;min-width:0;margin:0}
+.paper112 .title112{display:grid;grid-template-columns:minmax(0,1fr) 64mm;column-gap:5mm;row-gap:2.5mm;align-items:center}
+.title112 .brand{grid-column:1/-1;line-height:1.4;font-size:10pt;letter-spacing:1.3px}
+.title112 .brand span{text-align:right;max-width:50%}
+.title112 h1{font-size:22pt;line-height:1.28;margin:0}
+.title112 div:last-of-type{font-size:10.5pt;line-height:1.45;color:#536e65}
+.title112 svg{grid-column:2;grid-row:2/4;width:100%;height:auto;margin:0;border-radius:4mm}
+.paper112 .leaf101{width:100%;margin:0;box-decoration-break:slice;-webkit-box-decoration-break:slice}
+.paper112 .map108{max-height:210mm;object-fit:contain}
+.paper112 h2{break-before:auto!important}
+.paper112 .rec115{background:white;border:.2mm solid #e1e8df;padding:5mm 6mm;border-radius:6mm;width:100%;margin:0}
+.rec115 .cat115{display:flex;justify-content:space-between;align-items:center;color:#346953;font-size:10pt;line-height:1.5;letter-spacing:.4px}
+.cat115 span{color:#6e817b;letter-spacing:0}
+.rec115 h3{margin:1.8mm 0 0;line-height:1.45;font-size:14pt}
+.text115{white-space:pre-wrap;line-height:1.7;font-size:11.5pt;color:#304942}
+.text115:not(:empty){margin-top:2mm}
+.rec115 .pics108{display:grid;grid-template-columns:1fr 1fr;margin:4mm 0 0;gap:3mm}
+.rec115 .pics108 img{width:100%;height:65mm;object-fit:contain;background:#faf9f4}
+.rec115 .pics108 img:only-child{grid-column:1/-1;height:auto;max-height:128mm}
+.grid115{display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm;margin:4mm 0;font-size:11pt}
+.grid115 div{display:flex;justify-content:space-between;border-bottom:.2mm solid #dce7df;padding:1.4mm 0}
+.grid115 b{color:#a35b3f}
+.paper112{position:relative}
+.paper112[data-folio]::after{content:attr(data-folio);position:absolute;bottom:2.8mm;right:11mm;color:#557269;font-size:8pt;letter-spacing:.6px}
+.album115 .pics108 img:only-child{max-height:86mm}
+.rec115 .map108{display:block;margin-top:4mm;border-radius:3mm}
+
+`;
 function paper109(d){
  const main=d.querySelector('main');main.className='diary109';
+ const nodes=[...main.children],title=d.createElement('div');title.className='title112';
+ title.append(...nodes.slice(0,4));main.replaceChildren();
+ let page;
+ function newPage(){
+ page=d.createElement('section');page.className='paper112';main.append(page)
+ }
+ newPage();page.append(title);
+ const blocks=nodes.slice(4);
+ for(const el of blocks)page.append(el);
  for(const leaf of [...d.querySelectorAll('.leaf101')]){
  const lines=leaf.querySelector('.lines101'),body=lines.querySelector('.words109').textContent;
  const pictures=[...leaf.querySelectorAll('img')],parts=[];
@@ -8017,6 +8323,41 @@ function paper109(d){
  leaf.before(copy)
  }leaf.remove()
  }
+ const cap=page.clientHeight-2*parseFloat(d.defaultView.getComputedStyle(page).paddingBottom)-5;
+ for(const el of [...page.querySelectorAll('.rec115,.note108')]){
+ if(el.offsetHeight<=cap)continue;
+ const box=el.querySelector('.text115')||el;
+ const chars=Array.from(box.textContent);let pos=0;
+ while(el.offsetHeight>cap){
+ let low=0,high=chars.length-pos;
+ while(low<high){
+ const mid=Math.ceil((low+high)/2);box.textContent=chars.slice(pos,pos+mid).join('');
+ if(el.offsetHeight<=cap)low=mid;else high=mid-1
+ }
+ if(!low)throw Error('oversized record');
+ box.textContent=chars.slice(pos,pos+low).join('');el.before(el.cloneNode(true));pos+=low;
+ const label=el.querySelector('.cat115');
+ if(label&&!label.dataset.next){label.prepend('계속  ·  ');label.dataset.next='1'}
+ box.textContent=chars.slice(pos).join('')
+ }
+ }
+ for(const el of [...page.querySelectorAll('.rec115')]){
+ const after=el.nextElementSibling;
+ if(!after?.querySelector('.pics108')||!after.classList.contains('rec115')||after.querySelector('.text115').textContent||el.querySelector('.pics108')||after.querySelector('h3').textContent!==el.querySelector('h3').textContent||el.offsetHeight+after.offsetHeight>cap||!after.classList.contains('extra115'))continue;
+ el.append(after.querySelector('.pics108'));after.remove()
+ }
+ const items=[...page.children].slice(1);
+ const bottom=()=>page.getBoundingClientRect().bottom-parseFloat(d.defaultView.getComputedStyle(page).paddingBottom);
+ const flow=items.map(node=>[node,node.getBoundingClientRect().height]);
+ items.forEach(n=>n.remove());
+ for(const [node,height] of flow){
+ const prev=page.lastElementChild;
+ const gap=parseFloat(d.defaultView.getComputedStyle(page).rowGap);
+ if(prev&&(node.tagName==='H2'||prev.getBoundingClientRect().bottom+gap+height>bottom()-1))newPage();
+ page.append(node);
+ if(node.getBoundingClientRect().bottom>bottom()+0.5)throw Error('page size')
+ }
+ if(main.querySelector('.index115'))[...main.children].forEach((p,i)=>p.dataset.folio='OUR LITTLE TRAVEL JOURNAL    /    '+String(i+1).padStart(2,'0'))
 }
 const css108=`@font-face{font-family:KakaoPrint;src:url("./KakaoSmallSans-Light.otf")}@page{size:A4;margin:15mm 14mm}*{box-sizing:border-box}body{margin:0;color:#234f46;background:#fcf9ee;font:12pt/1.7 KakaoPrint,"Kakao Small Sans",sans-serif;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:6mm}header,.brand{display:flex;justify-content:space-between;gap:4mm;break-after:avoid}.brand{font-size:10pt;letter-spacing:1.5px;color:#527869}h1{font-size:30pt;margin:4mm 0 0;line-height:1.35}h2{font-size:17pt;margin:6mm 0 3mm;break-after:avoid}svg{display:block;width:100%;border-radius:6mm;margin:5mm auto}article,.box{background:white;border-radius:6mm;padding:5mm 6mm;margin:0 0 4mm;break-inside:avoid;box-decoration-break:clone;-webkit-box-decoration-break:clone}.lines101{margin:3mm 0 0;white-space:pre-wrap;line-height:8.5mm;background:repeating-linear-gradient(transparent 0 8.2mm,#dbe8e1 8.2mm 8.5mm);color:#283e38;orphans:3;widows:3}.box{white-space:pre-wrap}.box:nth-of-type(even){background:#e7f2e8}.pics108{display:flex;flex-wrap:wrap;gap:3mm;justify-content:center;margin:3mm auto;break-inside:auto}.pics108 img{display:block;width:48%;max-height:80mm;object-fit:contain;border-radius:3mm;break-inside:avoid}.pics108 img:only-child{width:100%;max-height:86mm}time,small{color:#516e64}header b{font-size:14pt}.map108{width:100%;break-inside:avoid}.note108{background:#ffebcc;padding:4mm;border-radius:3mm}button{display:none}`;
 function pics108(pics){return pics.length?'<div class="pics108">'+pics.map(p=>'<img alt="사진" src="'+esc(p)+'">').join('')+'</div>':''}
@@ -8026,11 +8367,11 @@ async function exportBook(preselect=''){
  if(single&&(!book||!ready108))return toast('공유 일기를 먼저 불러와 주세요.');
  const albums=single?[]:state.media.slice();
  const choose=albums.map((m,i)=>'<label><input type="checkbox" name="media" value="'+i+'" checked> '+esc(m.caption||m.fileName||'사진 '+(i+1))+'</label>').join('');
- ask(single?'내 일기 PDF':'전체 여행 기록 PDF', (single?'<p>'+esc(preselect)+' 님의 일기만 날짜순으로 담습니다.</p>'+(book.locked?pinField:''):'<p>공통 여행 기록만 담습니다. 작은 일기는 포함되지 않습니다.</p>')+
+ ask(single?'내 일기 PDF':'전체 여행 기록 PDF', (single?'<p>'+esc(preselect)+' 님의 일기를 날짜순으로 담습니다. A4 각 장에 아이보리색 여백을 둡니다.</p>'+(book.locked?pinField:''):'<p>여행 도구 · 여행 노트 · 공개된 작은 일기 · 앨범을 함께 담습니다. 잠긴 일기와 이 기기에서 아직 옮기지 않은 일기는 제외됩니다.</p>')+
  '<label><input type="checkbox" name="photos" checked> 사진 포함</label>'+
  (single?'':(choose?'<details><summary>앨범에서 선택 · '+albums.length+'개</summary>'+choose+'</details>':'')+
- '<label><input type="checkbox" name="receipts"> 영수증 사진 포함</label>')+
- (region()?'<label><input type="checkbox" name="withMap"> 이 기기의 발자국 지도와 방문 핀 포함</label>':'')+
+ '<label><input type="checkbox" name="receipts" checked> 영수증 사진 포함</label><label><input type="checkbox" name="phones"> 메이트 연락처 포함</label>')+
+ (region()?'<label><input type="checkbox" name="withMap" '+(single?'':'checked')+'> 이 기기의 발자국 지도와 방문 핀 포함</label>':'')+
  '<small>인쇄 창에서 PDF로 저장을 선택하세요. 저장한 파일에는 잠금이 적용되지 않습니다.</small>',async(f,v)=>{
  const photos=f.has('photos'),trip=state.settings,note=modal.querySelector('[role=alert]');
  const heading=single?'나의 작은 일기':'우리의 여행 기록';
@@ -8047,22 +8388,42 @@ async function exportBook(preselect=''){
  }catch{}
  validate();unavailable.push(label);return ''
  }
- async function group(title,list,keys,prefix=''){
- if(!list?.length)return;heading108(title);
+ let snapshot;
+ const counts=[];
+ function record115(title,headline,body,images=[],tag=''){
+ const parts=Array.from(String(headline||title));
+ const head=parts.slice(0,64).join('')+(parts.length>64?'…':'');
+ const text=[parts.length>64?headline:'',...body].filter(a=>a!==''&&a!=null).join('\n');
+ const block=(txt,pics,more)=>'<article class="rec115'+(title==='여행 앨범'?' album115':'')+(more?' extra115':'')+'"><div class="cat115">'+esc(title)+(more?'　·　계속':'')+'<span>'+esc(tag)+'</span></div><h3>'+esc(head)+'</h3><div class="text115">'+esc(txt)+'</div>'+pics108(pics)+'</article>';
+ html+=block(text,[],false);
+ for(let i=0;i<images.length;i+=4)html+=block('',images.slice(i,i+4),true)
+ }
+ const label=(a,b)=>b!=null&&b!==''?a+'  '+b:'';
+ const join=(...a)=>a.filter(x=>x!==''&&x!=null).join('   ·   ');
+ const date115=s=>s?String(s).slice(0,10):'';
+ async function group(title,list,describe,prefix='',kind=''){
+ if(!list.length)return;
+ counts.push([title,list.length]);
  for(const x of list){
- validate();const imgs=[],fields=keys.split(' ').map(z=>x[z]).filter(a=>a!=null&&a!=='').map(esc);
- const attachments=parseJsonArray(x.attachments);
- for(const a of attachments){
- if(a.fileName)fields.push(esc(a.fileName));
- if(!photos||!a.fileId||prefix==='receipt:'&&!f.has('receipts')||a.mimeType&&!/^(image|video)\//.test(a.mimeType))continue;
+ validate();const imgs=[],[headline,...fields]=describe(x);
+ const n=kind?(snapshot.hearts||[]).filter(h=>h.target===kind+':'+x.id).length:0;
+ if(n)fields.push('좋아요 '+n);
+ for(const l of parseJsonArray(x.links))fields.push(typeof l==='string'?l:join(l.label,l.url));
+ for(const a of parseJsonArray(x.attachments)){
+ fields.push('첨부  '+(a.fileName||'파일'));
+ if(!photos||prefix==='receipt:'&&!f.has('receipts')||a.mimeType&&!/^(image|video)\//.test(a.mimeType))continue;
  const id=prefix+x.id;
+ if(!a.fileId){unavailable.push(a.fileName||title);continue}
  const p=await picture(()=>getOriginal(id,a.fileId,JSON.stringify([k,id,a.fileId]),true),a.fileName||title);if(p)imgs.push(p)
  }
  if(photos&&x.thumbVersion){
  const key=String(x.thumbVersion);
  const pic=await picture(async()=>reviewCache.get(key)||(await api('getReviewThumbs',accessCode,[key]))?.[key],x.placeName||title);if(pic)imgs.push(pic)
  }
- html+='<div class="box">'+fields.join(' · ')+pics108(imgs)+'</div>'
+ if(photos&&kind==='media'){
+ const p=await picture(()=>galleryDataCache.get(x.id)||downloadMediaBlob(x.id),headline);if(p)imgs.push(p)
+ }
+ record115(title,headline,fields,imgs,date115(x.createdAt))
  }
  }
  if(single){
@@ -8074,33 +8435,63 @@ async function exportBook(preselect=''){
  if(!rows.length)throw '작성한 일기가 없습니다.';
  for(const r of [...rows].sort((a,b)=>a.day.localeCompare(b.day)))html+=card(b.name,photos?r:{...r,photo:'',photos:[]});
  }else{
- await group('여행 메이트',state.mates,'name');
- await group('여행 일정',state.schedule,'day date time endTime title tag detail');
- await group('예약 현황',state.reservations,'name date endDate status owner note url');
- await group('쇼핑 리스트',state.shopping,'item quantity requestedBy buyer status note','shop:');
- await group('가계부',state.expenses.map(expenseRow),'date category description amount currency buyer note','receipt:');
- await group('공지',state.posts.filter(x=>x.type==='notice'),'title author body');
- await group('할 일',state.tasks,'title assignee dueDate status note');
- await group('장소 리뷰',state.reviews,'placeName visitDate author rating price body');
- await group('메모',state.posts.filter(x=>x.type!=='notice'),'title author body');
- const selected=f.getAll('media').map(i=>albums[+i]).filter(Boolean);
- if(selected.length)heading108('함께 찍은 사진');
- for(let i=0;i<selected.length;i+=2){
- const imgs=[],labels=[];
- for(const m of selected.slice(i,i+2)){
- const label=m.caption||m.fileName||'앨범 사진';labels.push(esc(label));
- if(photos){const pic=await picture(()=>galleryDataCache.get(m.id)||downloadMediaBlob(m.id),label);if(pic)imgs.push(pic)}
+ note.textContent='여행 도구와 노트의 기록을 확인하고 있습니다.';
+ if(pendingRows.size||shoppingWrites.size||mediaUploadBusy)throw '저장 중인 기록이 있습니다. 저장 후 다시 열어 주세요.';
+ const rev=writeRevision;
+ const data=await api('getBootstrap',accessCode);validate();
+ if(data?.workspace?.id!==state.workspace?.id||!data?.workspace?.id||writeRevision!==rev||pendingRows.size||shoppingWrites.size||mediaUploadBusy)throw '공간의 기록이 변경되었습니다. 다시 열어 주세요.';
+ for(const key of ['mates','schedule','shopping','reservations','expenses','posts','tasks','links','reviews','media'])if(!Array.isArray(data[key]))throw '일부 기록을 불러오지 못했습니다. 다시 시도해 주세요.';
+ snapshot=data;
+ const indexPos=html.length;
+ const s=data;
+ const diaryMeta=await list108(k);validate();
+ await group('여행 메이트',s.mates,x=>[x.name,join(x.englishName,x.role),f.has('phones')?label('연락처',x.phone):'']);
+ await group('여행 일정',s.schedule.map(normalizeScheduleRecord).sort(sortEvents),x=>[x.title,join(x.day?'DAY '+x.day:'',x.date,[x.time,x.endTime].filter(Boolean).join(' – '),x.tag),x.detail]);
+ await group('쇼핑 리스트',s.shopping,x=>[x.item,join(x.scope==='shared'?'공동 구매':'개인 구매',({wanted:'구매 요청',looking:'찾는 중',unavailable:'미발견',purchased:'구매 완료'})[x.status]||x.status),join(label('요청',x.requestedBy),label('구매 담당',x.buyer)),label('수량·가격',x.quantity),x.note],'shop:');
+ await group('준비물',s.packing||[],x=>[x.item,join(x.category,x.owner,x.scope==='shared'?'공용':'개인',/^(true|1)$/i.test(x.checked)?'준비 완료':'준비 중'),x.note]);
+ await group('예약 현황',s.reservations,x=>{const p=bookingPeriod72(x);return [x.name,join(reservationCategoryLabel[x.category]||x.category,reservationStatusLabel[x.status]||x.status,x.owner),[x.date,p.endDate||x.endDate].filter(Boolean).join(' – '),p.note,x.url]});
+ const ledger=s.expenses.map(expenseRow);
+ const sums=rows=>{const el=document.createElement('div');el.innerHTML=totals(rows);return el.textContent};
+ const costs=ledger.filter(x=>x.scope!=='receipt');
+ if(costs.length)record115('가계부','전체 지출  '+sums(costs),['공용  '+sums(costs.filter(x=>x.scope!=='personal'))+'     개인  '+sums(costs.filter(x=>x.scope==='personal'))]);
+ await group('가계부',ledger,x=>[join(x.description||'영수증',x.scope==='receipt'?'':sums([x])),join(x.date,x.scope==='receipt'?'영수증':x.scope==='personal'?'개인':'공용',x.category),join(label('구매자',x.payer),label('소유자',x.owner)),x.note],'receipt:');
+ const post=x=>[x.title,x.author,x.body];
+ await group('공지',s.posts.filter(x=>x.type==='notice'),post,'','posts');
+ await group('할 일',s.tasks,x=>[x.title,join(taskStatusLabel[x.status]||x.status,label('담당',x.assignee),label('기한',x.dueDate)),x.note]);
+ await group('장소 리뷰',s.reviews,x=>[x.placeName,join(x.category==='restaurant'?'식당·카페':'구경·관광',x.author,x.visitDate,x.rating?x.rating+' / 5점':'',x.price),x.body,x.url],'','reviews');
+ await group('메모',s.posts.filter(x=>x.type!=='notice'),post,'','posts');
+ const checked=new Set(f.getAll('media').map(i=>albums[+i]?.id));
+ const selected=s.media.filter(x=>checked.size===albums.length||checked.has(x.id));
+ if(albums.some(x=>checked.has(x.id)&&!selected.some(y=>y.id===x.id)))throw '앨범이 변경되었습니다. 새로고침 후 다시 열어 주세요.';
+ await group('여행 앨범',selected,x=>[x.caption||x.fileName||'앨범 사진',join(x.author,x.caption?x.fileName:'',/^video/.test(x.mimeType)?'동영상 대표 화면':'')],'','media');
+ const entries=[];
+ for(const b of diaryMeta){
+ if(b.locked)continue;
+ validate();note.textContent='작은 일기 준비 중 · '+b.name;
+ const book=await read108(k,b);validate();
+ if(!Array.isArray(book.rows)||book.locked)throw '공유 일기 상태가 변경되었습니다. 다시 시도해 주세요.';
+ for(const row of book.rows)entries.push({name:b.name,row})
  }
- html+='<div class="box">'+pics108(imgs)+labels.join('　·　')+'</div>'
+ const lockedCount=diaryMeta.filter(b=>b.locked).length;
+ if(entries.length){
+ counts.push(['작은 일기',entries.length]);
+ for(const {name,row} of entries.sort((a,b)=>a.row.day.localeCompare(b.row.day)))html+=card(name,photos?row:{...row,photo:'',photos:[]})
  }
- await group('여행 링크',state.links,'category title mapQuery url note')
+ await group('여행 링크',s.links,x=>[x.title,join(x.category,x.mapQuery),x.note,x.url],'','links');
+ if(f.has('withMap'))counts.push(['발자국 지도',1]);
+ if(!counts.length)throw '출력할 공유 기록이 없습니다.';
+ const cover='<article class="rec115 index115"><div class="cat115">함께 남긴 기록</div><h3>'+esc([trip.subtitle,trip.purpose==='목적 미정'?'':trip.purpose].filter(Boolean).join(' · ')||'여행 한눈에 보기')+'</h3><div class="grid115">'+counts.map(([t,n])=>'<div>'+esc(t)+'<b>'+n+'</b></div>').join('')+'</div>'+(lockedCount?'<small>잠긴 일기장 '+lockedCount+'개는 제외했습니다.</small>':'')+'</article>';
+ html=html.slice(0,indexPos)+cover+html.slice(indexPos);
+ const again=await list108(k);validate();
+ const signature=list=>JSON.stringify(list.map(b=>[b.name,b.version,b.locked,b.len]).sort());
+ if(signature(again)!==signature(diaryMeta))throw '출력 준비 중 일기가 변경됐습니다. 다시 열어 주세요.';
  }
  if(f.has('withMap')){
  validate();trailLoad();note.textContent='발자국 지도 준비 중…';
- const rows=pins(),image=await mapImage(region(),rows,trailPoints);
+ const rows=pins(),image=await mapImage(region(),rows,trailPoints);validate();
  let meters=0;trailPoints.forEach(([y,x,t,g],i)=>{if(i&&!g)meters+=distance100(y,x,trailPoints[i-1])});
- html+='<h2 style="break-before:page">여행의 발자취</h2><p>'+trailPoints.length+'곳 · 약 '+(meters/1000).toFixed(2)+' km</p><img class="map108" alt="발자국 지도" src="'+image.c.toDataURL('image/png')+'">';
- await group('방문 기록',image.shown.map(i=>({name:rows[i].name,time:stamp(rows[i].t)})),'name time')
+ html+='<article class="rec115"><div class="cat115">발자국 지도</div><h3>여행의 발자취</h3><div class="text115">위치 기록 '+trailPoints.length+'개 · 약 '+(meters/1000).toFixed(2)+' km</div><img class="map108" alt="발자국 지도" src="'+image.c.toDataURL('image/png')+'"></article>';
+ await group('방문 기록',rows.map((r,i)=>({name:r.name,time:join(stamp(r.t),image.shown.includes(i)?'':'지도 범위 밖')})),x=>[x.name,x.time])
  }
  validate();
  if(unavailable.length){
@@ -8110,14 +8501,15 @@ async function exportBook(preselect=''){
  note.textContent='인쇄 준비 중…';
  $('#print101')?.remove();const frame=document.createElement('iframe');frame.id='print101';frame.style='position:fixed;width:794px;height:1100px;left:-9999px;top:0;border:none';document.body.append(frame);
  const d=frame.contentDocument;
- d.head.innerHTML='<title>'+esc(trip.title+' · '+(single?preselect+' · ':'')+heading)+'</title><style>'+css108+css109+'</style>';
+ d.head.innerHTML='<title>'+esc(trip.title+' · '+(single?preselect+' · ':'')+heading)+'</title><style>'+css108+css109+sheetCSS112+'</style>';
  d.body.innerHTML=html+'</main>';
  const custom=trip.fontData;
  if(typeof custom==='string'&&/^data:[^,]+;base64,[A-Za-z0-9+/=]+$/.test(custom)){
  try{const ff=new frame.contentWindow.FontFace('AdminPrint',bytes108(custom.split(',')[1]).buffer);await ff.load();d.fonts.add(ff);d.body.style.fontFamily='AdminPrint,KakaoPrint,sans-serif'}catch{}
  }
  try{
- await Promise.all([...d.images].map(im=>im.decode()));await d.fonts.load('12pt KakaoPrint');await d.fonts.ready;validate();if(single)paper109(d);
+ await Promise.all([...d.images].map(im=>im.decode()));await d.fonts.load('12pt KakaoPrint');await d.fonts.ready;validate();
+ {paper109(d);await Promise.all([...d.images].map(im=>im.decode()));await d.fonts.ready;validate()}
  frame.contentWindow.onafterprint=()=>frame.remove();frame.contentWindow.print()
  }catch(e){frame.remove();throw '인쇄 준비에 실패했습니다. 연결과 글꼴 파일을 확인해 주세요.'}
  },'인쇄 열기')
@@ -8141,7 +8533,7 @@ init();
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const appRoot = new URL('./', window.location.href);
-    const workerUrl = new URL('sw.js?v=c111', appRoot);
+    const workerUrl = new URL('sw.js?v=c115', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname, updateViaCache:'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(error => console.warn('PWA 오프라인 지원 등록 실패:', error));
